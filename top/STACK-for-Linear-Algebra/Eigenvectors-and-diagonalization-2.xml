@@ -1,0 +1,1249 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<quiz>
+  <question type="stack">
+    <name>
+      <text>Eigenvectors and diagonalization</text>
+    </name>
+    <questiontext format="moodle_auto_format">
+      <text><![CDATA[\( \qquad \qquad \) <br>Consider the following matrix
+<br>\( \qquad \qquad A={@A@}\)
+<br>\( \quad\)1. a) Find the characteristic polynomial of \(A\).
+<br>\( \quad \quad\) \(p_A(x) =\) [[input:ans_char_poly]] [[validation:ans_char_poly]] [[feedback:prt_char_poly]] 
+<br>\( \quad \quad\) b) Determine the eigenvalues of \(A\) and their corresponding eigenvectors.
+<br>\( \quad \quad\) Let  \(\lambda_1, \, \lambda_2 \, \lambda_3\) be the eigenvalues of \(A\) and  \(v_1, \,  v_2\) and \(v_3\) their eigenvectors respectively.
+<br> \( \quad \quad\) So,
+<br> \( \quad \quad\) For  \(\lambda_1=\) [[input:ans_l1]] [[validation:ans_l1]] , we have  \(v_1=\) [[input:ans_v1]] [[validation:ans_v1]] [[feedback:prt_lv1]]
+<br> \( \quad \quad\) For  \(\lambda_2=\) [[input:ans_l2]] [[validation:ans_l2]], we have  \(v_2=\) [[input:ans_v2]] [[validation:ans_v2]]  [[feedback:prt_lv2]]
+
+<br> \( \quad \quad\) For  \(\lambda_3=\) [[input:ans_l3]] [[validation:ans_l3]], we have  \(v_3=\) [[input:ans_v3]] [[validation:ans_v3]]  [[feedback:prt_lv3]]
+
+<br>\( \quad \quad\) c) What can we conclude about \(A\)? [[input:ans_mcqisdiag]] [[validation:ans_mcqisdiag]] [[feedback:prt_mcqisdiag]] 
+<br>\( \qquad\)  2. Find a diagonal matrix \(D\) that is similar to \(A\).
+<br>\(\qquad \qquad \qquad A={@A@}\)  is similar to \(D = \)  [[input:ans_diagmat]] [[validation:ans_diagmat]] [[feedback:prt_diagmat]] 
+<br>\( \qquad\)  3. Determine the similarity transformation that diagonalizes \(A\).
+<br>\(\qquad \qquad\) Let the vectors \(v_1, v_2\) and \(v_3\) be the column vectors of the diagonalizing matrix \(C\).
+<br >\(\qquad \qquad\) So, we obtain \(C =\)  [[input:ans_btrans]] [[validation:ans_btrans]] [[feedback:prt_btrans]] 
+<br>\(\qquad \qquad\) Computing \(C^{-1}AC=\)  [[input:ans_cac]] [[validation:ans_cac]] [[feedback:prt_cac]]
+<br> \(\qquad \qquad\) Therefore we observe that  \(C^{-1}AC\) and \(D\) are [[input:ans_mcqsame]] [[validation:ans_mcqsame]] [[feedback:prt_mcqsame]]
+<hr>
+<br>  \( \qquad \qquad \)<b>Comprehension questions</b>
+<br> \( \qquad\)  a)  A square matrix \(A\) is said to be diagonalizable if there exists a matrix \(C\) such that 
+[[ if test='ta_tfdiagable' ]] 
+\(\qquad \qquad \) \( D = C^{-1} A C \) is a diagonal matrix. 
+[[ else ]]
+\(\qquad \qquad \)  \( D = C A C \) is a diagonal matrix.
+[[/ if]]
+[[input:ans_tfdiagable]]  [[validation:ans_tfdiagable]] [[feedback:prt_tfdiagable]]
+<br> \( \qquad\)  b) If an \(n  \times  n\) matrix \(A\) is diagonalizable, then it has [[input:ans_mcqdiagdefn]] [[validation:ans_mcqdiagdefn]] [[feedback:prt_mcqdiagdefn]] eigenvectors.
+<br> \( \qquad\)  c) If an \(n  \times n\) matrix \(A\) has \(n\) linearly independent eigenvectors it is [[input:ans_mcqdiagdefnrev]] [[validation:ans_mcqdiagdefnrev]] [[feedback:prt_mcqdiagdefnrev]]]]></text>
+    </questiontext>
+    <generalfeedback format="moodle_auto_format">
+      <text><![CDATA[<p><b>Worked Solution</b></p>
+<p> Show that the following matrix \(A\) is diagonalizable</p>
+<p>\( \qquad \qquad A={@A@}\)</p>
+<p> We recall that \(A\) is diagonalizable if and only if for every eigenvalue \(λ\) of \(A\), the algebraic multiplicity of \(λ\) is equal to the geometric multiplicity of \(λ\).
+</p>
+</p> 1. a) Find the characteristic polynomial of \(A\).
+<p> We have: \(\left | A-\lambda I_2 \right |\) </p>
+<p> But \(\left(  A-\lambda I_2 \right) ={@A_lambda@} \) Then</p>
+<p>\({@char_poly@}\)</p>
+<p> b) Determine the eigenvalues of \(A\) and their corresponding eigenvectors.</p>
+<p>Let us compute the eigenvalues and corresponding eigenvectors of \(A\).</p> 
+<p> From \({@char_eqn@}\), we get the roots are  \(λ_1={@lambda_1@}, \,  λ_2={@lambda_2@}\) and \( λ_2={@lambda_3@}\) which are called the eigenvalues. </p>
+<p>Next, we  find the eigenvectors.</p>
+<p>For \(λ={@lambda_1@}\)</p>
+<p>\({@A_lambda@}={@A_lambda_1@}\)</p>
+<p>We find the null space of \({@A_lambda_1@}\)</p>
+<p>The reduced row echelon form of the matrix is \({@rref_lambda_1@}\)</p>
+<p>To find the null space, solve the matrix equation \({@rref_lambda_1@} \cdot {@soln_x@}={@soln_0@}\)</p>
+<p>\( \Rightarrow  x_1=-{@format_as_coeff(rref_lambda_1[1,2])@}x_2-{@format_as_coeff(rref_lambda_1[1,3])@}x_3\)</p>
+<p>\(\vec{x}=x_2{@ta_v1@}\).</p>
+<p>The null space of this matrix is \({@{ta_v1}@}\)</p>
+<p>For \(λ={@lambda_2@}\)</p>
+<p>\({@A_lambda@}={@A_lambda_2@}\)</p>
+<p>We find the null space of \({@A_lambda_2@}\)</p>
+<p>The reduced row echelon form of the matrix is \({@rref_lambda_2@}\)</p>
+<p>To find the null space, solve the matrix equation \({@rref_lambda_2@} \cdot {@soln_x@}={@soln_0@}\)</p>
+<p>\( \Rightarrow  x_1=-{@format_as_coeff(rref_lambda_2[1,2])@}x_2-{@format_as_coeff(rref_lambda_2[1,3])@}x_3\)</p>
+<p>\(\vec{x}=x_2{@ta_v2@}\)</p>
+<p>The null space of this matrix is \({@{ta_v2}@}\)</p>
+<p>For \(λ={@lambda_3@}\)</p>
+<p>\({@A_lambda@}={@A_lambda_3@}\)</p>
+<p>We find the null space of \({@A_lambda_3@}\)</p>
+<p>The reduced row echelon form of the matrix is \({@rref_lambda_3@}\)</p>
+<p>To find the null space, solve the matrix equation \({@rref_lambda_3@} \cdot {@soln_x@}={@soln_0@}\)</p>
+<p>\( \Rightarrow  x_1=-{@format_as_coeff(rref_lambda_3[1,2])@}x_2-{@format_as_coeff(rref_lambda_3[1,3])@}x_3\)</p>
+<p>\(\vec{x}=x_2{@ta_v3@}\)</p>
+<p>The null space of this matrix is \({@{ta_v3}@}\)</p>
+
+<p>The eigenvectors are \(\begin{Bmatrix} {@ta_v1@},{@ta_v2@} {@ta_v3@} \end{Bmatrix}\)</p>
+<p> c) Since \(A\) is a \(3 \times 3\) matrix, has three linearly independent eigenvectors it is diagonalizable.</p>
+<p> 2. Find a diagonal matrix \(D\) that is similar to \(A\).</p>
+<p> \(A\) is similar to the diagonal matrix \(D\), which has diagonal elements  \(λ_1={@lambda_1@}\,  λ_2={@lambda_2@}\) and \(λ_3={@lambda_3@}\) 
+</p>
+<p>Thus</p>
+<p>\( A={@A@}\)   is similar to \(D={@D@}\)</p>
+<p> 3. Determine the similarity transformation that diagonalizes \(A\)</p>
+<p>Let \(v_1={@ta_v1@}\), \(v_2={@ta_v2@}\) and  \(v_3={@ta_v3@}\)</p>
+<p>Let these vectors be the column vectors of the diagonalizing matrix \(C\).</p>
+<p>\(C={@C@}\)</p>
+<p>We then get</p>
+<p>\(C^{-1}AC={@invert(C)@}{@A@}{@C@}={@D@}=D\)</p>
+<hr>
+<p><b>Comprehension questions</b></p>
+<br> a)  A square matrix \(A\) is said to be diagonalizable if there exists a matrix \(C\) such that \( D = C^{-1} A C\) is a diagonal matrix.
+<br> b) If an \(n  \times  n\) matrix \(A\) is diagonalizable, then it has {@mcq_correct(ta_mcqdiagdefn)[1]@} eigenvectors.
+<br> c) If an \(n  \times n\) matrix \(A\) has \(n\) linearly independent eigenvectors it is {@mcq_correct(ta_mcqdiagdefnrev)[1]@}]]></text>
+    </generalfeedback>
+    <defaultgrade>8.0000000</defaultgrade>
+    <penalty>0.1000000</penalty>
+    <hidden>0</hidden>
+    <idnumber></idnumber>
+    <stackversion>
+      <text>2023060500</text>
+    </stackversion>
+    <questionvariables>
+      <text><![CDATA[/*Defining the question*/
+lambda_1:rand(3)-2;
+lambda_2:lambda_1+rand(3)+1;
+lambda_3:lambda_2+rand(3)+1;
+D:matrix([lambda_1,0,0],[0,lambda_2,0],[0,0,lambda_3]); /*diagonal matrix D that is similar to A*/
+C: matrix([1,0,0],[rand(3)+1, 1, 0], [rand(4)-2, rand([-1,1])+1, 1]).matrix([1, rand(3)-2, rand([-1,1])],[0, 1, rand([-1,1])], [0, 0, 1]);
+v_1: col(C, 1); v_2: col(C, 2); v_3: col(C, 3); 
+ A: C.D.invert(C);
+
+/*Worked solution*/
+/*i1:row(A,1)[1][1]; i2:row(A,1)[1][2]; j1:row(A,2)[1][1]; j2:row(A,2)[1][2];*/
+i1:A[1,1]; i2:A[1,2]; i3:A[1,3]; 
+j1:A[2,1]; j2:A[2,2]; j3:A[2,3]; 
+k1:A[3,1]; k2:A[3,2]; k3:A[3,3]; 
+A_lambda:matrix([i1-lambda,i2,i3],[j1,j2-lambda,j3],[k1,k2,k3-lambda] );
+char_poly: expand(determinant(A_lambda));
+char_eqn: char_poly=0;
+
+A_lambda_1:matrix([i1-lambda_1,i2,i3],[j1,j2-lambda_1, j3],[k1,k2,k3-lambda_1]);/*for lambda 1*/
+rref_lambda_1:rref(A_lambda_1);
+soln_x:matrix([x_1],[x_2],[x_3]);
+soln_0:matrix([0],[0],[0]);
+rref_lambda_1_soln:rref_lambda_1.soln_x;
+x_1a:-row(rref_lambda_1,1)[1][2];
+A_lambda_2::matrix([i1-lambda_2,i2,i3],[j1,j2-lambda_2, j3],[k1,k2,k3-lambda_2]);/*for lambda 2*/
+rref_lambda_2:rref(A_lambda_2);
+rref_lambda_2_soln:rref_lambda_2.soln_x;
+x_1b:-row(rref_lambda_2,1)[1][2];
+A_lambda_3:matrix([i1-lambda_3,i2,i3],[j1,j2-lambda_3, j3],[k1,k2,k3-lambda_3])/*for lambda 3*/
+rref_lambda_3:rref(A_lambda_3);
+rref_lambda_3_soln:rref_lambda_3.soln_x;
+x_1b:-row(rref_lambda_3,1)[1][2];
+
+/*Model answers*/
+ta_char_poly:char_poly;
+ta_l1:lambda_1;
+ta_v1:v_1;
+ta_l2:lambda_2;
+ta_v2:v_2;
+ta_l3:lambda_3;
+ta_v3:v_3;
+ta_mcqisdiag:random_permutation([[" diagonalizable", true],[" not diagonalizable", false],["triangularizable", false],[" not triangularizable", false],[" similar matrix", false]]);
+ta_diagmat:D;
+ta_btrans:C;
+ta_cqc:invert(C).A.C;
+ta_mcqsame:random_permutation([[" the same", true],["not the same", false]]);
+ta_mcqdiagdefn:random_permutation([["n linearly independent", true],["n linearly dependent", false]]);
+ta_mcqdiagdefnrev:random_permutation([["diagonalizable", true],["not diagonalizable", false]]);
+ta_tfdiagable: rand([true, false]);
+
+/**
+ * Format expressions so that they can be printed as coefficients by wrapping sums
+ * and expressions with unary minus into brackets.
+ */
+format_as_coeff(expr):= block([ops, repr],
+  if stringp(expr) then return(expr),
+  ops: errcatch(op(expr)),
+  repr: if emptyp(ops) or not elementp(first(ops), {"+", "-"}) then tex1(expr) else simplode(["(", tex1(expr), ")"]),
+  return(repr)
+);]]></text>
+    </questionvariables>
+    <specificfeedback format="html">
+      <text></text>
+    </specificfeedback>
+    <questionnote format="moodle_auto_format">
+      <text><![CDATA[<p>The characteristic polynomial of \(A\) is \({@char_poly@}\)</p>
+<p> For \(λ={@lambda_1@}\),  we have  \(v_1={@ta_v1@}\),  for \(λ={@lambda_2@}\),  we have  \(v_2={@ta_v1@}\) and  for \(λ={@lambda_3@}\),  we have  \(v_3={@ta_v3@}\) 
+<p> \( A={@A@}\)   is similar to \(D={@D@}\)</p>]]></text>
+    </questionnote>
+    <questiondescription format="moodle_auto_format">
+      <text></text>
+    </questiondescription>
+    <questionsimplify>1</questionsimplify>
+    <assumepositive>0</assumepositive>
+    <assumereal>0</assumereal>
+    <prtcorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:green;"><i class="fa fa-check"></i></span> Correct answer, well done.]]></text>
+    </prtcorrect>
+    <prtpartiallycorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:orange;"><i class="fa fa-adjust"></i></span> Your answer is partially correct.]]></text>
+    </prtpartiallycorrect>
+    <prtincorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:red;"><i class="fa fa-times"></i></span> Incorrect answer.]]></text>
+    </prtincorrect>
+    <decimals>.</decimals>
+    <scientificnotation>*10</scientificnotation>
+    <multiplicationsign>dot</multiplicationsign>
+    <sqrtsign>1</sqrtsign>
+    <complexno>i</complexno>
+    <inversetrig>cos-1</inversetrig>
+    <logicsymbol>lang</logicsymbol>
+    <matrixparens>[</matrixparens>
+    <isbroken>0</isbroken>
+    <variantsselectionseed></variantsselectionseed>
+    <input>
+      <name>ans_btrans</name>
+      <type>matrix</type>
+      <tans>ta_btrans</tans>
+      <boxsize>5</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans_cac</name>
+      <type>matrix</type>
+      <tans>ta_cqc</tans>
+      <boxsize>5</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans_char_poly</name>
+      <type>algebraic</type>
+      <tans>ta_char_poly</tans>
+      <boxsize>20</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans_diagmat</name>
+      <type>matrix</type>
+      <tans>ta_diagmat</tans>
+      <boxsize>5</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans_l1</name>
+      <type>algebraic</type>
+      <tans>ta_l1</tans>
+      <boxsize>5</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans_l2</name>
+      <type>algebraic</type>
+      <tans>ta_l2</tans>
+      <boxsize>5</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans_l3</name>
+      <type>algebraic</type>
+      <tans>ta_l3</tans>
+      <boxsize>5</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans_mcqdiagdefn</name>
+      <type>dropdown</type>
+      <tans>ta_mcqdiagdefn</tans>
+      <boxsize>15</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>0</mustverify>
+      <showvalidation>0</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans_mcqdiagdefnrev</name>
+      <type>dropdown</type>
+      <tans>ta_mcqdiagdefnrev</tans>
+      <boxsize>15</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>0</mustverify>
+      <showvalidation>0</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans_mcqisdiag</name>
+      <type>dropdown</type>
+      <tans>ta_mcqisdiag</tans>
+      <boxsize>15</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>0</mustverify>
+      <showvalidation>0</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans_mcqsame</name>
+      <type>dropdown</type>
+      <tans>ta_mcqsame</tans>
+      <boxsize>15</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>0</mustverify>
+      <showvalidation>0</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans_tfdiagable</name>
+      <type>boolean</type>
+      <tans>ta_tfdiagable</tans>
+      <boxsize>15</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>0</mustverify>
+      <showvalidation>0</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans_v1</name>
+      <type>matrix</type>
+      <tans>ta_v1</tans>
+      <boxsize>5</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans_v2</name>
+      <type>matrix</type>
+      <tans>ta_v2</tans>
+      <boxsize>5</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans_v3</name>
+      <type>matrix</type>
+      <tans>ta_v3</tans>
+      <boxsize>5</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <prt>
+      <name>prt_btrans</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text>is_invertible: is(determinant(ans_btrans)#0);/*prt 7 */ /*your answer is not invertible*/
+is_correct_transformation: if not is_invertible then false else is(invert(ans_btrans).A.ans_btrans=ans_diagmat); /*transformation*/
+is_correct_columns_exp: is({col(ans_btrans, 1), col(ans_btrans, 2), col(ans_btrans, 3)} = {ans_v1, ans_v2, ans_v3});</text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>is_invertible</sans>
+        <tans>true</tans>
+        <testoptions></testoptions>
+        <quiet>1</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>1</truenextnode>
+        <trueanswernote>prt_btrans-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>3</falsenextnode>
+        <falseanswernote>prt_btrans-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text><![CDATA[<p>Your answer is not invertible</p>]]></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>1</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>is_correct_transformation</sans>
+        <tans>true</tans>
+        <testoptions></testoptions>
+        <quiet>1</quiet>
+        <truescoremode>+</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt_btrans-2-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>3</falsenextnode>
+        <falseanswernote>prt_btrans-2-F</falseanswernote>
+        <falsefeedback format="html">
+          <text><![CDATA[<p>You transformation matrix is not correct</p>]]></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>3</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>is_correct_columns_exp</sans>
+        <tans>true</tans>
+        <testoptions></testoptions>
+        <quiet>1</quiet>
+        <truescoremode>+</truescoremode>
+        <truescore>0.5</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt_btrans-4-T</trueanswernote>
+        <truefeedback format="html">
+          <text>You correctly copied the eigenvectors into your matrix, however, your eigenvectors are not correct or their order does not match the order of your diagonal entries of \(D\)</text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt_btrans-4-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prt_cac</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text>is_invertible: is(determinant(ans_btrans)#0);/*prt 7 */ /*your answer is not invertible*/
+is_similar_matrix: if not is_invertible then false else is(ans_cac=invert(ans_btrans).A.ans_btrans);
+is_similar_matrix_swapped: if not is_invertible then false else is(ans_cac=ans_btrans.A.invert(ans_btrans));</text>
+      </feedbackvariables>
+      <node>
+        <name>1</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>is_similar_matrix</sans>
+        <tans>true</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>+</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt_cac-2-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>2</falsenextnode>
+        <falseanswernote>prt_cac-2-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>2</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>is_similar_matrix_swapped</sans>
+        <tans>true</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>+</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt_cac-3-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt_cac-3-F</falseanswernote>
+        <falsefeedback format="html">
+          <text>It looks like you computed \(CAC^{-1}\) rather than \(C^{-1}AC\).</text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prt_char_poly</name>
+      <value>2.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text></text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description></description>
+        <answertest>SubstEquiv</answertest>
+        <sans>ans_char_poly=0</sans>
+        <tans>ta_char_poly=0</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt_char_poly-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>1</falsenextnode>
+        <falseanswernote>prt_char_poly-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>1</name>
+        <description></description>
+        <answertest>SubstEquiv</answertest>
+        <sans>ans_char_poly</sans>
+        <tans>ta_char_poly=0</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>+</truescoremode>
+        <truescore>0.5</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt_char_poly-2-T</trueanswernote>
+        <truefeedback format="html">
+          <text>You gave the characteristic equation rather than the characteristic polynomial.</text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt_char_poly-2-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prt_diagmat</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text>has_the_right_diagonal: is({ans_diagmat[1,1],ans_diagmat[2,2],ans_diagmat[3,3]}= {lambda_1,lambda_2,lambda_3});
+
+is_diagonal: is(ans_diagmat[1,2]=0 and ans_diagmat[2,1]=0 and ans_diagmat[3,1]=0 and ans_diagmat[1,3]=0 and ans_diagmat[2,3]=0 and ans_diagmat[3,2]=0);
+
+has_the_right_diagonal_exp: is({ans_diagmat[1,1],ans_diagmat[2,2],ans_diagmat[3,3]}= {ans_l1,ans_l2,ans_l33});</text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>has_the_right_diagonal</sans>
+        <tans>true</tans>
+        <testoptions></testoptions>
+        <quiet>1</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>1</truenextnode>
+        <trueanswernote>prt_diagmat-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>2</falsenextnode>
+        <falseanswernote>prt_diagmat-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>1</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>is_diagonal</sans>
+        <tans>true</tans>
+        <testoptions></testoptions>
+        <quiet>1</quiet>
+        <truescoremode>+</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt_diagmat-2-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt_diagmat-2-F</falseanswernote>
+        <falsefeedback format="html">
+          <text><![CDATA[<p>The other  diagonal entries are not correct</p>]]></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>2</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>has_the_right_diagonal_exp</sans>
+        <tans>true</tans>
+        <testoptions></testoptions>
+        <quiet>1</quiet>
+        <truescoremode>+</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>1</truenextnode>
+        <trueanswernote>prt_diagmat-3-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt_diagmat-3-F</falseanswernote>
+        <falsefeedback format="html">
+          <text>Your leading diagonal entries are not correct.</text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prt_lv1</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text>is_eival: is(expand(ans_l1*ans_v1) = expand(A.ans_v1));</text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>is_eival</sans>
+        <tans>true</tans>
+        <testoptions></testoptions>
+        <quiet>1</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt_lv1-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt_lv1-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text>The vector you gave is not an eigenvector for your eigenvalue:
+
+\(\lambda_1 v_1 = {@ans_l1.ans_v1@} \neq {@A.ans_v1@} = A v_1\)</text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prt_lv2</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text>is_eival: is(expand(ans_l2*ans_v2) = expand(A.ans_v2));
+is_unique: not is(ans_l1=ans_l2);</text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>is_eival</sans>
+        <tans>true</tans>
+        <testoptions></testoptions>
+        <quiet>1</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>1</truenextnode>
+        <trueanswernote>prt_lv2-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt_lv2-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text>The vector you gave is not an eigenvector for your eigenvalue:
+
+\(\lambda_2 v_2 = {@ans_l2.ans_v2@} \neq {@A.ans_v2@} = A v_2\)</text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>1</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>is_unique</sans>
+        <tans>true</tans>
+        <testoptions></testoptions>
+        <quiet>1</quiet>
+        <truescoremode>+</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt_lv2-2-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt_lv2-2-F</falseanswernote>
+        <falsefeedback format="html">
+          <text>You gave the same eigenvalue twice!</text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prt_lv3</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text>is_eival: is(expand(ans_l3*ans_v3) = expand(A.ans_v3));
+is_unique: not elementp(ans_l3, {ans_l1,ans_l2});</text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>is_eival</sans>
+        <tans>true</tans>
+        <testoptions></testoptions>
+        <quiet>1</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>1</truenextnode>
+        <trueanswernote>prt_lv3-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt_lv3-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>1</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>is_unique</sans>
+        <tans>true</tans>
+        <testoptions></testoptions>
+        <quiet>1</quiet>
+        <truescoremode>+</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt_lv3-2-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt_lv3-2-F</falseanswernote>
+        <falsefeedback format="html">
+          <text>You gave the same eigenvalue twice!</text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prt_mcqdiagdefn</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text></text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans_mcqdiagdefn</sans>
+        <tans>mcq_correct(ta_mcqdiagdefn)[1]</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt_mcqdiagdefn-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt_mcqdiagdefn-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prt_mcqdiagdefnrev</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text></text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans_mcqdiagdefnrev</sans>
+        <tans>mcq_correct(ta_mcqdiagdefnrev)[1]</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt_mcqdiagdefnrev-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt_mcqdiagdefnrev-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prt_mcqisdiag</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text></text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans_mcqisdiag</sans>
+        <tans>mcq_correct(ta_mcqisdiag)[1]</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt_mcqisdiag-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt_mcqisdiag-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prt_mcqsame</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text></text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans_mcqsame</sans>
+        <tans>mcq_correct(ta_mcqsame)[1]</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt_mcqsame-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt_mcqsame-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prt_tfdiagable</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text></text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans_tfdiagable</sans>
+        <tans>ta_tfdiagable</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt_tfdiagable-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt_tfdiagable-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <deployedseed>1323471816</deployedseed>
+    <deployedseed>1988086288</deployedseed>
+    <deployedseed>369155414</deployedseed>
+    <deployedseed>466934474</deployedseed>
+    <deployedseed>2080088348</deployedseed>
+    <deployedseed>1081848734</deployedseed>
+    <deployedseed>1440990154</deployedseed>
+    <deployedseed>1650951285</deployedseed>
+    <deployedseed>1711380204</deployedseed>
+    <deployedseed>55099521</deployedseed>
+    <deployedseed>832929668</deployedseed>
+    <deployedseed>477665860</deployedseed>
+    <deployedseed>503492145</deployedseed>
+    <deployedseed>1740771338</deployedseed>
+    <deployedseed>454153738</deployedseed>
+    <deployedseed>826499593</deployedseed>
+    <qtest>
+      <testcase>1</testcase>
+      <description>Test case assuming the teacher's input gets full marks.</description>
+      <testinput>
+        <name>ans_btrans</name>
+        <value>ta_btrans</value>
+      </testinput>
+      <testinput>
+        <name>ans_cac</name>
+        <value>ta_cqc</value>
+      </testinput>
+      <testinput>
+        <name>ans_char_poly</name>
+        <value>ta_char_poly</value>
+      </testinput>
+      <testinput>
+        <name>ans_diagmat</name>
+        <value>ta_diagmat</value>
+      </testinput>
+      <testinput>
+        <name>ans_l1</name>
+        <value>ta_l1</value>
+      </testinput>
+      <testinput>
+        <name>ans_l2</name>
+        <value>ta_l2</value>
+      </testinput>
+      <testinput>
+        <name>ans_l3</name>
+        <value>ta_l3</value>
+      </testinput>
+      <testinput>
+        <name>ans_mcqdiagdefn</name>
+        <value>first(mcq_correct(ta_mcqdiagdefn))</value>
+      </testinput>
+      <testinput>
+        <name>ans_mcqdiagdefnrev</name>
+        <value>first(mcq_correct(ta_mcqdiagdefnrev))</value>
+      </testinput>
+      <testinput>
+        <name>ans_mcqisdiag</name>
+        <value>first(mcq_correct(ta_mcqisdiag))</value>
+      </testinput>
+      <testinput>
+        <name>ans_mcqsame</name>
+        <value>first(mcq_correct(ta_mcqsame))</value>
+      </testinput>
+      <testinput>
+        <name>ans_tfdiagable</name>
+        <value>ta_tfdiagable</value>
+      </testinput>
+      <testinput>
+        <name>ans_v1</name>
+        <value>ta_v1</value>
+      </testinput>
+      <testinput>
+        <name>ans_v2</name>
+        <value>ta_v2</value>
+      </testinput>
+      <testinput>
+        <name>ans_v3</name>
+        <value>ta_v3</value>
+      </testinput>
+      <expected>
+        <name>prt_btrans</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt_btrans-2-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt_cac</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt_cac-2-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt_char_poly</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt_char_poly-1-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt_diagmat</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt_diagmat-2-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt_lv1</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt_lv1-1-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt_lv2</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt_lv2-2-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt_lv3</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt_lv3-2-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt_mcqdiagdefn</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt_mcqdiagdefn-1-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt_mcqdiagdefnrev</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt_mcqdiagdefnrev-1-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt_mcqisdiag</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt_mcqisdiag-1-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt_mcqsame</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt_mcqsame-1-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt_tfdiagable</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt_tfdiagable-1-T</expectedanswernote>
+      </expected>
+    </qtest>
+    <tags>
+      <tag><text>units</text>
+</tag>
+    </tags>
+  </question>
+</quiz>

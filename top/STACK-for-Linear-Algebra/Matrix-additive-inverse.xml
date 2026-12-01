@@ -1,0 +1,280 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<quiz>
+  <question type="stack">
+    <name>
+      <text>Matrix additive inverse</text>
+    </name>
+    <questiontext format="html">
+      <text><![CDATA[<p>Consider the vector space of all \(3 \times 2\) matrices (with entries in \(\mathbb{C})\).&nbsp;</p>
+<p>a) What is the zero element of this vector space?</p>
+<p>[[input:ans1]] [[validation:ans1]] [[feedback:ans1]]<br></p>
+<p>b) What is the additive inverse of the matrix {@matrix_1@} in this vector space?</p>
+<p>[[input:ans2]] [[validation:ans2]] [[feedback:ans2]]</p>]]></text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text><![CDATA[<h3>Worked solution</h3>
+
+<p> In the vector space of all \(3 \times 2\) matrices with entries in the complex numbers \(\mathbb{C},\) the zero element is the matrix where all entries are equal to zero. </p>
+<p>In this case we have;</p>
+<p>{@ta_1@}</p>
+<p>To find the additive inverse of a matrix in a vector space, you need to find a matrix that, when added to the given matrix, results in the zero matrix.</p>
+<p>The additive inverse should satisfy the equation:</p>
+<p>\({@matrix_1@}+{@matrix_inverse@}={@ta_1@}\)</p>
+<p>\(\qquad \qquad  \qquad {@matrix_inverse@}={@ta_1@}-{@matrix_1@}\)</p>
+<p>\(\qquad \qquad \qquad \qquad \qquad={@ta_2@}\)</p>]]></text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.0000000</penalty>
+    <hidden>0</hidden>
+    <idnumber></idnumber>
+    <stackversion>
+      <text>2023060500</text>
+    </stackversion>
+    <questionvariables>
+      <text>matrix_1:matrix([rand_with_step(-9,9,1), rand_with_step(-9,9,1)],[rand_with_step(-9,9,1), rand_with_step(-9,9,1)], [rand_with_step(-9,9,1), rand_with_step(-9,9,1)]);
+ta_1:matrix([0,0],[0,0],[0,0]);
+matrix_inverse:matrix([a,b],[c,d],[e,f]);
+ta_2:ta_1-matrix_1;</text>
+    </questionvariables>
+    <specificfeedback format="html">
+      <text></text>
+    </specificfeedback>
+    <questionnote format="moodle_auto_format">
+      <text><![CDATA[<p>zero matrix: \({@ta_1@}\)</p>
+<p>matrix: \({@matrix_1@}\)</p>
+<p>additive inverse: \({@ta_2@}\)</p>]]></text>
+    </questionnote>
+    <questiondescription format="moodle_auto_format">
+      <text><![CDATA[<p id="author">Emmaculate Odhiambo</p>
+<p id="concept">NA</p>
+<p id="reviewer">Nixson Kiplagat</p>
+<p id="reviewer">Juma Zevick</p>
+<p id="description">Given a matrix,need to find its additive inverse</p>]]></text>
+    </questiondescription>
+    <questionsimplify>1</questionsimplify>
+    <assumepositive>0</assumepositive>
+    <assumereal>0</assumereal>
+    <prtcorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:green;"><i class="fa fa-check"></i></span> Correct answer, well done.]]></text>
+    </prtcorrect>
+    <prtpartiallycorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:orange;"><i class="fa fa-adjust"></i></span> Your answer is partially correct.]]></text>
+    </prtpartiallycorrect>
+    <prtincorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:red;"><i class="fa fa-times"></i></span> Incorrect answer.]]></text>
+    </prtincorrect>
+    <decimals>.</decimals>
+    <scientificnotation>*10</scientificnotation>
+    <multiplicationsign>dot</multiplicationsign>
+    <sqrtsign>1</sqrtsign>
+    <complexno>i</complexno>
+    <inversetrig>cos-1</inversetrig>
+    <logicsymbol>lang</logicsymbol>
+    <matrixparens>[</matrixparens>
+    <isbroken>0</isbroken>
+    <variantsselectionseed></variantsselectionseed>
+    <input>
+      <name>ans1</name>
+      <type>matrix</type>
+      <tans>ta_1</tans>
+      <boxsize>8</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords>rank</forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>1</requirelowestterms>
+      <checkanswertype>1</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans2</name>
+      <type>matrix</type>
+      <tans>ta_2</tans>
+      <boxsize>8</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <prt>
+      <name>ans1</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text></text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>checks for correct answer</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans1</sans>
+        <tans>ta_1</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>ans1-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>ans1-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>ans2</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text></text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>checks for correct answer</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans2</sans>
+        <tans>ta_2</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>ans2-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>ans2-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <deployedseed>2097237493</deployedseed>
+    <deployedseed>103487089</deployedseed>
+    <deployedseed>2044914860</deployedseed>
+    <deployedseed>1118449123</deployedseed>
+    <deployedseed>403393200</deployedseed>
+    <deployedseed>1922554348</deployedseed>
+    <deployedseed>1261921142</deployedseed>
+    <deployedseed>447573124</deployedseed>
+    <deployedseed>761466415</deployedseed>
+    <deployedseed>1711124137</deployedseed>
+    <deployedseed>878947564</deployedseed>
+    <deployedseed>506386207</deployedseed>
+    <deployedseed>616822676</deployedseed>
+    <deployedseed>1366572180</deployedseed>
+    <deployedseed>1800389008</deployedseed>
+    <deployedseed>1233681933</deployedseed>
+    <deployedseed>516741928</deployedseed>
+    <deployedseed>911048382</deployedseed>
+    <deployedseed>240118</deployedseed>
+    <deployedseed>1597146530</deployedseed>
+    <deployedseed>541014887</deployedseed>
+    <deployedseed>1277212225</deployedseed>
+    <deployedseed>2072891049</deployedseed>
+    <deployedseed>802129264</deployedseed>
+    <deployedseed>1445675667</deployedseed>
+    <deployedseed>420857763</deployedseed>
+    <deployedseed>467036326</deployedseed>
+    <deployedseed>2116238626</deployedseed>
+    <deployedseed>870046803</deployedseed>
+    <deployedseed>1001685129</deployedseed>
+    <deployedseed>1122851164</deployedseed>
+    <deployedseed>1163800501</deployedseed>
+    <deployedseed>233860973</deployedseed>
+    <deployedseed>1692322870</deployedseed>
+    <deployedseed>1092837808</deployedseed>
+    <deployedseed>1162707898</deployedseed>
+    <deployedseed>606488962</deployedseed>
+    <deployedseed>713703948</deployedseed>
+    <deployedseed>1889706657</deployedseed>
+    <deployedseed>550690859</deployedseed>
+    <deployedseed>1742960783</deployedseed>
+    <deployedseed>74617052</deployedseed>
+    <deployedseed>1933421042</deployedseed>
+    <deployedseed>1408776667</deployedseed>
+    <deployedseed>800074038</deployedseed>
+    <deployedseed>1828617114</deployedseed>
+    <deployedseed>2104354201</deployedseed>
+    <deployedseed>109950359</deployedseed>
+    <deployedseed>1207395771</deployedseed>
+    <deployedseed>625530422</deployedseed>
+    <deployedseed>1870680948</deployedseed>
+    <qtest>
+      <testcase>1</testcase>
+      <description></description>
+      <testinput>
+        <name>ans1</name>
+        <value>ta1</value>
+      </testinput>
+      <testinput>
+        <name>ans2</name>
+        <value>ta2</value>
+      </testinput>
+    </qtest>
+    <qtest>
+      <testcase>2</testcase>
+      <description></description>
+      <testinput>
+        <name>ans1</name>
+        <value>ta1</value>
+      </testinput>
+      <testinput>
+        <name>ans2</name>
+        <value>ta2</value>
+      </testinput>
+    </qtest>
+    <qtest>
+      <testcase>3</testcase>
+      <description></description>
+      <testinput>
+        <name>ans1</name>
+        <value>ta1</value>
+      </testinput>
+      <testinput>
+        <name>ans2</name>
+        <value>ta2+1</value>
+      </testinput>
+    </qtest>
+    <qtest>
+      <testcase>4</testcase>
+      <description></description>
+      <testinput>
+        <name>ans1</name>
+        <value>ta1+1</value>
+      </testinput>
+      <testinput>
+        <name>ans2</name>
+        <value>ta2</value>
+      </testinput>
+    </qtest>
+  </question>
+</quiz>

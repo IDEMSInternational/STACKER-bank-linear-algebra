@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<quiz>
+  <question type="multichoice">
+    <name>
+      <text>Finding solutions of equations using row reduction (copy)</text>
+    </name>
+    <questiontext format="html">
+      <text><![CDATA[<p>The augmented matrix of the system of linear equations \[ \textbf{A}\mathbf{x} =\mathbf{b},\] can be reduced to the following form:</p>
+<p>\[\left(\begin{array}{cccc} 1 &amp; -2 &amp; -1 &amp; -1 &amp; 3\\ 0 &amp; 1 &amp; 0 &amp; 6 &amp; -2\\ 0 &amp; 0 &amp; 1 &amp; 5 &amp; 7 \\0 &amp; 0 &amp; 0 &amp; 0 &amp;1 \end{array} \right),\]</p><p>where the line separating the coefficient matrix from the vector of constants has been omitted.</p>
+<p>How many solutions does this system have?</p>]]></text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text><![CDATA[<p>The last row of the matrix translate to the equation \(0 = 1\). Clearly this is never true, hence there are no solutions.</p>]]></text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.5000000</penalty>
+    <hidden>0</hidden>
+    <idnumber></idnumber>
+    <single>true</single>
+    <shuffleanswers>true</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <showstandardinstruction>1</showstandardinstruction>
+    <correctfeedback format="html">
+      <text><![CDATA[<p>Your answer is correct.</p>]]></text>
+    </correctfeedback>
+    <partiallycorrectfeedback format="html">
+      <text><![CDATA[<p>Your answer is partially correct.</p>]]></text>
+    </partiallycorrectfeedback>
+    <incorrectfeedback format="html">
+      <text><![CDATA[<p>Your answer is incorrect.</p>]]></text>
+    </incorrectfeedback>
+    <shownumcorrect/>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>One unique solution.</p>]]></text>
+      <feedback format="html">
+        <text></text>
+      </feedback>
+    </answer>
+    <answer fraction="100" format="html">
+      <text><![CDATA[<p>No solutions.</p>]]></text>
+      <feedback format="html">
+        <text></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>Infinitely many solutions.</p>]]></text>
+      <feedback format="html">
+        <text></text>
+      </feedback>
+    </answer>
+  </question>
+</quiz>

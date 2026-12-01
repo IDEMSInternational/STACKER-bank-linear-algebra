@@ -1,0 +1,279 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<quiz>
+  <question type="stack">
+    <name>
+      <text>Matrix Exponentiation through Diagonalization for 3 by 3 matrix</text>
+    </name>
+    <questiontext format="moodle_auto_format">
+      <text><![CDATA[<p>Given the matrix \(A={@A@}\), determine \(A^{@power@}\) using the diagonalization method.</p>
+<br> \(\qquad \qquad A^{@power@}=\) [[input:ans1]] [[validation:ans1]]
+<br> [[feedback:prt1]]]]></text>
+    </questiontext>
+    <generalfeedback format="moodle_auto_format">
+      <text><![CDATA[<p><b>Worked Solution</b></p>
+<p> We begin by showing that the following matrix \(A\) is diagonalizable</p>
+<p>\( \qquad \qquad A={@A@}\)</p>
+<p> We recall that \(A\) is diagonalizable if and only if for every eigenvalue \(λ\) of \(A\), the algebraic multiplicity of \(λ\) is equal to the geometric multiplicity of \(λ\).
+</p>
+</p> 1. a) Find the characteristics equation of \(A\).
+<p> We have: \(\left | A-\lambda I_2 \right |=0\) </p>
+<p> But \(\left(  A-\lambda I_2 \right) ={@A_lambda@} \) Then</p>
+<p>\({@determinant@}\)</p>
+<p> b) Determine the eigenvalues of \(A\) and their corresponding eigenvectors.</p>
+<p>Let us compute the eigenvalues and corresponding eigenvectors of \(A\).</p> 
+<p> From \({@determinant@}\), we get the roots are  \(λ_1={@lambda_1@}, \,  λ_2={@lambda_2@}\) and \( λ_2={@lambda_3@}\) which are called the eigenvalues. </p>
+<p>Next, we  find the eigenvectors.</p>
+<p>For \(λ={@lambda_1@}\)</p>
+<p>\({@A_lambda@}={@A_lambda_1@}\)</p>
+<p>We find the null space of \({@A_lambda_1@}\)</p>
+<p>The reduced row echelon form of the matrix is \({@rref_lambda_1@}\)</p>
+<p>To find the null space, solve the matrix equation \({@rref_lambda_1@} \cdot {@soln_x@}={@soln_0@}\)</p>
+<p>\( \Rightarrow  x_1=-{@rref_lambda_1[1,2]@}x_2-{@rref_lambda_1[1,3]@}x_3\)</p>
+<p>\(\vec{x}=x_2{@ta2@}\).</p>
+<p>The null space of this matrix is \({@{ta2}@}\)</p>
+<p>For \(λ={@lambda_2@}\)</p>
+<p>\({@A_lambda@}={@A_lambda_2@}\)</p>
+<p>We find the null space of \({@A_lambda_2@}\)</p>
+<p>The reduced row echelon form of the matrix is \({@rref_lambda_2@}\)</p>
+<p>To find the null space, solve the matrix equation \({@rref_lambda_2@} \cdot {@soln_x@}={@soln_0@}\)</p>
+<p>\( \Rightarrow  x_1=-{@rref_lambda_2[1,2]@}x_2-{@rref_lambda_2[1,3]@}x_3\)</p>
+<p>\(\vec{x}=x_2{@ta4@}\)</p>
+<p>The null space of this matrix is \({@{ta4}@}\)</p>
+<p>For \(λ={@lambda_3@}\)</p>
+<p>\({@A_lambda@}={@A_lambda_3@}\)</p>
+<p>We find the null space of \({@A_lambda_3@}\)</p>
+<p>The reduced row echelon form of the matrix is \({@rref_lambda_3@}\)</p>
+<p>To find the null space, solve the matrix equation \({@rref_lambda_3@} \cdot {@soln_x@}={@soln_0@}\)</p>
+<p>\( \Rightarrow  x_1=-{@rref_lambda_3[1,2]@}x_2-{@rref_lambda_3[1,3]@}x_3\)</p>
+<p>\(\vec{x}=x_2{@ta4s@}\)</p>
+<p>The null space of this matrix is \({@{ta4s}@}\)</p>
+
+<p>The eigenvectors are \(\begin{Bmatrix} {@ta2@},{@ta4@} {@ta4s@} \end{Bmatrix}\)</p>
+<p> c) Since \(A\) is a \(3 \times 3\) matrix, has three linearly independent eigenvectors it is diagonalizable.</p>
+<p> 2. Find a diagonal matrix \(D\) that is similar to \(A\).</p>
+<p> \(A\) is similar to the diagonal matrix \(D\), which has diagonal elements  \(λ_1={@lambda_1@}\,  λ_2={@lambda_2@}\) and \(λ_3={@lambda_3@}\) 
+</p>
+<p>Thus</p>
+<p>\( A={@A@}\)   is similar to \(D={@D@}\)</p>
+<p>\( \qquad \qquad \qquad \qquad D^{@power@}={@D@}^{@power@}=\begin{bmatrix}
+{@lambda_1@}^{@power@} & 0 &0\\ 
+0 & {@lambda_2@}^{@power@} & 0\\
+0 & 0& {@lambda_3@}^{@power@} \\
+\end{bmatrix}
+={@D_power@}\)</p>
+<p> 3. Determine the similarity transformation that diagonalizes \(A\)</p>
+<p>Let \(v_1={@ta2@}\), \(v_2={@ta4@}\) and  \(v_3={@ta4s@}\)</p>
+<p>Let these vectors be the column vectors of the diagonalizing matrix \(C\).</p>
+<p>\(C={@C@}\)</p>
+<p>We then get</p>
+<p>\(C^{-1}AC={@invert(C)@}{@A@}{@C@}\)</p>
+<p>\(\qquad ={@invert(C)@}{@A@}{@C@}={@D@}=D\)</p>
+<p>Therefore, \(A^{@power@}=CD^{{@power@}}C^{-1} \\
+ \qquad = {@(C)@} {@D@}^{@power@} {@invert(C)@} \\
+ \qquad \qquad ={@A_power@}
+\) </p>]]></text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.1000000</penalty>
+    <hidden>0</hidden>
+    <idnumber></idnumber>
+    <stackversion>
+      <text>2023060500</text>
+    </stackversion>
+    <questionvariables>
+      <text><![CDATA[/*Defining the question*/
+lambda_1:rand(3)-2;
+lambda_2:lambda_1+rand(3)+3;
+lambda_3:lambda_1+rand(3)+rand(4)+5;
+D:matrix([lambda_1,0,0],[0,lambda_2,0],[0,0,lambda_3]); /*diagonal matrix D that is similar to A*/
+C: matrix([rand(3)-3,rand(3)-2, rand(3)-3],[rand(3)+1,rand(3)+1, rand(3)-2], [rand(4)+1,rand(4)+1, rand(3)-2]);
+while determinant(C) = 0 do C: matrix([rand(3)-3,rand(3)-2, rand(3)-3],[rand(3)+1,rand(3)+1, rand(3)-2], [rand(4)+1,rand(4)+1, rand(3)-2]);
+C;
+v_1: col(C, 1); v_2: col(C, 2); v_3: col(C, 3); 
+ A: C.D.invert(C);
+
+
+power:rand(5)+2;
+D_power:D^power;
+A_power: C.(D^power).invert(C);
+
+/*Worked solution*/
+/*i1:row(A,1)[1][1]; i2:row(A,1)[1][2]; j1:row(A,2)[1][1]; j2:row(A,2)[1][2];*/
+i1:A[1,1]; i2:A[1,2]; i3:A[1,3]; 
+j1:A[2,1]; j2:A[2,2]; j3:A[2,3]; 
+k1:A[3,1]; k2:A[3,2]; k3:A[3,3]; 
+A_lambda:matrix([i1-lambda,i2,i3],[j1,j2-lambda,j3],[k1,k2,k3-lambda] );
+determinant:expand(determinant(A_lambda))=0;
+det_soln:solve(determinant);
+
+A_lambda_1:matrix([i1-lambda_1,i2,i3],[j1,j2-lambda_1, j3],[k1,k2,k3-lambda_1]);/*for lambda 1*/
+rref_lambda_1:rref(A_lambda_1);
+soln_x:matrix([x_1],[x_2],[x_3]);
+soln_0:matrix([0],[0],[0]);
+rref_lambda_1_soln:rref_lambda_1.soln_x;
+x_1a:-row(rref_lambda_1,1)[1][2];
+A_lambda_2::matrix([i1-lambda_2,i2,i3],[j1,j2-lambda_2, j3],[k1,k2,k3-lambda_2]);/*for lambda 2*/
+rref_lambda_2:rref(A_lambda_2);
+rref_lambda_2_soln:rref_lambda_2.soln_x;
+x_1b:-row(rref_lambda_2,1)[1][2];
+A_lambda_3:matrix([i1-lambda_3,i2,i3],[j1,j2-lambda_3, j3],[k1,k2,k3-lambda_3])/*for lambda 3*/
+rref_lambda_3:rref(A_lambda_3);
+rref_lambda_3_soln:rref_lambda_3.soln_x;
+x_1b:-row(rref_lambda_3,1)[1][2];
+
+/*Model answers*/
+ta1:lambda_1; ta2:v_1;
+ta3:lambda_2; ta4:v_2;
+ta3s:lambda_3; ta4s:v_3;
+ta5:random_permutation([[" diagonalizable", true],[" not diagonalizable", false],["triangularizable", false],[" not triangularizable", false],[" similar matrix", false]]);
+ta6:D;
+ta7:C;
+ta8:invert(C).A.C;
+ta9:random_permutation([[" the same", true],["not the same", false]]);
+ta10: true;
+ta10s: false;
+ta11:random_permutation([["n linearly independent", true],["n linearly dependent", false]]);
+ta12:random_permutation([["diagonalizable", true],["not diagonalizable", false]]);
+question10: rand(6);
+ta10: if oddp(question10) then true else false;]]></text>
+    </questionvariables>
+    <specificfeedback format="html">
+      <text></text>
+    </specificfeedback>
+    <questionnote format="moodle_auto_format">
+      <text><![CDATA[<p>The characteristics equation of \(A\) is \({@determinant@}\)</p>
+<p> For \(λ={@lambda_1@}\),  we have  \(v_1={@ta2@}\),  for \(λ={@lambda_2@}\),  we have  \(v_2={@ta2@}\) and  for \(λ={@lambda_3@}\),  we have  \(v_3={@ta4s@}\) 
+<p> \( A={@A@}\)   is similar to \(D={@D@}\)</p>
+<p> \( D^{@power@}={@D_power@}\)</p>
+<p> \( A^{@power@}={@A_power@}\)</p>]]></text>
+    </questionnote>
+    <questiondescription format="moodle_auto_format">
+      <text></text>
+    </questiondescription>
+    <questionsimplify>1</questionsimplify>
+    <assumepositive>0</assumepositive>
+    <assumereal>0</assumereal>
+    <prtcorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:green;"><i class="fa fa-check"></i></span> Correct answer, well done.]]></text>
+    </prtcorrect>
+    <prtpartiallycorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:orange;"><i class="fa fa-adjust"></i></span> Your answer is partially correct.]]></text>
+    </prtpartiallycorrect>
+    <prtincorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:red;"><i class="fa fa-times"></i></span> Incorrect answer.]]></text>
+    </prtincorrect>
+    <decimals>.</decimals>
+    <scientificnotation>*10</scientificnotation>
+    <multiplicationsign>dot</multiplicationsign>
+    <sqrtsign>1</sqrtsign>
+    <complexno>i</complexno>
+    <inversetrig>cos-1</inversetrig>
+    <logicsymbol>lang</logicsymbol>
+    <matrixparens>[</matrixparens>
+    <isbroken>0</isbroken>
+    <variantsselectionseed></variantsselectionseed>
+    <input>
+      <name>ans1</name>
+      <type>matrix</type>
+      <tans>A_power</tans>
+      <boxsize>5</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <prt>
+      <name>prt1</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text>/*Node 1 checks for correct answer input 1*/
+/*Node 2 mistake: interchanging the value of lambda 2 for lambda 1*/
+mistake_2:lambda_2;</text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>checks for correct answer input </description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans1</sans>
+        <tans>A_power</tans>
+        <testoptions></testoptions>
+        <quiet>1</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>1</falsenextnode>
+        <falseanswernote>prt1-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>1</name>
+        <description>checks for correct answer input for A^power</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans1</sans>
+        <tans>A^power</tans>
+        <testoptions></testoptions>
+        <quiet>1</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-2-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p>While your direct approach of multiplying matrices demonstrates a fundamental understanding of matrix operations, for certain cases, such as finding high powers of matrices, employing diagonalization offers a more efficient and insightful method. Diagonalization leverages the eigenvalues and eigenvectors of a matrix to transform it into a simpler form, namely a diagonal matrix.</p>
+
+<p>By diagonalizing the matrix \(A\), we can express it as \(A = PDP^{-1}\), where \(P\) is the matrix formed by the eigenvectors of \(A\) and \(D\) is a diagonal matrix containing the corresponding eigenvalues. This decomposition facilitates matrix exponentiation, as raising a diagonal matrix to a power simply involves exponentiating its diagonal elements.</p>
+
+<p>Thus, for \(A^{@power@}\), instead of performing repetitive matrix multiplications, diagonalization allows us to compute \(A^{@power@} = PD^{@power@}P^{-1}\) efficiently.</p>]]></text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt1-2-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <deployedseed>1323471816</deployedseed>
+    <deployedseed>1988086288</deployedseed>
+    <deployedseed>369155414</deployedseed>
+    <deployedseed>466934474</deployedseed>
+    <deployedseed>2080088348</deployedseed>
+    <deployedseed>1081848734</deployedseed>
+    <qtest>
+      <testcase>1</testcase>
+      <description></description>
+      <testinput>
+        <name>ans1</name>
+        <value>A_power</value>
+      </testinput>
+      <expected>
+        <name>prt1</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt1-1-T</expectedanswernote>
+      </expected>
+    </qtest>
+  </question>
+</quiz>

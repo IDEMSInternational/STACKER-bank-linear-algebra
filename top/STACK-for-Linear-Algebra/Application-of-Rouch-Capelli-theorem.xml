@@ -1,0 +1,512 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<quiz>
+  <question type="stack">
+    <name>
+      <text>Application of Rouché-Capelli theorem</text>
+    </name>
+    <questiontext format="html">
+      <text><![CDATA[<p>Given a linear system of equations below, determine the number of solutions.</p>
+
+\[
+\begin{cases}
+{@eq1@}
+\\
+{@eq2@}
+\\
+{@eq3@}
+\end{cases}
+\]
+
+<p>Give the coefficient matrix.</p>
+A = [[input:ans_coeffmatrix]] [[validation:ans_coeffmatrix]][[feedback:prt1]]
+
+<p>Determine the rank of the coefficient matrix.</p>
+rank(A) = [[input:ans_rankA]] [[validation:ans_rankA]][[feedback:prt2]]
+
+<p>Give the augmented matrix.</p>
+A|B = [[input:ans_augmented]] [[validation:ans_augmented]][[feedback:prt3]]
+
+<p>Determine the rank of the augmented matrix.</p>
+rank(A|B) = [[input:ans_rankAB]] [[validation:ans_rankAB]][[feedback:prt4]]
+
+<p>Are these ranks the same?</p>
+[[input:ans_yn]] [[validation:ans_yn]][[feedback:prt_yn]]
+
+<p>What can you conclude concerning the amount of solutions of the linear system?</p>[[input:ans_final]] [[validation:ans_final]][[feedback:prt_final]]]]></text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text><![CDATA[<p> Worked solutions: </p>
+
+<p> The coefficient matrix \(A\) is simply obtained by putting together the coefficients of the three equations of the system.</p>
+
+<p> Let us compute its rank by using the definition of rank. </p>
+
+<p> If the determinant of \(A\) is nonzero, then its rank its maximal, that is, is equal to \(3\).</p>
+
+<p> If the determinant of \(A\) is instead zero, we need to carefully examine each and every \(2 \times 2 \) submatrix of \(A\). If we can find even one of these submatrices with determinant nonzero, then the rank of \(A\) is equal to \(2\). </p>
+
+<p> If each and every \(2 \times 2\) submatrix of \(A\) has zero determinant, then we have to look at the \(1 \times 1\) submatrices of \(A\), which are simply its entries. If there is even one entry that is not equal to zero, then the rank of \(A\) is equal to \(1\).</p>
+
+<p> If each and every entry of \(A\) is equal to zero, then \(A\) is the zero matrix and its rank is equal to zero.</p>
+
+<p> A faster way to compute the rank is to reduce \(A\) to echelon form, and count the pivot columns. The number of pivot columns is equal to the rank.</p>
+
+<p> Let us now compose the augmented matrix \((A|B)\). The augmented matrix is obtained from the matrix of coefficients \(A\) by glueing to its right the one column of the coefficients on the right hand side of the three equations of the system.</p>
+
+<p> The rank of \((A|B)\) is obtained in the same way as above, and then it can be compared with the rank of \(A\).</p>
+
+<p> Recall that, by the theorem of Rouché-Capelli, a linear system has solutions if and only if the rank of \(A|B\) is equal to the rank of \(A\). 
+
+<ul>
+       <li> If the ranks are different there are zero solutions. </li>
+       <li> If the ranks coincides and the determinant of \(A\) is maximal, then the solution is unique. </li>
+       <li> If the ranks coincides and they are not maximal, there are \(\mathbb{R}^{3 - rank(A)}\) solutions to the linear system, in particular, infinitely many. </li>
+</ul>
+
+</p>]]></text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.1000000</penalty>
+    <hidden>0</hidden>
+    <idnumber></idnumber>
+    <stackversion>
+      <text>2023060500</text>
+    </stackversion>
+    <questionvariables>
+      <text><![CDATA[a11:rand(5)/(rand(3)+3);
+a12:(rand(5)+1)/(rand(5)-8);
+a13:rand(5)-7;
+b1:(rand(8)-17)/(rand(5)+1);
+a21:rand(5)+1;
+a22:rand(6)/(rand(6)+1);
+a23:(rand(5)+1)/(rand(6)-9);
+b2:rand(8)-4;
+a31:rand(5)+1;
+a32:rand(3)+3;
+a33:rand(5)+1;
+b3:rand(5)/(rand(4)+1);
+eq1:a13*z+a12*y+a11*x = b1;
+eq2:a23*z+a22*y+a21*x = b2;
+eq3:a33*z+a32*y+a31*x = b3;
+bb:[b1,b2,b3];
+ta_coeffmatrix:coefmatrix([eq1,eq2,eq3],[x,y,z]);
+ta_rankA:rank(ta_coeffmatrix);
+ta_augmented:addcol(ta_coeffmatrix,bb);
+ta_rankAB:rank(ta_augmented);
+ta_yn:false;
+if ta_rankA = ta_rankAB then ta_yn:true;
+ta_final:random_permutation([["No solutions", true], ["A unique solution", false], ["Infinitely many solutions", false]]);
+
+if ta_rankA = ta_rankAB then ta_final:random_permutation([["No solutions", false], ["A unique solution", true], ["Infinitely many solutions", false]]);
+
+if ta_rankA = ta_rankAB and ta_rankA < 3 then ta_final:random_permutation([["No solutions", false], ["A unique solution", false], ["Infinitely many solutions", true]]);]]></text>
+    </questionvariables>
+    <specificfeedback format="html">
+      <text></text>
+    </specificfeedback>
+    <questionnote format="moodle_auto_format">
+      <text>{@ta_augmented@}, {@ta_rankA@}, {@ta_rankAB@}</text>
+    </questionnote>
+    <questiondescription format="moodle_auto_format">
+      <text></text>
+    </questiondescription>
+    <questionsimplify>1</questionsimplify>
+    <assumepositive>0</assumepositive>
+    <assumereal>0</assumereal>
+    <prtcorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:green;"><i class="fa fa-check"></i></span> Correct answer, well done.]]></text>
+    </prtcorrect>
+    <prtpartiallycorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:orange;"><i class="fa fa-adjust"></i></span> Your answer is partially correct.]]></text>
+    </prtpartiallycorrect>
+    <prtincorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:red;"><i class="fa fa-times"></i></span> Incorrect answer.]]></text>
+    </prtincorrect>
+    <decimals>.</decimals>
+    <scientificnotation>*10</scientificnotation>
+    <multiplicationsign>dot</multiplicationsign>
+    <sqrtsign>1</sqrtsign>
+    <complexno>i</complexno>
+    <inversetrig>cos-1</inversetrig>
+    <logicsymbol>lang</logicsymbol>
+    <matrixparens>[</matrixparens>
+    <isbroken>0</isbroken>
+    <variantsselectionseed></variantsselectionseed>
+    <input>
+      <name>ans_augmented</name>
+      <type>matrix</type>
+      <tans>ta_augmented</tans>
+      <boxsize>3</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>1</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans_coeffmatrix</name>
+      <type>matrix</type>
+      <tans>ta_coeffmatrix</tans>
+      <boxsize>3</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>1</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans_final</name>
+      <type>dropdown</type>
+      <tans>ta_final</tans>
+      <boxsize>15</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>1</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans_rankA</name>
+      <type>numerical</type>
+      <tans>ta_rankA</tans>
+      <boxsize>5</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>1</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans_rankAB</name>
+      <type>numerical</type>
+      <tans>ta_rankAB</tans>
+      <boxsize>5</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>1</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans_yn</name>
+      <type>boolean</type>
+      <tans>ta_yn</tans>
+      <boxsize>15</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>1</showvalidation>
+      <options></options>
+    </input>
+    <prt>
+      <name>prt_final</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text></text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans_final</sans>
+        <tans>mcq_correct(ta_final)[1]</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt_final-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt_final-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prt_yn</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text></text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans_yn</sans>
+        <tans>ta_yn</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt_yn-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt_yn-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prt1</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text></text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans_coeffmatrix</sans>
+        <tans>ta_coeffmatrix</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt1-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prt2</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text>correct_student_rankA:rank(ans_coeffmatrix);</text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans_rankA</sans>
+        <tans>correct_student_rankA</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>1</truenextnode>
+        <trueanswernote>prt2-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt2-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text>you have not calculated the rank correctly</text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>1</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>correct_student_rankA</sans>
+        <tans>ta_rankA</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>+</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt2-2-T</trueanswernote>
+        <truefeedback format="html">
+          <text>Correct! Well done.</text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>2</falsenextnode>
+        <falseanswernote>prt2-2-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>2</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>correct_student_rankA</sans>
+        <tans>correct_student_rankA</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>+</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt2-3-T</trueanswernote>
+        <truefeedback format="html">
+          <text>Your calculation for the rank is correct,  even though your coefficient matrix was incorrect.</text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt2-3-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prt3</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text></text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans_augmented</sans>
+        <tans>ta_augmented</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt3-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt3-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prt4</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text></text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans_rankAB</sans>
+        <tans>ta_rankAB</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt4-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt4-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <deployedseed>1363420359</deployedseed>
+    <deployedseed>560461817</deployedseed>
+    <deployedseed>2039645077</deployedseed>
+    <deployedseed>1841408080</deployedseed>
+    <deployedseed>1287507081</deployedseed>
+    <deployedseed>403572011</deployedseed>
+    <deployedseed>975701046</deployedseed>
+    <deployedseed>2032068047</deployedseed>
+    <deployedseed>602992281</deployedseed>
+    <deployedseed>1644828500</deployedseed>
+    <tags>
+      <tag><text>Rank</text>
+</tag>
+    </tags>
+  </question>
+</quiz>

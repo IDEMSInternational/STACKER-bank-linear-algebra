@@ -1,0 +1,299 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<quiz>
+  <question type="stack">
+    <name>
+      <text>Finding different inputs tat yields same output from non-injective linear transformation</text>
+    </name>
+    <questiontext format="html">
+      <text><![CDATA[The linear transformation \(T:\mathbb{R}^4 \rightarrow \mathbb{R}^3\) defined by \[T\left ({@transpose([x_1,x_2,x_3,x_4])@}\right ) = {@M.[x_1,x_2,x_3,x_4]@}\]</p><p>is not injective.
+<br>Find two <b>different</b> inputs, \(x, y \in \mathbb{R}^4\) that yield the same output i.e. \(T(x) = T(y)\).
+
+<br>\(x =\) [[input:ans1]] [[validation:ans1]]
+<br>\(y =\) [[input:ans2]] [[validation:ans2]]
+<br> [[feedback:prt1]]]]></text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text><![CDATA[<h3>Worked Solution</h3>
+<p>A linear transformation that is not injective will have a nontrivial kernel, and this is the key to finding the desired inputs. We need one nontrivial element of the kernel, so suppose that  
+\(x \in  \mathbb{R}^4\)  is an element of the kernel,</p>
+<p>\[\left ({@transpose([0,0,0])@}\right ) =0=T(x)= {@M.[x_1,x_2,x_3,x_4]@}\]</p>
+<p>Vector equality leads to the homogeneous system of three equations in four variables,</p>
+<p>\(\begin{align}{@M[1,1]*x_1+M[1,2]*x_2+M[1,3]*x_3+M[1,4]*x_4@}&=0\\ {@M[2,1]*x_1+M[2,2]*x_2+M[2,3]*x_3+M[2,4]*x_4@}&=0\\ 
+{@M[3,1]*x_1+M[3,2]*x_2+M[3,3]*x_3+M[3,4]*x_4@}&=0\\
+\end{align}\)</p>
+<p>The coefficient matrix of this system row-reduces as
+</p>
+<p>\(\displaystyle {@M@} \xrightarrow{\text{RREF}} {@a1@}\)</p>
+<p>From this we can find a solution (we only need one), that is an element of \(K(T),\)</p>
+<p>\(x={@ta1@}\)</p>
+<p>Now, we choose a set \(y=2x\)</p>
+<p>\(y=2 {@ta1@}={@ta2@}\)</p>]]></text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.1000000</penalty>
+    <hidden>0</hidden>
+    <idnumber></idnumber>
+    <stackversion>
+      <text>2023060500</text>
+    </stackversion>
+    <questionvariables>
+      <text>ordergreat(x_1,x_2,x_3,x_4);
+M:matrix([rand_with_step(-4,4,1),rand_with_step(-4,4,1),0,rand_with_step(-4,4,1)],[rand_with_step(-4,4,1),rand_with_step(-4,4,1),rand_with_step(-4,4,1), rand_with_step(-4,4,1)],[rand_with_step(-4,4,1),rand_with_step(-4,4,1),rand_with_step(-4,4,1), 0]);
+a1:rref(M);
+ta1:first(nullspace(M));
+ta2:2*ta1;
+z:transpose([0,0,0]);</text>
+    </questionvariables>
+    <specificfeedback format="html">
+      <text></text>
+    </specificfeedback>
+    <questionnote format="moodle_auto_format">
+      <text><![CDATA[<p>Find two <b>different</b> inputs, \(x, y \in \mathbb{R}^4\) that yield the same output i.e. \(T(x) = T(y)\).</p>
+<p>\(x ={@ta1@}\)</p>
+<p>\(y ={@ta2@}\) </p>]]></text>
+    </questionnote>
+    <questiondescription format="moodle_auto_format">
+      <text><![CDATA[<p id="author">Nixson Kiplagat</p>
+<p id="concept">N/A</p>
+<p id="reviewer">Emmaculate Odhiambo</p>
+<p id="reviewer">[Reviewer 2 Name]</p>
+<p id="description">This question involves a linear transformation from \(\mathbb{R}^4\) to \(\mathbb{R}^3\). The task is to find two different input vectors, \(x\) and \(y\), in \(\mathbb{R}^4\) that produce the same output when applied to the given linear transformation. The goal is to identify a non-injective property of the transformation by finding specific inputs that yield identical results.</p>]]></text>
+    </questiondescription>
+    <questionsimplify>1</questionsimplify>
+    <assumepositive>0</assumepositive>
+    <assumereal>0</assumereal>
+    <prtcorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:green;"><i class="fa fa-check"></i></span> Correct answer, well done.]]></text>
+    </prtcorrect>
+    <prtpartiallycorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:orange;"><i class="fa fa-adjust"></i></span> Your answer is partially correct.]]></text>
+    </prtpartiallycorrect>
+    <prtincorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:red;"><i class="fa fa-times"></i></span> Incorrect answer.]]></text>
+    </prtincorrect>
+    <decimals>.</decimals>
+    <scientificnotation>*10</scientificnotation>
+    <multiplicationsign>none</multiplicationsign>
+    <sqrtsign>1</sqrtsign>
+    <complexno>i</complexno>
+    <inversetrig>cos-1</inversetrig>
+    <logicsymbol>lang</logicsymbol>
+    <matrixparens>[</matrixparens>
+    <isbroken>0</isbroken>
+    <variantsselectionseed></variantsselectionseed>
+    <input>
+      <name>ans1</name>
+      <type>matrix</type>
+      <tans>ta1</tans>
+      <boxsize>5</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans2</name>
+      <type>matrix</type>
+      <tans>ta2</tans>
+      <boxsize>5</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <prt>
+      <name>prt1</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text>/*Node 1: Checks for the correct answer*/
+/*Node 2: Checks for the correct answer*/</text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>Checks for the correct answer</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans1</sans>
+        <tans>ans2</tans>
+        <testoptions></testoptions>
+        <quiet>1</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p>The vectors \(x\) and \(y\) must be&nbsp;<b>different</b>.<br></p>]]></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>1</falsenextnode>
+        <falseanswernote>prt1-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>1</name>
+        <description>Checks for the correct answer</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>M.ans1</sans>
+        <tans>M.ans2</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>+</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-2-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt1-2-F</falseanswernote>
+        <falsefeedback format="html">
+          <text><![CDATA[<p>Your answers do not give the same output.</p><p>\(T({@ans1@}) = {@M.ans1@}\) and&nbsp;</p><p>\(T({@ans2@}) = {@M.ans2@}\)</p>]]></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <deployedseed>233186559</deployedseed>
+    <deployedseed>1758032817</deployedseed>
+    <deployedseed>2124762414</deployedseed>
+    <deployedseed>2010547703</deployedseed>
+    <deployedseed>1359087557</deployedseed>
+    <deployedseed>1708833095</deployedseed>
+    <deployedseed>711934380</deployedseed>
+    <deployedseed>1280933452</deployedseed>
+    <deployedseed>1264023942</deployedseed>
+    <deployedseed>390200730</deployedseed>
+    <deployedseed>2053595157</deployedseed>
+    <deployedseed>388698983</deployedseed>
+    <deployedseed>842086995</deployedseed>
+    <deployedseed>2071364365</deployedseed>
+    <deployedseed>1494099238</deployedseed>
+    <deployedseed>1944213404</deployedseed>
+    <deployedseed>1866654859</deployedseed>
+    <deployedseed>615518889</deployedseed>
+    <deployedseed>506449292</deployedseed>
+    <deployedseed>2010401857</deployedseed>
+    <deployedseed>211237023</deployedseed>
+    <deployedseed>342804394</deployedseed>
+    <deployedseed>270814738</deployedseed>
+    <deployedseed>1718612780</deployedseed>
+    <deployedseed>1238651209</deployedseed>
+    <deployedseed>489021857</deployedseed>
+    <deployedseed>328748195</deployedseed>
+    <deployedseed>865123882</deployedseed>
+    <deployedseed>2022950036</deployedseed>
+    <deployedseed>625666705</deployedseed>
+    <deployedseed>144948323</deployedseed>
+    <deployedseed>46163796</deployedseed>
+    <deployedseed>1148464207</deployedseed>
+    <deployedseed>679062511</deployedseed>
+    <deployedseed>1647685986</deployedseed>
+    <deployedseed>1269620568</deployedseed>
+    <deployedseed>301194512</deployedseed>
+    <deployedseed>605511518</deployedseed>
+    <deployedseed>1759609281</deployedseed>
+    <deployedseed>1149936742</deployedseed>
+    <deployedseed>751514981</deployedseed>
+    <deployedseed>722778922</deployedseed>
+    <deployedseed>631297851</deployedseed>
+    <deployedseed>1555998766</deployedseed>
+    <deployedseed>475952686</deployedseed>
+    <deployedseed>1963004282</deployedseed>
+    <deployedseed>323807490</deployedseed>
+    <deployedseed>1124263703</deployedseed>
+    <deployedseed>1040237284</deployedseed>
+    <deployedseed>1242520464</deployedseed>
+    <deployedseed>1340591486</deployedseed>
+    <deployedseed>857950448</deployedseed>
+    <deployedseed>1908149813</deployedseed>
+    <deployedseed>2139985929</deployedseed>
+    <deployedseed>484990072</deployedseed>
+    <deployedseed>859300338</deployedseed>
+    <deployedseed>1233281786</deployedseed>
+    <deployedseed>1995194099</deployedseed>
+    <deployedseed>2059639662</deployedseed>
+    <deployedseed>1153792509</deployedseed>
+    <deployedseed>758076453</deployedseed>
+    <deployedseed>412685107</deployedseed>
+    <deployedseed>2139838566</deployedseed>
+    <deployedseed>1664194791</deployedseed>
+    <deployedseed>236016920</deployedseed>
+    <deployedseed>1206302474</deployedseed>
+    <deployedseed>1347364063</deployedseed>
+    <deployedseed>2032677230</deployedseed>
+    <deployedseed>1926440857</deployedseed>
+    <deployedseed>1856563689</deployedseed>
+    <deployedseed>1976222266</deployedseed>
+    <deployedseed>1042508975</deployedseed>
+    <deployedseed>1267606535</deployedseed>
+    <deployedseed>874668090</deployedseed>
+    <deployedseed>1819102233</deployedseed>
+    <deployedseed>2111400247</deployedseed>
+    <deployedseed>1875178455</deployedseed>
+    <deployedseed>973597030</deployedseed>
+    <deployedseed>2016402477</deployedseed>
+    <deployedseed>1096050904</deployedseed>
+    <deployedseed>81754401</deployedseed>
+    <deployedseed>1717396532</deployedseed>
+    <deployedseed>1341654662</deployedseed>
+    <deployedseed>888645138</deployedseed>
+    <deployedseed>813819440</deployedseed>
+    <deployedseed>2079351065</deployedseed>
+    <deployedseed>807219241</deployedseed>
+    <deployedseed>1149262386</deployedseed>
+    <deployedseed>2131830866</deployedseed>
+    <deployedseed>1587304220</deployedseed>
+    <deployedseed>114518394</deployedseed>
+    <deployedseed>1657181201</deployedseed>
+    <deployedseed>2067495499</deployedseed>
+    <deployedseed>463714393</deployedseed>
+    <deployedseed>1324159514</deployedseed>
+    <deployedseed>1340396018</deployedseed>
+    <deployedseed>687728438</deployedseed>
+    <deployedseed>1312235371</deployedseed>
+    <deployedseed>1720806341</deployedseed>
+    <deployedseed>342298063</deployedseed>
+    <qtest>
+      <testcase>1</testcase>
+      <description></description>
+      <testinput>
+        <name>ans1</name>
+        <value>ta1</value>
+      </testinput>
+      <testinput>
+        <name>ans2</name>
+        <value>ta2</value>
+      </testinput>
+      <expected>
+        <name>prt1</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt1-2-T</expectedanswernote>
+      </expected>
+    </qtest>
+  </question>
+</quiz>

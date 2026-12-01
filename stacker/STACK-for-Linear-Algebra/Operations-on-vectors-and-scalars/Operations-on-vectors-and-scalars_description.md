@@ -1,0 +1,9 @@
+GOAL: The student decides whether a vector in R^3 is a linear combination of two others and gives the coefficients, or zeros when there are none.
+DESCRIPTION: Three column vectors v1, v2, v3 in R^3 are shown. The student finds lambda_1 and lambda_2 with v3 = lambda_1 v1 + lambda_2 v2, or enters 0 in both boxes if no such values exist. There are two algebraic boxes, `ans1` and `ans2`, one number each. The word "determinant" is forbidden in both, and decimals are not allowed.
+STRUCTURE: One part with two boxes marked together by a single tree, `ans1`, which gives half the marks for each coefficient. The first node's student answer is not shown in the listing; it appears to test `ans1`, and the second node tests `ans2`.
+RANDOMIZATION: Two upper-triangular 3x3 matrices `Au` and `Bu` have diagonal entries of ±1 and entries above the diagonal from 1 to 4. v1 and v2 are the first two columns of `Au`^T `Bu`, with one entry of each set to zero (positions picked by `ind1`). v3 is `n1` v1 + `n2` v2 (each from 1 to 9) with 1 added to its second entry. Working this through, the determinant of [v1 v2 v3] is never zero, so v3 is never in the span and the answer is always "no solution".
+ANSWER TESTS: Both boxes expect 0 (`correctanswer` = [0,0]), compared by algebraic equivalence; each correct box is worth 0.5.
+FEEDBACK: No mistakes are recognised and no feedback text is shown. The worked solution puts v1, v2, v3 side by side as a 3x3 matrix, shows that its determinant is nonzero, and concludes that no lambda_1, lambda_2 exist. Penalty 0.
+KEYWORDS: linear combinations; systems of three equations in two unknowns; linear dependence; determinant of a 3x3 matrix, linear combination, span, coefficients, linear dependence, inconsistent system, vectors in R3
+
+<!-- written from the question by Claude Opus, 2026-11-29; edit it and the build keeps your text -->

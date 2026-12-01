@@ -1,0 +1,9 @@
+GOAL: The student completes a proof that a set of nonzero vectors is linearly dependent exactly when one of them is a combination of the others, then says which half proves which direction.
+DESCRIPTION: The lemma and a gapped proof are shown, with a hint to type c_1 and v_n as c_1, v_n. Part 1: the scalars are "not all 0" (dropdown, `ans1`); the last term of the dependence relation, c_n*v_n (`ans2`); the last term after solving for v_1, c_n/c_1*v_n (`ans3`). Part 2: the general summand c_i*v_i in v_1 = sum c_i v_i (`ans4`); the value of the rearranged sum, 0 (`ans5`); "non trivial solution" (dropdown, `ans6`); "linearly dependent" (dropdown, `ans7`). Comprehension: which part proved the forward direction (Part 1, `ans8`) and which the converse (Part 2, `ans9`), both dropdowns.
+STRUCTURE: Nine boxes in one proof, each marked by its own tree. The order follows the proof, but no tree depends on another answer.
+RANDOMIZATION: Only the order of the options in each dropdown is shuffled; the proof is fixed.
+ANSWER TESTS: Algebraic boxes are compared with c_n*v_n, c_n/c_1*v_n, c_i*v_i and 0 by algebraic equivalence. Dropdowns need the right option.
+FEEDBACK: `ans2` = c_3*v_3 (third term instead of the n-th) gets 0 with a message. `ans3` matching c_n/c_n*v_n gets 0 with a message about dividing by c_n. `ans4` = c_n*v_n gets 0 with a message asking for c_i*v_i. `ans5` = c_n*v_n gets 0 with a message. The worked solution is the completed proof with both answers to the comprehension question. Penalty 0.1.
+KEYWORDS: linear dependence and independence; linear combinations; trivial and nontrivial solutions; proofs of an equivalence, linear dependence, linear combination, proof, if and only if, nontrivial solution, lemma, vectors
+
+<!-- written from the question by Claude Opus, 2026-11-29; edit it and the build keeps your text -->

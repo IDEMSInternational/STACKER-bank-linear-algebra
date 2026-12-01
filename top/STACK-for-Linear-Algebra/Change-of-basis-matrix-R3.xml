@@ -1,0 +1,377 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<quiz>
+  <question type="stack">
+    <name>
+      <text>Change of basis matrix R3</text>
+    </name>
+    <questiontext format="html">
+      <text><![CDATA[<p>Let \(E = \left\{\begin{matrix}
+\\ \\ \\ \end{matrix}\right. {@e1@}, {@e2@}, {@e3@} \left.\begin{matrix}\\ \\ \\ \end{matrix}\right\}\) be the standard basis for \(\mathbb{R}^3\).<br></p>
+<p>\(F =  \left\{\begin{matrix}
+\\ \\ \\ \end{matrix}\right. {@f1@}, {@f2@}, {@f3@}\left.\begin{matrix}\\ \\ \\ \end{matrix}\right\}\)  is another basis for \(\mathbb{R}^3\).</p>
+<p>a) Find the change of basis matrix from \(E\) to \(F\).<br></p>
+<p>[[input:ans1]] [[validation:ans1]]</p>
+<p>[[feedback:prt1]]</p>
+<p>b) Find the change of basis matrix from \(F\) to \(E\).<br></p>
+<p>[[input:ans2]] [[validation:ans2]]</p>
+<p>[[feedback:prt2]]</p>
+<p>c) For any two bases \(X\) and \(Y\) of a vector space \(V\) what is the relationship between \(P_{XY}\) and \(P_{YX}\),&nbsp;the change of bases matrices from \(X\) to \(Y\) and \(Y\) to \(X\) respectively?</p>
+<p>\(I\) is the identity matrix and \(0\) is the zero matrix.</p>
+<p>[[input:ans3]] [[validation:ans3]]</p>
+<p>[[feedback:prt3]]</p>]]></text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text><![CDATA[<h3>Worked Solution</h3>
+<p>Let \(E = \left\{\begin{matrix}
+\\ \\ \\ \end{matrix}\right. {@e1@}, {@e2@}, {@e3@} \left.\begin{matrix}\\ \\ \\ \end{matrix}\right\}\) be the standard basis for \(\mathbb{R}^3\).<br></p>
+<p>\(F =  \left\{\begin{matrix}
+\\ \\ \\ \end{matrix}\right. {@f1@}, {@f2@}, {@f3@}\left.\begin{matrix}\\ \\ \\ \end{matrix}\right\}\)  is another basis for \(\mathbb{R}^3\).</p>
+<p>a) Find the change of basis matrix from \(E\) to \(F\).<br></p>
+<p>The change of basis matrix from \(E\) to \(F\), denoted as \(P\), is found by expressing the vectors in \(F\) in terms of the vectors in \(E\) and then forming a matrix from the coefficients. The relationship can be expressed as:
+
+<p>\(E = PF\).</p>
+
+<p>To solve for \(P\), we can rearrange the equation and multiply both sides by the inverse of \(F\):</p>
+
+<p>\(P = E F^{-1}\).</p>
+<p>\({@invert(F)@} \times {@E@}={@ta1@}\)</p>
+<p></p>
+<p>b) Find the change of basis matrix from \(F\) to \(E\).<br></p>
+<p>The change of basis matrix from \(F\) to \(E\), denoted as \(Q\), is found by expressing the vectors in \(E\) in terms of the vectors in \(F\) and then forming a matrix from the coefficients. The relationship can be expressed as:
+<p>\(F = QE\).</p>
+
+<p>To solve for \(Q\), we can rearrange the equation and multiply both sides by the inverse of \(E\):</p>
+
+<p>\(Q = FE^{-1}\).</p>
+<p>\({@invert(E)@} \times {@F@}={@ta2@}\)</p>
+<p>c) For any two bases \(X\) and \(Y\) of a vector space \(V\) what is the relationship between \(P_{XY}\) and \(P_{YX}\), the change of bases matrices from \(X\) to \(Y\) and \(Y\) to \(X\) respectively?</p>
+<p>\(I\) is the identity matrix and \(0\) is the zero matrix.</p>
+<p>Mathematically, this relationship can be expressed as:</p>
+
+<p>\(P_{XY} \cdot P_{YX} = I\) or \(P_{YX} \cdot P_{XY} = I\)</p>
+
+<p>where \(I\) is the identity matrix.</p>]]></text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.1000000</penalty>
+    <hidden>0</hidden>
+    <idnumber></idnumber>
+    <stackversion>
+      <text>2023060500</text>
+    </stackversion>
+    <questionvariables>
+      <text>e1:transpose([1,0,0])
+e2:transpose([0,1,0])
+e3:transpose([0,0,1])
+E:matrix([1, 0, 0], [0, 1, 0], [0, 0, 1])
+F:matrix([rand(5)+1, -(rand(5)+1), 0], [rand(5)+1, 1, 1], [0, rand(5)+1, 0])
+f1:transpose([F[1,1],F[2,1],F[3,1]])
+f2:transpose([F[1,2],F[2,2],F[3,2]])
+f3:transpose([F[1,3],F[2,3],F[3,3]])
+ta1:invert(F).E
+ta2:invert(E).F
+ta3:[[P_XY = P_YX, false], [P_XY * P_YX = I, true], [P_XY * P_YX = 0, false], [P_XY + P_YX = 0, false]];
+ta3:random_permutation(ta3);
+tac3:mcq_correct(ta3)</text>
+    </questionvariables>
+    <specificfeedback format="html">
+      <text></text>
+    </specificfeedback>
+    <questionnote format="moodle_auto_format">
+      <text><![CDATA[<p>Let \(E = \{{@e1@}, {@e2@}, {@e3@}\}\) be the standard basis for \(\mathbb{R}^3\).<br></p>
+<p>\(F = \{{@f1@}, {@f2@}, {@f3@}\}\) is another basis for&nbsp;\(\mathbb{R}^3\).</p>
+<p>\(E\) to \(F\) \(={@ta1@}\)</p>
+<p>\(F\) to \(E\) \(= {@ta2@}\)</p>
+<p>{@first(tac3)@}</p>]]></text>
+    </questionnote>
+    <questiondescription format="moodle_auto_format">
+      <text><![CDATA[<p id="author">Godfrey Wabwire</p>
+<p id="concept">N/Ap>
+<p id="reviewer">Emmaculate Odhiambo</p>
+<p id="reviewer">Georg Osang</p>
+<p id="description">The question requires the student to find change of basis matrices and their relationship for the Given bases \(E\) and \(F\) in \(\mathbb{R}^3\)</p>]]></text>
+    </questiondescription>
+    <questionsimplify>1</questionsimplify>
+    <assumepositive>0</assumepositive>
+    <assumereal>0</assumereal>
+    <prtcorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:green;"><i class="fa fa-check"></i></span> Correct answer, well done.]]></text>
+    </prtcorrect>
+    <prtpartiallycorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:orange;"><i class="fa fa-adjust"></i></span> Your answer is partially correct.]]></text>
+    </prtpartiallycorrect>
+    <prtincorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:red;"><i class="fa fa-times"></i></span> Incorrect answer.]]></text>
+    </prtincorrect>
+    <decimals>.</decimals>
+    <scientificnotation>*10</scientificnotation>
+    <multiplicationsign>dot</multiplicationsign>
+    <sqrtsign>1</sqrtsign>
+    <complexno>i</complexno>
+    <inversetrig>cos-1</inversetrig>
+    <logicsymbol>lang</logicsymbol>
+    <matrixparens>[</matrixparens>
+    <isbroken>0</isbroken>
+    <variantsselectionseed></variantsselectionseed>
+    <input>
+      <name>ans1</name>
+      <type>matrix</type>
+      <tans>ta1</tans>
+      <boxsize>5</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans2</name>
+      <type>matrix</type>
+      <tans>ta2</tans>
+      <boxsize>5</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans3</name>
+      <type>radio</type>
+      <tans>ta3</tans>
+      <boxsize>15</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>0</mustverify>
+      <showvalidation>0</showvalidation>
+      <options>nonotanswered</options>
+    </input>
+    <prt>
+      <name>prt1</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text></text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>checks for correct answer</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans1</sans>
+        <tans>ta1</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>1</falsenextnode>
+        <falseanswernote>prt1-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>1</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans1</sans>
+        <tans>ta2</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>+</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-2-T</trueanswernote>
+        <truefeedback format="html">
+          <text>It looks like you computed the change of basis matrix from \(F\) to \(E\) instead of the change of basis matrix from \(E\) to \(F\).</text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt1-2-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prt2</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text></text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>checks for correct answer</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans2</sans>
+        <tans>ta2</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt2-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>1</falsenextnode>
+        <falseanswernote>prt2-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>1</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans2</sans>
+        <tans>ta1</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>+</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt2-2-T</trueanswernote>
+        <truefeedback format="html">
+          <text>It looks like you computed the change of basis matrix from \(E\) to \(F\) instead of the change of basis matrix from \(F\) to \(E\).</text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt2-2-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prt3</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text></text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>checks for correct answer</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans3</sans>
+        <tans>first(tac3)</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt3-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt3-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <deployedseed>305185708</deployedseed>
+    <deployedseed>1912537752</deployedseed>
+    <deployedseed>1214450840</deployedseed>
+    <deployedseed>960456922</deployedseed>
+    <deployedseed>453208599</deployedseed>
+    <deployedseed>1246226114</deployedseed>
+    <deployedseed>393638251</deployedseed>
+    <deployedseed>448295642</deployedseed>
+    <deployedseed>1646249922</deployedseed>
+    <deployedseed>588717510</deployedseed>
+    <deployedseed>912544727</deployedseed>
+    <deployedseed>889129841</deployedseed>
+    <deployedseed>661991779</deployedseed>
+    <deployedseed>698961349</deployedseed>
+    <deployedseed>99936941</deployedseed>
+    <deployedseed>1740891077</deployedseed>
+    <deployedseed>1864786808</deployedseed>
+    <deployedseed>5314525</deployedseed>
+    <deployedseed>989768961</deployedseed>
+    <deployedseed>600212071</deployedseed>
+    <qtest>
+      <testcase>1</testcase>
+      <description></description>
+      <testinput>
+        <name>ans1</name>
+        <value>ta1</value>
+      </testinput>
+      <testinput>
+        <name>ans2</name>
+        <value>ta2</value>
+      </testinput>
+      <testinput>
+        <name>ans3</name>
+        <value>first(mcq_correct(ta3))</value>
+      </testinput>
+      <expected>
+        <name>prt1</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt1-1-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt2</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt2-1-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt3</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt3-1-T</expectedanswernote>
+      </expected>
+    </qtest>
+  </question>
+</quiz>

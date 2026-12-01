@@ -1,0 +1,178 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<quiz>
+  <question type="stack">
+    <name>
+      <text>Computing inner product of two vectors</text>
+    </name>
+    <questiontext format="moodle_auto_format">
+      <text><![CDATA[<p>Given two vectors  \(u\) and \(v\) such that;</p>
+<p>\(u=\bf {@u@}\) and \(v=\bf {@v@}\) </p>
+<p>Let <\(u, v\)>  be the inner product of the vector </p>
+<p>Compute: </p>
+<p>i) <\(u, v\)>\(=\)[[input:ans1]] [[validation:ans1]][[feedback:prt1]]</p>]]></text>
+    </questiontext>
+    <generalfeedback format="moodle_auto_format">
+      <text><![CDATA[<p><b>Worked solution</b></p>
+<p>First, we will get the transpose of \(u\) by interchanging its columns into rows.</p>
+<p>\(u^T={@u_transpose@}\)</p>
+<p>Thereafter we will multiply the transpose of vector  \(u\) and the vector \(v\) as shown below inorder to get the inner product.</p>
+<p>\(u^T\cdot v={@u_transpose@}\cdot {@v@}\)</p>
+<p>\(\quad\quad={@u_transpose[1,1].v[1,1]@}+{@u_transpose[1,2].v[2,1]@}+{@u_transpose[1,3].v[3,1]@}\)</p>
+<p>\(\quad\quad={@inner_pr@}\)</p>]]></text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.1000000</penalty>
+    <hidden>0</hidden>
+    <idnumber></idnumber>
+    <stackversion>
+      <text>2022071300</text>
+    </stackversion>
+    <questionvariables>
+      <text>/*Defining the question variables*/
+u:rand(matrix([3],[5],[2]));
+v:rand(matrix([2],[3],[4]));
+u_transpose:transpose(u);
+v_transpose:transpose(v);
+aa:u_transpose[1,1].v[1,1];
+bb:u_transpose[1,2].v[2,1];
+cc:u_transpose[1,3].v[3,1];
+dd:aa+bb+cc;
+/*model answer*/
+inner_pr:u_transpose.v;/*inner product*/
+outer_pr:u.v_transpose;/*outer product*/</text>
+    </questionvariables>
+    <specificfeedback format="html">
+      <text></text>
+    </specificfeedback>
+    <questionnote format="moodle_auto_format">
+      <text>{@inner_pr@}</text>
+    </questionnote>
+    <questiondescription format="moodle_auto_format">
+      <text></text>
+    </questiondescription>
+    <questionsimplify>1</questionsimplify>
+    <assumepositive>0</assumepositive>
+    <assumereal>0</assumereal>
+    <prtcorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:green;"><i class="fa fa-check"></i></span> Correct answer, well done.]]></text>
+    </prtcorrect>
+    <prtpartiallycorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:orange;"><i class="fa fa-adjust"></i></span> Your answer is partially correct.]]></text>
+    </prtpartiallycorrect>
+    <prtincorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:red;"><i class="fa fa-times"></i></span> Incorrect answer.]]></text>
+    </prtincorrect>
+    <decimals>.</decimals>
+    <scientificnotation>*10</scientificnotation>
+    <multiplicationsign>dot</multiplicationsign>
+    <sqrtsign>1</sqrtsign>
+    <complexno>i</complexno>
+    <inversetrig>cos-1</inversetrig>
+    <logicsymbol>lang</logicsymbol>
+    <matrixparens>[</matrixparens>
+    <isbroken>0</isbroken>
+    <variantsselectionseed></variantsselectionseed>
+    <input>
+      <name>ans1</name>
+      <type>numerical</type>
+      <tans>inner_pr</tans>
+      <boxsize>15</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <prt>
+      <name>prt1</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text></text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans1</sans>
+        <tans>inner_pr</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt1-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <deployedseed>1963668641</deployedseed>
+    <deployedseed>1492114889</deployedseed>
+    <deployedseed>98172293</deployedseed>
+    <deployedseed>261939880</deployedseed>
+    <deployedseed>1478311376</deployedseed>
+    <deployedseed>1929891303</deployedseed>
+    <deployedseed>455255506</deployedseed>
+    <deployedseed>1656145340</deployedseed>
+    <deployedseed>1767063591</deployedseed>
+    <deployedseed>229523713</deployedseed>
+    <deployedseed>4198645</deployedseed>
+    <deployedseed>1167808177</deployedseed>
+    <deployedseed>131837342</deployedseed>
+    <deployedseed>2071027858</deployedseed>
+    <deployedseed>1209458213</deployedseed>
+    <deployedseed>1211867617</deployedseed>
+    <deployedseed>877102683</deployedseed>
+    <deployedseed>1605796207</deployedseed>
+    <deployedseed>1319480288</deployedseed>
+    <deployedseed>783557280</deployedseed>
+    <deployedseed>441327492</deployedseed>
+    <deployedseed>1335254718</deployedseed>
+    <deployedseed>1223346686</deployedseed>
+    <deployedseed>928166</deployedseed>
+    <deployedseed>721944137</deployedseed>
+    <deployedseed>1625770750</deployedseed>
+    <deployedseed>473897287</deployedseed>
+    <deployedseed>472811138</deployedseed>
+    <deployedseed>724604245</deployedseed>
+    <deployedseed>1329770141</deployedseed>
+    <deployedseed>736539916</deployedseed>
+    <deployedseed>1880322724</deployedseed>
+    <deployedseed>1275204845</deployedseed>
+    <deployedseed>1115767405</deployedseed>
+    <deployedseed>342693231</deployedseed>
+    <deployedseed>1123847603</deployedseed>
+    <deployedseed>568352060</deployedseed>
+    <deployedseed>1502369244</deployedseed>
+    <deployedseed>421032806</deployedseed>
+    <deployedseed>1748128864</deployedseed>
+    <deployedseed>1753738277</deployedseed>
+    <deployedseed>1468725851</deployedseed>
+    <deployedseed>1304756370</deployedseed>
+    <deployedseed>1162139238</deployedseed>
+    <deployedseed>543011742</deployedseed>
+    <deployedseed>590876245</deployedseed>
+    <deployedseed>1606961371</deployedseed>
+    <deployedseed>426117451</deployedseed>
+    <deployedseed>151358298</deployedseed>
+    <deployedseed>284868155</deployedseed>
+  </question>
+</quiz>

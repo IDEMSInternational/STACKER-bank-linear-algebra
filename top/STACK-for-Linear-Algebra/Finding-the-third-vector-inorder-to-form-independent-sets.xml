@@ -1,0 +1,144 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<quiz>
+  <question type="stack">
+    <name>
+      <text>Finding the third vector inorder to form independent sets</text>
+    </name>
+    <questiontext format="html">
+      <text><![CDATA[<p>You are given the vectors: \[ \mathbf{u} = {@transpose(matrix(v1))@},\quad \mathbf{v} =&nbsp;{@transpose(matrix(v2))@}. \] <br> Find a third vector \(\mathbf{w}\) so that \(\{ \mathbf{u}, \mathbf{v}, \mathbf{w}\}\) form a independent set. <br>[[input:ans1]] [[validation:ans1]]</p><p>[[feedback:Result]]</p>]]></text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text><![CDATA[<h3>Worked Solution</h3>
+<p>The two given vectors \( {@transpose(matrix(v1))@}, {@transpose(matrix(v2))@}&nbsp;\) and the third vector should form a matrix whose rowspace has dimension 3 (or whose rank is dimension 3). So for example, \[{@m@}\] has rank 3 since after reduction to Echelon form, we have three non-zero rows.</p><p>Hence, \(\mathbf{w} = {@v3@}\) is one possible solution.</p>]]></text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.0000000</penalty>
+    <hidden>0</hidden>
+    <idnumber></idnumber>
+    <stackversion>
+      <text>2023060500</text>
+    </stackversion>
+    <questionvariables>
+      <text>v1:[rand(9)+1,rand_with_step(-9,9,1),rand_with_step(-9,9,1)];
+v2:[0,rand_with_step(-9,9,1),rand_with_step(-9,9,1)];
+v3:[v1[1]+v2[1],v1[2]+v2[2],v1[3]+v2[3]+1];
+ta:transpose(matrix(v3));
+m:matrix(v1,v2,v3);</text>
+    </questionvariables>
+    <specificfeedback format="html">
+      <text></text>
+    </specificfeedback>
+    <questionnote format="moodle_auto_format">
+      <text>\({@v1@}, {@v2@}\), linearly independent, possibly \( {@ta@}\)</text>
+    </questionnote>
+    <questiondescription format="moodle_auto_format">
+      <text><![CDATA[<p id="author">Godfrey Wabwire</p>
+<p id="concept">NA</p>
+<p id="reviewer">Nixson Kiplagat</p>
+<p id="reviewer">Wastalas Motognon</p>
+<p id="description">Given two vectors, \(\mathbf{u}\) and \(\mathbf{v}\), this question asks the student to find a third vector, \(\mathbf{w}\), such that the set \(\{\mathbf{u}, \mathbf{v}, \mathbf{w}\}\) becomes linearly independent. In other words, the task is to determine a suitable vector \(\mathbf{w}\) that, when added to the existing set, forms a set of vectors that are not linearly dependent on each other.</p>]]></text>
+    </questiondescription>
+    <questionsimplify>1</questionsimplify>
+    <assumepositive>0</assumepositive>
+    <assumereal>0</assumereal>
+    <prtcorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:green;"><i class="fa fa-check"></i></span> Correct answer, well done.]]></text>
+    </prtcorrect>
+    <prtpartiallycorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:orange;"><i class="fa fa-adjust"></i></span> Your answer is partially correct.]]></text>
+    </prtpartiallycorrect>
+    <prtincorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:red;"><i class="fa fa-times"></i></span> Incorrect answer.]]></text>
+    </prtincorrect>
+    <decimals>.</decimals>
+    <scientificnotation>*10</scientificnotation>
+    <multiplicationsign>dot</multiplicationsign>
+    <sqrtsign>1</sqrtsign>
+    <complexno>i</complexno>
+    <inversetrig>cos-1</inversetrig>
+    <logicsymbol>lang</logicsymbol>
+    <matrixparens>[</matrixparens>
+    <isbroken>0</isbroken>
+    <variantsselectionseed></variantsselectionseed>
+    <input>
+      <name>ans1</name>
+      <type>matrix</type>
+      <tans>ta</tans>
+      <boxsize>3</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>1</requirelowestterms>
+      <checkanswertype>1</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <prt>
+      <name>Result</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text>m[3,1]:ans1[1,1];
+m[3,2]:ans1[2,1];
+m[3,3]:ans1[3,1];
+rkanswer:rank(m);</text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>Checks for correct answer</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>rkanswer</sans>
+        <tans>3</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty>0</truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>Result-0-T </trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty>0</falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>Result-0-F </falseanswernote>
+        <falsefeedback format="html">
+          <text><![CDATA[<p>The rank of the matrix \({@transpose(m)@}\) is less then 3, hence the three vectors are <b>not</b> linearly independent.</p>]]></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <deployedseed>891161102</deployedseed>
+    <deployedseed>1742648006</deployedseed>
+    <deployedseed>1284091574</deployedseed>
+    <deployedseed>1038693300</deployedseed>
+    <deployedseed>1785909292</deployedseed>
+    <deployedseed>2048514027</deployedseed>
+    <deployedseed>1703577164</deployedseed>
+    <deployedseed>715478163</deployedseed>
+    <deployedseed>44594615</deployedseed>
+    <deployedseed>1843819165</deployedseed>
+    <deployedseed>1534775733</deployedseed>
+    <qtest>
+      <testcase>1</testcase>
+      <description></description>
+      <testinput>
+        <name>ans1</name>
+        <value>ta</value>
+      </testinput>
+      <expected>
+        <name>Result</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>Result-0-T</expectedanswernote>
+      </expected>
+    </qtest>
+  </question>
+</quiz>

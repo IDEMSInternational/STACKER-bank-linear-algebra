@@ -1,0 +1,226 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<quiz>
+  <question type="stack">
+    <name>
+      <text>Finding Scalars p and q in Linear Transformation Problem</text>
+    </name>
+    <questiontext format="html">
+      <text><![CDATA[<p>Let \(T:\mathbb{R}^2\rightarrow&nbsp;\mathbb{R}^2\) be a linear transformation. &nbsp;Let \(\mathbf{u}, \mathbf{v}\) be vectors and let \(p,q\) be numbers. &nbsp;Suppose<br>\[ T(\mathbf{u}) = {@Tu@} \quad \text{ and }\quad T(\mathbf{v}) = {@Tv@}\]</p>
+<br>If
+<br>\[ T(p\mathbf{u}+q\mathbf{v}) = {@Ta@}.\]
+<br>Find the values of \(p\) and \(q\)?
+<br>\({@transpose(matrix([p,q]))@}=\)[[input:ans1]] [[validation:ans1]] [[feedback:prt1]]]]></text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text><![CDATA[<h3>Worked Solution</h3>
+<p>Since \(T\) is linear<br>\[ T(p\mathbf{u}+q\mathbf{v}) = pT(\mathbf{u})+qT(\mathbf{v}).\]<br>We are therefore trying to solve \[p{@Tu@}+q{@Tv@} = {@Ta@}.\]</p>
+<p>Which is just a system of simultaneous equation that can be solved in any of the standard way \(2\) linear equations.</p>
+<p>If we write this as matrix multiplication:</p>
+<p>\[ &nbsp;{@M@} {@transpose(matrix([p,q]))@}={@Ta@}.\]</p>
+<p>one new way to solve this is to invert {@M@} to get</p>
+<p>\[ {@M@}^{-1} = {@I@}.\]
+<br>So that 
+<br>\[ {@transpose(matrix([p,q]))@} ={@I@}{@Ta@} = {@I.Ta@}.\]
+<br>Therefore \(p={@tp@}\) and \(q={@tq@}.\)</p>]]></text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.1000000</penalty>
+    <hidden>0</hidden>
+    <idnumber></idnumber>
+    <stackversion>
+      <text>2023060500</text>
+    </stackversion>
+    <questionvariables>
+      <text>tp:2+rand(4)
+tq:-2-rand(4)
+r1:[2+rand(2),1]
+r2:[1,5+rand(1)]
+Tu:transpose(matrix(r1))
+Tv:transpose(matrix(r2))
+Ta:tp*Tu+tq*Tv
+M:matrix(r1,r2)
+I:invert(M)
+ta:I.Ta
+ta2:transpose(matrix([tq,tp]))</text>
+    </questionvariables>
+    <specificfeedback format="html">
+      <text></text>
+    </specificfeedback>
+    <questionnote format="moodle_auto_format">
+      <text><![CDATA[<br>\( M={@M@}, T(p\mathbf{u}+q\mathbf{v}) = {@Ta@}, [p,q] = {@[tp,tq]@}\)]]></text>
+    </questionnote>
+    <questiondescription format="moodle_auto_format">
+      <text><![CDATA[<p id="author">Godfrey Wabwire</p>
+<p id="concept">N/Ap>
+<p id="reviewer">Emmaculate Odhiambo</p>
+<p id="reviewer">Georg Osang</p>
+<p id="description">The question involves a linear transformation \( T \) from \( \mathbb{R}^2 \) to \( \mathbb{R}^2 \). Given vectors \( \mathbf{u} \) and \( \mathbf{v} \), find \( p \) and \( q \) such that \( T(p\mathbf{u} + q\mathbf{v}) \) equals a given vector.</p>]]></text>
+    </questiondescription>
+    <questionsimplify>1</questionsimplify>
+    <assumepositive>0</assumepositive>
+    <assumereal>0</assumereal>
+    <prtcorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:green;"><i class="fa fa-check"></i></span> Correct answer, well done.]]></text>
+    </prtcorrect>
+    <prtpartiallycorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:orange;"><i class="fa fa-adjust"></i></span> Your answer is partially correct.]]></text>
+    </prtpartiallycorrect>
+    <prtincorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:red;"><i class="fa fa-times"></i></span> Incorrect answer.]]></text>
+    </prtincorrect>
+    <decimals>.</decimals>
+    <scientificnotation>*10</scientificnotation>
+    <multiplicationsign>dot</multiplicationsign>
+    <sqrtsign>1</sqrtsign>
+    <complexno>i</complexno>
+    <inversetrig>cos-1</inversetrig>
+    <logicsymbol>lang</logicsymbol>
+    <matrixparens>[</matrixparens>
+    <isbroken>0</isbroken>
+    <variantsselectionseed></variantsselectionseed>
+    <input>
+      <name>ans1</name>
+      <type>matrix</type>
+      <tans>ta</tans>
+      <boxsize>5</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <prt>
+      <name>prt1</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text></text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>checks for correct answer</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans1</sans>
+        <tans>ta</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>1</falsenextnode>
+        <falseanswernote>prt1-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>1</name>
+        <description>checks for the transpose of the matrix</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans1</sans>
+        <tans>ta2</tans>
+        <testoptions></testoptions>
+        <quiet>1</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-2-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p>Your answer is consistent with getting \(p\) and \(q\) back to front. &nbsp;Is that what you have done?</p>]]></text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt1-2-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <deployedseed>1555482935</deployedseed>
+    <deployedseed>1199005869</deployedseed>
+    <deployedseed>582364726</deployedseed>
+    <deployedseed>1548651226</deployedseed>
+    <deployedseed>710514976</deployedseed>
+    <deployedseed>1147921210</deployedseed>
+    <deployedseed>1908336633</deployedseed>
+    <deployedseed>1713443112</deployedseed>
+    <deployedseed>607034086</deployedseed>
+    <deployedseed>1865091988</deployedseed>
+    <deployedseed>1124694699</deployedseed>
+    <deployedseed>1250921495</deployedseed>
+    <deployedseed>1235539810</deployedseed>
+    <deployedseed>575871548</deployedseed>
+    <deployedseed>392106335</deployedseed>
+    <deployedseed>1447517835</deployedseed>
+    <deployedseed>550742191</deployedseed>
+    <deployedseed>966029228</deployedseed>
+    <deployedseed>1086809523</deployedseed>
+    <deployedseed>1879800571</deployedseed>
+    <deployedseed>2000424064</deployedseed>
+    <deployedseed>1011406457</deployedseed>
+    <deployedseed>293883362</deployedseed>
+    <deployedseed>544415606</deployedseed>
+    <deployedseed>1885475205</deployedseed>
+    <qtest>
+      <testcase>1</testcase>
+      <description></description>
+      <testinput>
+        <name>ans1</name>
+        <value>ta</value>
+      </testinput>
+      <expected>
+        <name>prt1</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt1-1-T</expectedanswernote>
+      </expected>
+    </qtest>
+    <qtest>
+      <testcase>2</testcase>
+      <description></description>
+      <testinput>
+        <name>ans1</name>
+        <value>ta2</value>
+      </testinput>
+      <expected>
+        <name>prt1</name>
+        <expectedscore>0.0000000</expectedscore>
+        <expectedpenalty>0.1000000</expectedpenalty>
+        <expectedanswernote>prt1-2-T</expectedanswernote>
+      </expected>
+    </qtest>
+    <qtest>
+      <testcase>3</testcase>
+      <description></description>
+      <testinput>
+        <name>ans1</name>
+        <value>matrix([tp+1],[tq])</value>
+      </testinput>
+      <expected>
+        <name>prt1</name>
+        <expectedscore>0.0000000</expectedscore>
+        <expectedpenalty>0.1000000</expectedpenalty>
+        <expectedanswernote>prt1-2-F</expectedanswernote>
+      </expected>
+    </qtest>
+  </question>
+</quiz>

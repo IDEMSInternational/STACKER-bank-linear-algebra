@@ -1,0 +1,519 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<quiz>
+  <question type="stack">
+    <name>
+      <text>Solving systems of Linear Equations using Gaussian Elimination</text>
+    </name>
+    <questiontext format="moodle_auto_format">
+      <text><![CDATA[<p>Solve the following system of linear equations using the method of Gaussian Elimination:</p>
+<p>\(
+\begin{align*}
+{@A4[1,1]*x@} + {@A4[1,2]*y@} &= {@A4[1,3]@}\\
+{@A4[2,1]*x@} + {@A4[2,2]*y@}&= {@A4[2,3]@}\\
+\end{align*}
+\)</p>
+<p>
+<ol>
+<li>Write the augmented matrix for the system of equations</li>
+<p> [[input:ans1]] [[validation:ans1]] [[feedback:prt1]]</p>
+<br>
+<li>Write the RRE form of the matrix. </li>
+<p>[[input:ans2]] [[validation:ans2]] [[feedback:prt2]]</p>
+<br>
+<li>Determine the solution to the system of the equations.
+<p>\(x=\) [[input:ans3]] [[validation:ans3]]</p>
+<p>\(y=\) [[input:ans4]] [[validation:ans4]]</p>
+<p>[[feedback:prt3]]</p>
+</li>
+<ol>
+</p>]]></text>
+    </questiontext>
+    <generalfeedback format="moodle_auto_format">
+      <text><![CDATA[<h3>Worked Solution</h3>
+<p>\(
+\begin{align*}
+{@A4[1,1]*x@} + {@A4[1,2]*y@} &= {@A4[1,3]@}\\
+{@A4[2,1]*x@} + {@A4[2,2]*y@}&= {@A4[2,3]@}\\
+\end{align*}
+\)</p>
+
+<p>The Augmented matrix will be:  {@A4@}</p>
+<p> We'll take the matrix and perform the following operations.</p>
+
+<p>\(
+\begin{align*}
+\textbf{Step 1}  && R_2 \leftarrow {@1/mult_const[2]@}R_2 : {@A5@} \\
+ \textbf{Step 2}  && R_2 \leftarrow {@add_const[4]@}R_2 - R_1: {@A6@} \\
+\textbf{Step 3}  && R_1 \leftarrow {@mult_const[2]@}R_1 : {@A7@} \\
+\textbf{Step 4}  && R_1 \leftarrow -{@add_const[1]@}R_2 +R_1 : {@A8@} \\
+\end{align*}
+\)</p>
+<p> </p>
+<p>Therefore, the solutions of the system will be:</p>
+<p>\[ x= {@ans_x@} \] </p>
+<p>\[y={@ans_y@} \]</p>]]></text>
+    </generalfeedback>
+    <defaultgrade>2.0000000</defaultgrade>
+    <penalty>0.1000000</penalty>
+    <hidden>0</hidden>
+    <idnumber></idnumber>
+    <stackversion>
+      <text>2023060500</text>
+    </stackversion>
+    <questionvariables>
+      <text>ans_y:rand(10)-5;
+ans_x:rand(10)-5;
+rrefA: matrix(
+    [1,0,ans_x],
+    [0,1,ans_y]
+);
+ta2:rrefA;
+
+/* ----- FUNCTIONS*/
+/* multiplies a specific row in the given matrix by a constant value. */
+row_times_const(matrix, row_no, const) := block(
+    A:copymatrix(matrix),
+    A[row_no]: const*A[row_no],
+    return(A)
+);
+
+/* swaps two rows in the given matrix; row_no1 and row_no2 in matrix */
+swap_rows(matrix, row_no1, row_no2) := block(
+    A:copymatrix(matrix),
+    A[row_no1]: matrix[row_no2],
+    A[row_no2]: matrix[row_no1],
+    return(A)
+);
+
+/* Add a multiple of one row to another row in the matrix.*/
+sum_rows(matrix, row_no1, row_no2, const) := block(
+    A:copymatrix(matrix),
+    A[row_no1]: matrix[row_no1] + const*matrix[row_no2],
+    return(A)
+);
+/* ----- END FUNCTIONS */
+/* manipulation constants */
+mult_const: [1/2, 2, 3];
+add_const: [4, 2, 1/2, 1, 3, 2];
+/* Going from the solution matrix in RREF to the quesiton matrix */
+A1: sum_rows(rrefA, 1, 2, add_const[1]);
+A2: row_times_const(A1, 1, mult_const[1]);
+A3: sum_rows(A2, 2, 1, add_const[4]);
+A4: row_times_const(A3, 2, mult_const[2]); /*systems eQn*/
+ta1:A4;
+/*Worked soln step-by-step*/
+A5: row_times_const(A4, 2, 1/mult_const[2]);
+A6: sum_rows(A5, 2, 1, -add_const[4]);
+A7: row_times_const(A6, 1, 1/mult_const[1]);
+A8: sum_rows(A7, 1, 2, -add_const[1]);
+
+ta3:ans_x;
+ta4:ans_y;
+</text>
+    </questionvariables>
+    <specificfeedback format="html">
+      <text></text>
+    </specificfeedback>
+    <questionnote format="moodle_auto_format">
+      <text><![CDATA[<p>\(
+\begin{align*}
+{@A4[1,1]*x@} + {@A4[1,2]*y@} &= {@A4[1,3]@}\\
+{@A4[2,1]*x@} + {@A4[2,2]*y@}&= {@A4[2,3]@}\\
+\end{align*}
+\)</p>
+<p>Augmented matrix for the system of equations :  \({@ta1@}\)</p>
+
+<p> RRE form of the matrix:  \({@ta2@}\)</p>
+
+
+<p>\(x={@ta3@},y={@ta4@}\)</p>]]></text>
+    </questionnote>
+    <questiondescription format="html">
+      <text><![CDATA[<p id="author">Mary</p>
+<p id="concept">a design document, not public (its link removed by STACKER, 2026-11-27)</p>
+<p id="reviewer">Emmaculate Odhiambo</p>
+<p id="reviewer">Juma Zevick</p>
+<p id="description">Using the Guasian Elimination method to find the solution of x,y and z from a systems of equations.</p>]]></text>
+    </questiondescription>
+    <questionsimplify>1</questionsimplify>
+    <assumepositive>0</assumepositive>
+    <assumereal>0</assumereal>
+    <prtcorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:green;"><i class="fa fa-check"></i></span> Correct answer, well done.]]></text>
+    </prtcorrect>
+    <prtpartiallycorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:orange;"><i class="fa fa-adjust"></i></span> Your answer is partially correct.]]></text>
+    </prtpartiallycorrect>
+    <prtincorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:red;"><i class="fa fa-times"></i></span> Incorrect answer.]]></text>
+    </prtincorrect>
+    <decimals>.</decimals>
+    <scientificnotation>*10</scientificnotation>
+    <multiplicationsign>none</multiplicationsign>
+    <sqrtsign>1</sqrtsign>
+    <complexno>i</complexno>
+    <inversetrig>cos-1</inversetrig>
+    <logicsymbol>lang</logicsymbol>
+    <matrixparens>[</matrixparens>
+    <isbroken>0</isbroken>
+    <variantsselectionseed></variantsselectionseed>
+    <input>
+      <name>ans1</name>
+      <type>matrix</type>
+      <tans>ta1</tans>
+      <boxsize>5</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans2</name>
+      <type>matrix</type>
+      <tans>ta2</tans>
+      <boxsize>5</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans3</name>
+      <type>algebraic</type>
+      <tans>ta3</tans>
+      <boxsize>5</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>0</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans4</name>
+      <type>algebraic</type>
+      <tans>ta4</tans>
+      <boxsize>5</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <prt>
+      <name>prt1</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text></text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>Checks for correct answer</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans1</sans>
+        <tans>ta1</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt1-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prt2</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text></text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>Checks for correct answer</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans2</sans>
+        <tans>ta2</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt2-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>1</falsenextnode>
+        <falseanswernote>prt2-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>1</name>
+        <description>Checks for echelon form of the matrix</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans2</sans>
+        <tans>echelon(A)</tans>
+        <testoptions></testoptions>
+        <quiet>1</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>0.5</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt2-2-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p>Finding the echelon form of a matrix is a precursor step to finding the Reduced Row Echelon Form (RREF).</p>
+<p>In this case you should find the Reduced Row Echelon Form (RREF) of the matrix.</p>]]></text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt2-2-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prt3</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text></text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>Checks for correct answer value of x</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans3</sans>
+        <tans>ta3</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt3-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>1</falsenextnode>
+        <falseanswernote>prt3-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>1</name>
+        <description>Checks for correct answer value of y</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans4</sans>
+        <tans>ta4</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>+</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt3-2-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt3-2-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <deployedseed>450810240</deployedseed>
+    <deployedseed>1433062839</deployedseed>
+    <deployedseed>1456058640</deployedseed>
+    <deployedseed>304663023</deployedseed>
+    <deployedseed>715164182</deployedseed>
+    <deployedseed>7655779</deployedseed>
+    <deployedseed>1785766223</deployedseed>
+    <deployedseed>1777496000</deployedseed>
+    <deployedseed>252573374</deployedseed>
+    <deployedseed>709722043</deployedseed>
+    <deployedseed>1511534909</deployedseed>
+    <deployedseed>1999961629</deployedseed>
+    <deployedseed>321273679</deployedseed>
+    <deployedseed>968448296</deployedseed>
+    <deployedseed>677811195</deployedseed>
+    <deployedseed>286719133</deployedseed>
+    <deployedseed>1160654531</deployedseed>
+    <deployedseed>1520589653</deployedseed>
+    <deployedseed>475472611</deployedseed>
+    <deployedseed>1574353359</deployedseed>
+    <deployedseed>163962000</deployedseed>
+    <deployedseed>273060524</deployedseed>
+    <deployedseed>32801483</deployedseed>
+    <deployedseed>1345774629</deployedseed>
+    <deployedseed>1765729531</deployedseed>
+    <deployedseed>375932214</deployedseed>
+    <deployedseed>1341333361</deployedseed>
+    <deployedseed>600600625</deployedseed>
+    <deployedseed>245331930</deployedseed>
+    <deployedseed>543460616</deployedseed>
+    <deployedseed>285589254</deployedseed>
+    <deployedseed>771657998</deployedseed>
+    <deployedseed>696608401</deployedseed>
+    <deployedseed>1724500074</deployedseed>
+    <deployedseed>2089502629</deployedseed>
+    <deployedseed>744336036</deployedseed>
+    <deployedseed>820623409</deployedseed>
+    <deployedseed>726709021</deployedseed>
+    <deployedseed>1464950635</deployedseed>
+    <deployedseed>2081674067</deployedseed>
+    <deployedseed>370878676</deployedseed>
+    <deployedseed>807487540</deployedseed>
+    <deployedseed>1819966977</deployedseed>
+    <deployedseed>1968630887</deployedseed>
+    <deployedseed>1280173275</deployedseed>
+    <deployedseed>2012374471</deployedseed>
+    <deployedseed>1284252472</deployedseed>
+    <deployedseed>19342960</deployedseed>
+    <deployedseed>1205015128</deployedseed>
+    <deployedseed>1829773014</deployedseed>
+    <deployedseed>2037241525</deployedseed>
+    <deployedseed>1102944234</deployedseed>
+    <deployedseed>430766031</deployedseed>
+    <deployedseed>1549459618</deployedseed>
+    <deployedseed>1752986744</deployedseed>
+    <deployedseed>173992583</deployedseed>
+    <deployedseed>892650178</deployedseed>
+    <deployedseed>138227923</deployedseed>
+    <deployedseed>1994763406</deployedseed>
+    <deployedseed>1775961359</deployedseed>
+    <deployedseed>2032566193</deployedseed>
+    <deployedseed>1539169647</deployedseed>
+    <deployedseed>1476078765</deployedseed>
+    <deployedseed>986281431</deployedseed>
+    <deployedseed>1520237877</deployedseed>
+    <deployedseed>779224217</deployedseed>
+    <deployedseed>1380477256</deployedseed>
+    <deployedseed>931911671</deployedseed>
+    <deployedseed>1785186537</deployedseed>
+    <deployedseed>86115361</deployedseed>
+    <deployedseed>1024417869</deployedseed>
+    <deployedseed>563871568</deployedseed>
+    <deployedseed>1106218009</deployedseed>
+    <deployedseed>1149891887</deployedseed>
+    <deployedseed>71040048</deployedseed>
+    <deployedseed>1579920579</deployedseed>
+    <deployedseed>1522636757</deployedseed>
+    <deployedseed>1767427347</deployedseed>
+    <deployedseed>673377835</deployedseed>
+    <deployedseed>759989984</deployedseed>
+    <deployedseed>1576048929</deployedseed>
+    <deployedseed>615246075</deployedseed>
+    <deployedseed>1433456197</deployedseed>
+    <deployedseed>1189779275</deployedseed>
+    <deployedseed>585658185</deployedseed>
+    <deployedseed>1886013441</deployedseed>
+    <deployedseed>384283745</deployedseed>
+    <deployedseed>761468959</deployedseed>
+    <deployedseed>749806918</deployedseed>
+    <deployedseed>1653334166</deployedseed>
+    <deployedseed>727910890</deployedseed>
+    <deployedseed>1272591669</deployedseed>
+    <deployedseed>456613116</deployedseed>
+    <deployedseed>1871929332</deployedseed>
+    <deployedseed>146184351</deployedseed>
+    <qtest>
+      <testcase>1</testcase>
+      <description>Test case assuming the teacher's input gets full marks.</description>
+      <testinput>
+        <name>ans1</name>
+        <value>ta1</value>
+      </testinput>
+      <testinput>
+        <name>ans2</name>
+        <value>ta2</value>
+      </testinput>
+      <testinput>
+        <name>ans3</name>
+        <value>ta3</value>
+      </testinput>
+      <testinput>
+        <name>ans4</name>
+        <value>ta4</value>
+      </testinput>
+      <expected>
+        <name>prt1</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt1-1-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt2</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt2-1-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt3</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt3-1-T</expectedanswernote>
+      </expected>
+    </qtest>
+  </question>
+</quiz>

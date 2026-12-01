@@ -1,0 +1,204 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<quiz>
+  <question type="stack">
+    <name>
+      <text>Build matrix with given a_{ij}</text>
+    </name>
+    <questiontext format="html">
+      <text><![CDATA[<p>Find a \(4\times 4\) matrix \(A=[a_{ij}]\) that satisfies \( a_{ij} = {@ev(p,x=i,y=j)@}\)</p>
+<p>[[input:ans1]] [[validation:ans1]][[feedback:prt1]]</p>]]></text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text><![CDATA[<p><h3>Worked solution</h3></p>
+<p>To create a \(4 \times 4\) matrix \(A\) with elements \(a_{ij} ={@ev(p,x=i,y=j)@},\) you can compute each element using the given formula. Here's what the matrix \(A\) would look like:</p>
+<p>\(A={@matrix_A@}\)</p>
+<p>\(a_{11} ={@a_11_1@}= {@a_11@}\)</p>
+<p>\(a_{12} ={@a_12_1@}= {@a_12@}\)</p>
+<p>\(a_{13} ={@a_13_1@}= {@a_13@}\)</p>
+<p>\(a_{14} ={@a_14_1@}= {@a_14@}\)</p>
+<p>\(a_{21} ={@a_21_1@}= {@a_21@}\)</p>
+<p>\(a_{22} ={@a_22_1@}= {@a_22@}\)</p>
+<p>\(a_{23} ={@a_23_1@}= {@a_23@}\)</p>
+<p>\(a_{24} ={@a_24_1@}= {@a_24@}\)</p>
+<p>\(a_{31} ={@a_31_1@}= {@a_31@}\)</p>
+<p>\(a_{32} ={@a_32_1@}= {@a_32@}\)</p>
+<p>\(a_{33} ={@a_33_1@}= {@a_33@}\)</p>
+<p>\(a_{34} ={@a_34_1@}= {@a_34@}\)</p>
+<p>\(a_{41} ={@a_41_1@}= {@a_41@}\)</p>
+<p>\(a_{42} ={@a_42_1@}= {@a_42@}\)</p>
+<p>\(a_{43} ={@a_43_1@}= {@a_43@}\)</p>
+<p>\(a_{44} ={@a_44_1@}= {@a_44@}\)</p>
+<p>So, the \(4 \times 4\) matrix \(A\) is :</p>
+<p> \({@ta@}\)</p>]]></text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.1000000</penalty>
+    <hidden>0</hidden>
+    <idnumber></idnumber>
+    <stackversion>
+      <text>2023060500</text>
+    </stackversion>
+    <questionvariables>
+      <text>ordergreat(i,j);
+p: rand([x / (x + y -1),x/y*(-1)^(x+y),x*sin((x+y-1)*%pi/4),x*cos((x+y-1)*%pi/4),(x-1)^y]);
+matrix_A:matrix([a11,a12,a13,a14],[a21,a22,a23,a24],[a31,a32,a33,a34],[a41,a42,a43,a44]);
+a_11:ev(p,x=1,y=1);a_12:ev(p,x=1,y=2);a_13:ev(p,x=1,y=3);a_14:ev(p,x=1,y=4);
+a_21:ev(p,x=2,y=1);a_22:ev(p,x=2,y=2);a_23:ev(p,x=2,y=3);a_24:ev(p,x=2,y=4);
+a_31:ev(p,x=3,y=1);a_32:ev(p,x=3,y=2);a_33:ev(p,x=3,y=3);a_34:ev(p,x=3,y=4);
+a_41:ev(p,x=4,y=1);a_42:ev(p,x=4,y=2);a_43:ev(p,x=4,y=3);a_44:ev(p,x=4,y=4);
+/* genmatrix didn't work... */
+ta:apply(matrix, makelist(makelist(ev(p),y,1,4),x,1,4));
+
+simp:false;
+a_11_1:ev(p,x=1,y=1);a_12_1:ev(p,x=1,y=2);a_13_1:ev(p,x=1,y=3);a_14_1:ev(p,x=1,y=4);
+a_21_1:ev(p,x=2,y=1);a_22_1:ev(p,x=2,y=2);a_23_1:ev(p,x=2,y=3);a_24_1:ev(p,x=2,y=4);
+a_31_1:ev(p,x=3,y=1);a_32_1:ev(p,x=3,y=2);a_33_1:ev(p,x=3,y=3);a_34_1:ev(p,x=3,y=4);
+a_41_1:ev(p,x=4,y=1);a_42_1:ev(p,x=4,y=2);a_43_1:ev(p,x=4,y=3);a_44_1:ev(p,x=4,y=4);</text>
+    </questionvariables>
+    <specificfeedback format="html">
+      <text></text>
+    </specificfeedback>
+    <questionnote format="moodle_auto_format">
+      <text>\( a_{ij} = {@ev(p,x=i,y=j)@}\) gives \({@ta@}\).</text>
+    </questionnote>
+    <questiondescription format="moodle_auto_format">
+      <text><![CDATA[<p id="author">Emmaculate Odhiambo</p>
+<p id="concept">NA</p>
+<p id="reviewer">Godfrey Wabwire</p>
+<p id="reviewer">Wastalas Motognon</p>
+<p id="description">This question requires students to build a matrix A that satisfies the condition A=a_{ij} where the format of a_{ij} is given.</p>]]></text>
+    </questiondescription>
+    <questionsimplify>1</questionsimplify>
+    <assumepositive>0</assumepositive>
+    <assumereal>0</assumereal>
+    <prtcorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:green;"><i class="fa fa-check"></i></span> Correct answer, well done.]]></text>
+    </prtcorrect>
+    <prtpartiallycorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:orange;"><i class="fa fa-adjust"></i></span> Your answer is partially correct.]]></text>
+    </prtpartiallycorrect>
+    <prtincorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:red;"><i class="fa fa-times"></i></span> Incorrect answer.]]></text>
+    </prtincorrect>
+    <decimals>.</decimals>
+    <scientificnotation>*10</scientificnotation>
+    <multiplicationsign>none</multiplicationsign>
+    <sqrtsign>1</sqrtsign>
+    <complexno>symi</complexno>
+    <inversetrig>cos-1</inversetrig>
+    <logicsymbol>lang</logicsymbol>
+    <matrixparens>[</matrixparens>
+    <isbroken>0</isbroken>
+    <variantsselectionseed></variantsselectionseed>
+    <input>
+      <name>ans1</name>
+      <type>matrix</type>
+      <tans>ta</tans>
+      <boxsize>5</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <prt>
+      <name>prt1</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text></text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>checks for correct answer</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans1</sans>
+        <tans>ta</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>1</falsenextnode>
+        <falseanswernote>prt1-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>1</name>
+        <description>checks for correct answer</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans1</sans>
+        <tans>transpose(ta)</tans>
+        <testoptions></testoptions>
+        <quiet>1</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-2-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p>It is very important to get the \(i\) and the \(j\) in \(a_{ij}\) the correct way round!</p>]]></text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt1-2-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <deployedseed>1038231308</deployedseed>
+    <deployedseed>987824651</deployedseed>
+    <deployedseed>887272616</deployedseed>
+    <deployedseed>869953114</deployedseed>
+    <deployedseed>2126277083</deployedseed>
+    <qtest>
+      <testcase>1</testcase>
+      <description></description>
+      <testinput>
+        <name>ans1</name>
+        <value>ta</value>
+      </testinput>
+      <expected>
+        <name>prt1</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt1-1-T</expectedanswernote>
+      </expected>
+    </qtest>
+    <qtest>
+      <testcase>2</testcase>
+      <description></description>
+      <testinput>
+        <name>ans1</name>
+        <value>ev(transpose(ta),simp)</value>
+      </testinput>
+      <expected>
+        <name>prt1</name>
+        <expectedscore>0.0000000</expectedscore>
+        <expectedpenalty>0.1000000</expectedpenalty>
+        <expectedanswernote>prt1-2-T</expectedanswernote>
+      </expected>
+    </qtest>
+  </question>
+</quiz>

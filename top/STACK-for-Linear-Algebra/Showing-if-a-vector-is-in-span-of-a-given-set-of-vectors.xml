@@ -1,0 +1,500 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<quiz>
+  <question type="stack">
+    <name>
+      <text>Showing if a vector is in span of a given set of vectors</text>
+    </name>
+    <questiontext format="moodle_auto_format">
+      <text><![CDATA[<p><b>Consider the following statement and fill in the blanks.</b></p>
+<p>Let \(S\) be the set of three vectors below</p>
+<p>\(S=\left \{{@transpose(A1)@},{@transpose(A2)@},{@transpose(A3)@}\right \}\)</p>
+<p>Let \(W=\left \langle S \right \rangle\) be the span of \(S\). Is the vector \({@transpose(vector_w)@}\) in \(W\)?</p>
+<hr>
+<p>Check whether \(S\) is linearly independent by obtaining its reduced row echelon form</p>
+<p>\({@A@}\) is reduced to \({@rref@}\)</p>
+<p>Therefore \(S\) is [[input:ans1]] [[validation:ans1]][[feedback:prt1]] However, the first and second vectors are linearly independent because they are not multiples of each other. Therefore they span \(W\), as from the reduced row echelon form we know that \(W\) has dimension [[input:ans2]] [[validation:ans2]][[feedback:prt2]]</p>
+<p>So for \({@transpose(vector_w)@}\) to be in \(W\), we must express it as a linear combination of these two vectors:</p>
+<p>\( {@transpose(vector_w)@} = a\cdot{@transpose(A1)@}+b \cdot{@transpose(A2)@}\)</p>
+<p>We obtain a system</p>
+<p>\({@eqation1_a@}a+{@eqation2_d@}b={@equate_1@}\)  \((1)\)</p>
+<p>\({@eqation1_b@}a+{@eqation2_e@}b=\) [[input:ans3]]   \((2)\)[[validation:ans3]][[feedback:prt3]]</p>
+<p>[[input:ans4]] \((3)\) [[validation:ans4]][[feedback:prt4]]</p>
+<p>Eliminate \(a\) in \((1)\) and \((2)\), obtains \(b={@value_b@}\). Using any other equation obtains \({@value_a@}\)</p>
+<p>Thus,\({@transpose(vector_w)@}={@a_multi@}{@transpose(A1)@}-{@transpose(A2)@}\) as required</p>]]></text>
+    </questiontext>
+    <generalfeedback format="moodle_auto_format">
+      <text><![CDATA[<h3>worked solution</h3>
+<p>Check whether \(S\) is linearly independent by obtaining its reduced row echelon form</p>
+<p>\({@A@}\) is reduced to  \({@rref@}\)</p>
+<p>Therefore \(S\) is not linearly independent. However, the first and second vectors are linearly independent because they are not multiples of each other. Therefore they span \(W\), as from the reduced row echelon form we know that \(W\) has dimension \(2\).</p>
+<p>So for \({@transpose(vector_w)@}\) to be in \(W\), we must express it as a linear combination of these two vectors:</p>
+<p>\( {@transpose(vector_w)@} = a\cdot{@transpose(A1)@}+b \cdot{@transpose(A2)@}\)</p>
+<p>We obtain a system</p>
+<p>\({@eqation1_a@}a+{@eqation2_d@}b={@equate_1@}\) \((1)\)</p>
+<p>\({@eqation1_b@}a+{@eqation2_e@}b={@equate_2@}\)  \((2)\)</p>
+<p>\({@ta4@}\) \((3)\)</p>
+<p>Eliminate \(a\) in \(1\) and \(2\),obtains \(b={@value_b@}\). Using any other equation obtains \({@value_a@}\)</p>
+<p>Thus,\({@transpose(vector_w)@}={@a_multi@}{@transpose(A1)@}-{@transpose(A2)@}\) as required</p>]]></text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.1000000</penalty>
+    <hidden>0</hidden>
+    <idnumber></idnumber>
+    <stackversion>
+      <text>2023060500</text>
+    </stackversion>
+    <questionvariables>
+      <text><![CDATA[/*defining question variables*/
+rref: matrix(([1,rand(5)+1, rand(5)+1]), ([0,1, rand(5)+1]), ([0,0,0]));
+A1: (rand(5)+1)*row(rref, 1)-(rand(3)+1)*row(rref, 2);
+A3: (rand(3)+1)*row(rref, 1); /*A1 and A3 are guaranteed linearly independent*/
+A2: (rand(5)+1)*A3-(rand(3)+1)*A1;
+A: append(A1, A2, A3);
+/* rref(A); Just to make sure the rref is really what we want*/
+vector_w:(rand(5)+1)*row(rref, 1)-(rand(3)+1)*row(rref, 2);
+eqation1_a:row(col(A1,1),1)[1][1];
+eqation1_b:row(col(A1,2),1)[1][1];
+eqation1_c:row(col(A1,3),1)[1][1];
+eqation2_d:row(col(A2,1),1)[1][1];
+eqation2_e:row(col(A2,2),1)[1][1];
+eqation2_f:row(col(A2,3),1)[1][1];
+equate_1:row(col(vector_w,1),1)[1][1];
+equate_2:row(col(vector_w,2),1)[1][1];
+equate_3:row(col(vector_w,3),1)[1][1];
+ta1:random_permutation([["linearly independent", false],["linearly dependent", true]]);
+ta2:random_permutation([["2", true],["3", false], ["4", false]]);
+expr1:(eqation1_a)*a+(eqation2_d)*b=equate_1;
+expr2:(eqation1_b)*a+(eqation2_e)*b=equate_2;
+ta3:equate_2;
+ta4:(eqation1_c)*a+(eqation2_f)*b=equate_3;
+
+
+
+find_a:rhs(solve(expr1,a)[1]);
+f_a:subst(find_a,a,expr2);
+value_b:rhs(solve(f_a,b));
+value_a:solve(subst(value_b,b,expr2),a)[1];
+a_multi:rhs(value_a);]]></text>
+    </questionvariables>
+    <specificfeedback format="html">
+      <text></text>
+    </specificfeedback>
+    <questionnote format="moodle_auto_format">
+      <text><![CDATA[<p>So for \({@transpose(vector_w)@}\) to be in \(W\), we must express it as a linear combination of these two vectors:</p>
+<p>\( {@transpose(vector_w)@} = a\cdot{@transpose(A1)@}+b \cdot{@transpose(A2)@}\)</p>
+<p>We obtain a system</p>
+<p>\({@eqation1_a@}a+{@eqation2_d@}b={@equate_1@}\)  \((1)\)</p>
+<p>\({@eqation1_b@}a+{@eqation2_e@}b={@ta3@}\)  \((2)\)</p>
+<p>\({@ta4@}\) \((3)\)</p>]]></text>
+    </questionnote>
+    <questiondescription format="moodle_auto_format">
+      <text><![CDATA[<p id="author">Nixson Kiplagat</p>
+<p id="concept">N/A</p>
+<p id="reviewer">Godfrey Wabwire</p>
+<p id="reviewer">Wastalas Motognon</p>
+<p id="description">This question focuses on analyzing a set of three vectors, determining whether they are linearly independent, and exploring their span. By obtaining the reduced row echelon form of the vectors, we evaluate their linear independence and the dimension of their span. Additionally, the question involves expressing a given vector as a linear combination of two of the original vectors and solving a system of equations to find the coefficients. The goal is to determine if the given vector belongs to the span of the original set.</p>]]></text>
+    </questiondescription>
+    <questionsimplify>1</questionsimplify>
+    <assumepositive>0</assumepositive>
+    <assumereal>0</assumereal>
+    <prtcorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:green;"><i class="fa fa-check"></i></span> Correct answer, well done.]]></text>
+    </prtcorrect>
+    <prtpartiallycorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:orange;"><i class="fa fa-adjust"></i></span> Your answer is partially correct.]]></text>
+    </prtpartiallycorrect>
+    <prtincorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:red;"><i class="fa fa-times"></i></span> Incorrect answer.]]></text>
+    </prtincorrect>
+    <decimals>.</decimals>
+    <scientificnotation>*10</scientificnotation>
+    <multiplicationsign>none</multiplicationsign>
+    <sqrtsign>1</sqrtsign>
+    <complexno>i</complexno>
+    <inversetrig>cos-1</inversetrig>
+    <logicsymbol>lang</logicsymbol>
+    <matrixparens>[</matrixparens>
+    <isbroken>0</isbroken>
+    <variantsselectionseed></variantsselectionseed>
+    <input>
+      <name>ans1</name>
+      <type>dropdown</type>
+      <tans>ta1</tans>
+      <boxsize>15</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>0</mustverify>
+      <showvalidation>0</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans2</name>
+      <type>dropdown</type>
+      <tans>ta2</tans>
+      <boxsize>15</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>0</mustverify>
+      <showvalidation>0</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans3</name>
+      <type>algebraic</type>
+      <tans>ta3</tans>
+      <boxsize>15</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans4</name>
+      <type>algebraic</type>
+      <tans>ta4</tans>
+      <boxsize>15</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <prt>
+      <name>prt1</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text><![CDATA[/*node 1:checks for the correct answers*/
+/*node 2:Choosing the wrong response*/
+mistake_1:random_permutation([["linearly dependent", false],["linearly independent", true]]);]]></text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>checks for the correct answers</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans1</sans>
+        <tans>mcq_correct(ta1)[1]</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>1</falsenextnode>
+        <falseanswernote>prt1-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>1</name>
+        <description>Choosing the wrong response</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans1</sans>
+        <tans>mistake_1</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>+</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-2-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p>hint:the vector is linearly dependent</p>]]></text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt1-2-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prt2</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text><![CDATA[/*node 1:checks for the correct answers*/
+/*node 2:Choosing the wrong response*/
+mistake_2:random_permutation([["2", false],["3", true], ["4", true]]);]]></text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>checks for the correct answers</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans2</sans>
+        <tans>mcq_correct(ta2)[1]</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt2-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>1</falsenextnode>
+        <falseanswernote>prt2-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>1</name>
+        <description>Choosing the wrong response</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans2</sans>
+        <tans>mistake_2</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>+</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt2-2-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p>Hint:\(2\)</p>]]></text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt2-2-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prt3</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text>/*node 1:checks for the correct answers*/
+/*node 2:Inputting the wrong the number that does not equate to the formed equation*/
+mistake_3:equate_1;</text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>checks for the correct answers</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans3</sans>
+        <tans>ta3</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt3-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>1</falsenextnode>
+        <falseanswernote>prt3-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>1</name>
+        <description>Inputting the wrong the number that does not equate to the formed equation</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans3</sans>
+        <tans>mistake_3</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>+</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt3-2-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p>Hint:the equation should equate to \({@equate_2@}\)</p>]]></text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt3-2-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prt4</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text>/*node 1:checks for the correct answers*/
+/*node 2:Using random numbers,not the ones corresponding to the vector in W*/
+mistake_4:5*a+2*b=8;</text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>checks for the correct answers</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans4</sans>
+        <tans>ta4</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt4-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>1</falsenextnode>
+        <falseanswernote>prt4-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>1</name>
+        <description>Using random numbers,not the ones corresponding to the vector in W</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans4</sans>
+        <tans>mistake_4</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>+</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt4-2-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p>hint:\({@ta4@}\)</p>]]></text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt4-2-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <deployedseed>1658415966</deployedseed>
+    <deployedseed>670824528</deployedseed>
+    <deployedseed>950248119</deployedseed>
+    <deployedseed>801698043</deployedseed>
+    <deployedseed>2044769063</deployedseed>
+    <deployedseed>1567494390</deployedseed>
+    <deployedseed>888948125</deployedseed>
+    <deployedseed>1596526919</deployedseed>
+    <deployedseed>977991310</deployedseed>
+    <deployedseed>51108342</deployedseed>
+    <deployedseed>1022959569</deployedseed>
+    <deployedseed>1469763868</deployedseed>
+    <deployedseed>1948867632</deployedseed>
+    <deployedseed>1195131339</deployedseed>
+    <deployedseed>677971197</deployedseed>
+    <deployedseed>1612292777</deployedseed>
+    <deployedseed>1881267455</deployedseed>
+    <deployedseed>1833086703</deployedseed>
+    <deployedseed>1599836231</deployedseed>
+    <deployedseed>1651486549</deployedseed>
+    <qtest>
+      <testcase>1</testcase>
+      <description></description>
+      <testinput>
+        <name>ans1</name>
+        <value>first(mcq_correct(ta1))</value>
+      </testinput>
+      <testinput>
+        <name>ans2</name>
+        <value>first(mcq_correct(ta2))</value>
+      </testinput>
+      <testinput>
+        <name>ans3</name>
+        <value>ta3</value>
+      </testinput>
+      <testinput>
+        <name>ans4</name>
+        <value>ta4</value>
+      </testinput>
+      <expected>
+        <name>prt1</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt1-1-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt2</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt2-1-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt3</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt3-1-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt4</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt4-1-T</expectedanswernote>
+      </expected>
+    </qtest>
+  </question>
+</quiz>

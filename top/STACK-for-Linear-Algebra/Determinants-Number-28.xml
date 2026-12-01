@@ -1,0 +1,530 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<quiz>
+  <question type="stack">
+    <name>
+      <text>Determinants-Number 28</text>
+    </name>
+    <questiontext format="moodle_auto_format">
+      <text><![CDATA[<p>Let \(n\) be the size of the matrix \(A\). Prove that \(\text{det}(A^t)=\text{det}(A).\) </p>
+<p>For this kind of proof we’ll proceed by induction on \(n.\)
+</p>
+<p><b>Case 1:</b> For the base case \(n=1,\) we have \(A^t=\)[[input:ans1]][[feedback:prt1]], [[validation:ans1]]</p>
+<p>So that \(\text{det}(A^t)=\)[[input:ans2]][[feedback:prt2]] which follows the involutory property.[[validation:ans2]]</p>
+<p><b>Case 2:</b> For the inductive step assume the result is true for \( n=k-1\) and let \(A\) be a \(k \times k\) matrix. Therefore, we can have matrix \(A\) as shown,</p>
+<p>\(\displaystyle \text{A}=\begin{pmatrix}a_{11} & a_{12} & \ldots & a_{1k}\\
+a_{21} & a_{22} & \ldots & a_{2k}\\
+\vdots & \vdots & \ddots & \vdots \\
+a_{k1} & a_{k2} & \ldots & a_{kk}
+ \end{pmatrix}\)</p>
+<p>Such that </p>
+<p>\(\displaystyle \text{A}^t=\begin{pmatrix}a_{11} & a_{21} & \ldots & a_{k1}\\
+a_{12} & a_{22} & \ldots & a_{k2}\\
+\vdots & \vdots & \ddots & \vdots \\
+a_{1k} & a_{2k} & \ldots & a_{kk}
+ \end{pmatrix}\)</p>
+<p>Using cofactor expansion along the first column of \(A\) we have,
+</p>
+<p>\(\text{det}(A)=\)[[input:ans3]][[validation:ans3]][[feedback:prt3]]</p>
+<p>where \(A_{ij} \) is the matrix obtained from \(A\) by removing the \(i^{th}\) row and \(j^{th} \) column.</p>
+<p>Also, using cofactor expansion along the first row of \(A^t\) we have</p>
+<p>\(\text{det}(A^t)=\)[[input:ans4]][[validation:ans4]][[feedback:prt4]]</p>
+<p>Notice that \( (A^t)_{ij}=(A_{ji})^t.\) Since \(A_{ji}\) is a \( (k − 1) \times (k − 1)\) matrix we can use the inductive hypothesis to see that
+</p>
+<p>\(\text{det}(A_{ji})^t=\)[[input:ans5]][[validation:ans5]][[feedback:prt5]]</p>
+<p>Thus we can conclude that \(\text{det}(A^t)=\text{det}(A).\)</p>]]></text>
+    </questiontext>
+    <generalfeedback format="moodle_auto_format">
+      <text><![CDATA[<p><b>Worked Solution</b></p>
+<p>For this kind of proof we’ll proceed by induction on \(n.\)
+</p>
+<p><b>Case 1:</b> For the base case \(n=1,\) we have \(A^t=A\)</p>
+<p>So that \(\text{det}(A^t)=\text{det}(A)\) which follows the involutory property.</p>
+<p><b>Case 2:</b> For the inductive step assume the result is true for \( n=k-1\) and let \(A\) be a \(k \times k\) matrix. Therefore, we can have matrix \(A\) as shown,</p>
+<p>\(\displaystyle \text{A}=\begin{pmatrix}a_{11} & a_{12} & \ldots & a_{1k}\\
+a_{21} & a_{22} & \ldots & a_{2k}\\
+\vdots & \vdots & \ddots & \vdots \\
+a_{k1} & a_{k2} & \ldots & a_{kk}
+ \end{pmatrix}\)</p>
+<p>Such that </p>
+<p>\(\displaystyle \text{A}^t=\begin{pmatrix}a_{11} & a_{21} & \ldots & a_{k1}\\
+a_{12} & a_{22} & \ldots & a_{k2}\\
+\vdots & \vdots & \ddots & \vdots \\
+a_{1k} & a_{2k} & \ldots & a_{kk}
+ \end{pmatrix}\)</p>
+<p>Using cofactor expansion along the first column of \(A\) we have,
+</p>
+<p>\(\text{det}A=a_{11}\text{det}A_{11}-a_{21}\text{det}A_{21}+\dots+(-1)^{k+1}a_{k1}\text{det}A_{k1}\)</p>
+<p>where \(A_{ij} \) is the matrix obtained from \(A\) by removing the \(i^{th}\) row and \(j^{th} \) column.</p>
+<p>Also, using cofactor expansion along the first row of \(A^t\) we have</p>
+<p>\(\text{det}(A^t)=a_{11}\text{det}(A^t)_{11}-a_{21}\text{det}(A^t)_{12}+\dots+(-1)^{k+1}a_{k1}\text{det}(A^t)_{1k}\)</p>
+<p>Notice that \( (A^t)_{ij}=(A_{ji})^t.\) Since \(A_{ji}\) is a \( (k − 1) \times (k − 1)\) matrix we can use the inductive hypothesis to see that
+</p>
+<p>\(\text{det}(A^t)_{ij}=\text{det}((A_{ji})^t)=\text{det}A_{ji}\)</p>
+<p>Thus we can conclude that \(\text{det}(A^t)=\text{det}(A).\)</p>]]></text>
+    </generalfeedback>
+    <defaultgrade>2.0000000</defaultgrade>
+    <penalty>0.1000000</penalty>
+    <hidden>0</hidden>
+    <idnumber></idnumber>
+    <stackversion>
+      <text>2022071300</text>
+    </stackversion>
+    <questionvariables>
+      <text><![CDATA[/*Model answers*/
+ta1:random_permutation([["A", true],[" det(A)", false],[" det(A)^t", false]]);
+ta2:random_permutation([["A", false],[" det(A)", true],[" det(A)^t", false]]);
+ta3:random_permutation([["a_11 det A_11-a_21 det A_21+...+(-1)^(k+1)a_k1 det A_k1", true],[" a_11 det A_11-a_21 det A_12+...+(-1)^(k+1)a_k1 det A_1k", false],[" a_11 det A_11-a_12 det A_21+...+(-1)^(k+1)a_1k det A_k1", false]]);
+ta4:random_permutation([["a_11 det A_11-a_21 det A_21+...+(-1)^(k+1)a_k1 det A_k1", false],[" a_11 det (A^t)_11-a_21 det (A^t)_12+...+(-1)^(k+1)a_k1 det (A^t)_1k", true],[" a_11 det A_11-a_12 det A_21+...+(-1)^(k+1)a_1k det A_k1", false]]);
+ta5:random_permutation([["det(A)_ji", true],[" det(A)^t", false],[" det(A)_ik", false]]);]]></text>
+    </questionvariables>
+    <specificfeedback format="html">
+      <text></text>
+    </specificfeedback>
+    <questionnote format="moodle_auto_format">
+      <text><![CDATA[<p>Teacher answer \(1={@ta1@}\)</p>
+<p>Teacher answer \(2={@ta2@}\)</p>
+<p>Teacher answer \(3={@ta3@}\)</p>
+<p>Teacher answer \(4={@ta4@}\)</p>
+<p>Teacher answer \(5={@ta5@}\)</p>]]></text>
+    </questionnote>
+    <questiondescription format="moodle_auto_format">
+      <text></text>
+    </questiondescription>
+    <questionsimplify>1</questionsimplify>
+    <assumepositive>0</assumepositive>
+    <assumereal>0</assumereal>
+    <prtcorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:green;"><i class="fa fa-check"></i></span> Correct answer, well done.]]></text>
+    </prtcorrect>
+    <prtpartiallycorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:orange;"><i class="fa fa-adjust"></i></span> Your answer is partially correct.]]></text>
+    </prtpartiallycorrect>
+    <prtincorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:red;"><i class="fa fa-times"></i></span> Incorrect answer.]]></text>
+    </prtincorrect>
+    <decimals>.</decimals>
+    <scientificnotation>*10</scientificnotation>
+    <multiplicationsign>dot</multiplicationsign>
+    <sqrtsign>1</sqrtsign>
+    <complexno>i</complexno>
+    <inversetrig>cos-1</inversetrig>
+    <logicsymbol>lang</logicsymbol>
+    <matrixparens>[</matrixparens>
+    <isbroken>0</isbroken>
+    <variantsselectionseed></variantsselectionseed>
+    <input>
+      <name>ans1</name>
+      <type>dropdown</type>
+      <tans>ta1</tans>
+      <boxsize>15</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>0</mustverify>
+      <showvalidation>0</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans2</name>
+      <type>dropdown</type>
+      <tans>ta2</tans>
+      <boxsize>15</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>0</mustverify>
+      <showvalidation>0</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans3</name>
+      <type>dropdown</type>
+      <tans>ta3</tans>
+      <boxsize>15</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>0</mustverify>
+      <showvalidation>0</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans4</name>
+      <type>dropdown</type>
+      <tans>ta4</tans>
+      <boxsize>15</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>0</mustverify>
+      <showvalidation>0</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans5</name>
+      <type>dropdown</type>
+      <tans>ta5</tans>
+      <boxsize>15</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>0</mustverify>
+      <showvalidation>0</showvalidation>
+      <options></options>
+    </input>
+    <prt>
+      <name>prt1</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text></text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans1</sans>
+        <tans>mcq_correct(ta1)[1]</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt1-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prt2</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text></text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans2</sans>
+        <tans>mcq_correct(ta2)[1]</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt2-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt2-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prt3</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text></text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans3</sans>
+        <tans>mcq_correct(ta3)[1]</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt3-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt3-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prt4</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text></text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans4</sans>
+        <tans>mcq_correct(ta4)[1]</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt4-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt4-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prt5</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text></text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans5</sans>
+        <tans>mcq_correct(ta5)[1]</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt5-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt5-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <deployedseed>1808572667</deployedseed>
+    <deployedseed>1695674591</deployedseed>
+    <deployedseed>144745383</deployedseed>
+    <deployedseed>2093844653</deployedseed>
+    <deployedseed>1904921752</deployedseed>
+    <deployedseed>2065003948</deployedseed>
+    <deployedseed>1960559848</deployedseed>
+    <deployedseed>1882415934</deployedseed>
+    <deployedseed>1367165188</deployedseed>
+    <deployedseed>564079765</deployedseed>
+    <deployedseed>1296969680</deployedseed>
+    <deployedseed>392486843</deployedseed>
+    <deployedseed>9993860</deployedseed>
+    <deployedseed>1897373439</deployedseed>
+    <deployedseed>1397190212</deployedseed>
+    <deployedseed>1747794535</deployedseed>
+    <deployedseed>1375343702</deployedseed>
+    <deployedseed>1235370439</deployedseed>
+    <deployedseed>201272424</deployedseed>
+    <deployedseed>714150238</deployedseed>
+    <deployedseed>1625574984</deployedseed>
+    <deployedseed>1677399520</deployedseed>
+    <deployedseed>957741666</deployedseed>
+    <deployedseed>917667371</deployedseed>
+    <deployedseed>1985897797</deployedseed>
+    <deployedseed>118637581</deployedseed>
+    <deployedseed>1072658143</deployedseed>
+    <deployedseed>1318587142</deployedseed>
+    <deployedseed>968406641</deployedseed>
+    <deployedseed>1972913363</deployedseed>
+    <deployedseed>1266542610</deployedseed>
+    <deployedseed>1176350896</deployedseed>
+    <deployedseed>935112692</deployedseed>
+    <deployedseed>360260516</deployedseed>
+    <deployedseed>1050888622</deployedseed>
+    <deployedseed>1334349796</deployedseed>
+    <deployedseed>251492608</deployedseed>
+    <deployedseed>990912267</deployedseed>
+    <deployedseed>896688976</deployedseed>
+    <deployedseed>1177337295</deployedseed>
+    <deployedseed>752912521</deployedseed>
+    <deployedseed>2147333770</deployedseed>
+    <deployedseed>513298327</deployedseed>
+    <deployedseed>1247073574</deployedseed>
+    <deployedseed>245318974</deployedseed>
+    <deployedseed>764552056</deployedseed>
+    <deployedseed>1381537784</deployedseed>
+    <deployedseed>121730484</deployedseed>
+    <deployedseed>496582645</deployedseed>
+    <deployedseed>319446234</deployedseed>
+    <deployedseed>1192083606</deployedseed>
+    <deployedseed>1161967757</deployedseed>
+    <deployedseed>1220009128</deployedseed>
+    <deployedseed>223978029</deployedseed>
+    <deployedseed>91783170</deployedseed>
+    <deployedseed>1895209235</deployedseed>
+    <deployedseed>230480631</deployedseed>
+    <deployedseed>1387930833</deployedseed>
+    <deployedseed>917187102</deployedseed>
+    <deployedseed>1566096204</deployedseed>
+    <deployedseed>1463422053</deployedseed>
+    <deployedseed>1055822844</deployedseed>
+    <deployedseed>2086333273</deployedseed>
+    <deployedseed>9038053</deployedseed>
+    <deployedseed>1204530151</deployedseed>
+    <deployedseed>948022124</deployedseed>
+    <deployedseed>1623122539</deployedseed>
+    <deployedseed>240230291</deployedseed>
+    <deployedseed>1884757319</deployedseed>
+    <deployedseed>570618632</deployedseed>
+    <deployedseed>1157804036</deployedseed>
+    <deployedseed>1160729486</deployedseed>
+    <deployedseed>1121426296</deployedseed>
+    <deployedseed>742884640</deployedseed>
+    <deployedseed>1343245405</deployedseed>
+    <deployedseed>423715621</deployedseed>
+    <deployedseed>565405121</deployedseed>
+    <deployedseed>133393332</deployedseed>
+    <deployedseed>525477256</deployedseed>
+    <deployedseed>358444131</deployedseed>
+    <deployedseed>1114236837</deployedseed>
+    <deployedseed>1037858671</deployedseed>
+    <deployedseed>2087079065</deployedseed>
+    <deployedseed>633437426</deployedseed>
+    <deployedseed>541324403</deployedseed>
+    <deployedseed>1086198528</deployedseed>
+    <deployedseed>968283185</deployedseed>
+    <deployedseed>1358006426</deployedseed>
+    <deployedseed>1764151183</deployedseed>
+    <deployedseed>1612742133</deployedseed>
+    <deployedseed>471146402</deployedseed>
+    <deployedseed>1475204856</deployedseed>
+    <deployedseed>1028823314</deployedseed>
+    <deployedseed>830899687</deployedseed>
+    <deployedseed>260525960</deployedseed>
+    <deployedseed>234702481</deployedseed>
+    <deployedseed>227382996</deployedseed>
+    <deployedseed>1317058258</deployedseed>
+    <deployedseed>1435339429</deployedseed>
+    <deployedseed>1287780234</deployedseed>
+    <qtest>
+      <testcase>1</testcase>
+      <description></description>
+      <testinput>
+        <name>ans1</name>
+        <value>first(mcq_correct(ta1))</value>
+      </testinput>
+      <testinput>
+        <name>ans2</name>
+        <value>first(mcq_correct(ta2))</value>
+      </testinput>
+      <testinput>
+        <name>ans3</name>
+        <value>first(mcq_correct(ta3))</value>
+      </testinput>
+      <testinput>
+        <name>ans4</name>
+        <value>first(mcq_correct(ta4))</value>
+      </testinput>
+      <testinput>
+        <name>ans5</name>
+        <value>first(mcq_correct(ta5))</value>
+      </testinput>
+      <expected>
+        <name>prt1</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt1-1-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt2</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt2-1-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt3</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt3-1-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt4</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt4-1-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt5</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt5-1-T</expectedanswernote>
+      </expected>
+    </qtest>
+  </question>
+</quiz>

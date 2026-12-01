@@ -1,0 +1,280 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<quiz>
+  <question type="stack">
+    <name>
+      <text>Computing matrices given the determinants of A and B which are n*n matrices</text>
+    </name>
+    <questiontext format="html">
+      <text><![CDATA[<p>If \(A\) and \(B\) are \({@nn@}\times {@nn@}\) matrices with \(|A| = {@deta@}\) and \(|B|={@detb@}\), find</p>
+
+<p>\(\displaystyle |{@aa@}AB^TA^{-1}| = \) [[input:ans1]] [[validation:ans1]]</p>
+<p>[[feedback:prt1]]</p>]]></text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text><![CDATA[<h3>Worked Solution</h3>
+
+<p>We will use a variety of rules of determinants to answer this question.</p>
+
+<p>First, recall that if \(M\) is an \(n\times n\) matrix and \(k\in \mathbb{R}\), then \(|kM| = k^n\cdot |M|\)</p>
+<p>So, using this we can conclude that,</p>
+
+<p style="margin-left: 30px">\(|{@aa@}AB^TA^{-1}| = {@aa@}^{{@nn@}}\cdot |AB^TA^{-1}| = {@aa^nn@}\cdot |AB^TA^{-1}|\)</p>
+
+
+
+<p>Second, recall that if \(M\) and \(N\) are \(n \times n\) matrices, then \(|MN| = |M|\cdot |N|\).</p>
+<p>Applying this to all the products, we conclude that,</p>
+<p style="margin-left: 30px">\(|{@aa@}AB^TA^{-1}| = {@aa^nn@}\cdot |AB^TA^{-1}| = {@aa^nn@}\cdot |A| \cdot |B^T| \cdot |A^{-1}|\)</p>
+<p>Finally, recall that if \(M\) is an \(n \times n\) matrix, then \(|M^T| = |M|\) and \( \displaystyle |M^{-1}| = \frac{1}{|M|}\) </p>
+<p>Using these two rules, we conclude that,</p> 
+<p style="margin-left: 30px">\(\begin{align*}
+\displaystyle |{@aa@}AB^TA^{-1}| &= {@aa^nn@}\cdot |A| \cdot |B^T| \cdot |A^{-1}| \\
+&= {@aa^nn@} \cdot |A| \cdot |B| \cdot \frac{1}{|A|} \\
+&= {@aa^nn@}\cdot |B| \\
+&= {@aa^nn@}\cdot {@if detb<0 then "(" else ""@}{@detb@}{@if detb<0 then ")" else ""@} \\
+&= {@ta@}
+\end{align*}\)</p>]]></text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.1000000</penalty>
+    <hidden>0</hidden>
+    <idnumber></idnumber>
+    <stackversion>
+      <text>2023060500</text>
+    </stackversion>
+    <questionvariables>
+      <text>aa:rand(3)+2;
+nn: rand([2,3]);
+deta:rand_with_prohib(-10,10,[0,-1,1]);
+detb:rand_with_prohib(-10,10,[0,-1,1]);
+ta:aa^nn*detb;</text>
+    </questionvariables>
+    <specificfeedback format="html">
+      <text></text>
+    </specificfeedback>
+    <questionnote format="moodle_auto_format">
+      <text><![CDATA[<p> \(|A| = {@deta@}\) and \(|B|={@detb@}\)</p>
+<p>\(|{@aa@}AB^TA^{-1}| = {@ta@} \)</p>]]></text>
+    </questionnote>
+    <questiondescription format="html">
+      <text><![CDATA[<p id="author">Emmaculate Odhiambo</p>
+<p id="concept">N/A</p>
+<p id="reviewer">Godfrey Wabwire</p>
+<p id="reviewer">Santiago Borio</p>
+<p id="description"> This question involves the computation of the determinant of a matrix expression. Given matrices A and B, both of size \(n \times n\), and their determinants |A| and |B|, the task is to find the determinant of the expression \( |aAB^TA^{-1}| \), where 'a' represents a scalar coefficient. By evaluating the expression and providing the resulting determinant, we aim to explore the relationship between matrix operations and determinants in linear algebra. </p>]]></text>
+    </questiondescription>
+    <questionsimplify>1</questionsimplify>
+    <assumepositive>0</assumepositive>
+    <assumereal>0</assumereal>
+    <prtcorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:green;"><i class="fa fa-check"></i></span> Correct answer, well done.]]></text>
+    </prtcorrect>
+    <prtpartiallycorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:orange;"><i class="fa fa-adjust"></i></span> Your answer is partially correct.]]></text>
+    </prtpartiallycorrect>
+    <prtincorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:red;"><i class="fa fa-times"></i></span> Incorrect answer.]]></text>
+    </prtincorrect>
+    <decimals>.</decimals>
+    <scientificnotation>*10</scientificnotation>
+    <multiplicationsign>dot</multiplicationsign>
+    <sqrtsign>1</sqrtsign>
+    <complexno>i</complexno>
+    <inversetrig>cos-1</inversetrig>
+    <logicsymbol>lang</logicsymbol>
+    <matrixparens>[</matrixparens>
+    <isbroken>0</isbroken>
+    <variantsselectionseed></variantsselectionseed>
+    <input>
+      <name>ans1</name>
+      <type>algebraic</type>
+      <tans>ta</tans>
+      <boxsize>10</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <prt>
+      <name>prt1</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text>mistake_1:aa*detb;/*not taking power n of the constant*/</text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>Checks for the correct answer</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans1</sans>
+        <tans>ta</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>1</falsenextnode>
+        <falseanswernote>prt1-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>1</name>
+        <description>not taking power n of the constant</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans1</sans>
+        <tans>mistake_1</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-2-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p>You seem to have failed to take the power \(n\) of the constant.</p>]]></text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt1-2-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <deployedseed>1025088069</deployedseed>
+    <deployedseed>868894009</deployedseed>
+    <deployedseed>301138096</deployedseed>
+    <deployedseed>1349899662</deployedseed>
+    <deployedseed>1975717365</deployedseed>
+    <deployedseed>1342882862</deployedseed>
+    <deployedseed>842267462</deployedseed>
+    <deployedseed>180237602</deployedseed>
+    <deployedseed>1518326729</deployedseed>
+    <deployedseed>779318648</deployedseed>
+    <deployedseed>280899329</deployedseed>
+    <deployedseed>1677621999</deployedseed>
+    <deployedseed>465891033</deployedseed>
+    <deployedseed>1431727352</deployedseed>
+    <deployedseed>1630603574</deployedseed>
+    <deployedseed>272953515</deployedseed>
+    <deployedseed>595815480</deployedseed>
+    <deployedseed>680172338</deployedseed>
+    <deployedseed>1913294418</deployedseed>
+    <deployedseed>31319118</deployedseed>
+    <deployedseed>1178528838</deployedseed>
+    <deployedseed>1106148197</deployedseed>
+    <deployedseed>536318578</deployedseed>
+    <deployedseed>1338111193</deployedseed>
+    <deployedseed>1971623950</deployedseed>
+    <deployedseed>574386432</deployedseed>
+    <deployedseed>760699407</deployedseed>
+    <deployedseed>1238876873</deployedseed>
+    <deployedseed>1232187919</deployedseed>
+    <deployedseed>807004246</deployedseed>
+    <deployedseed>1108696777</deployedseed>
+    <deployedseed>1976514111</deployedseed>
+    <deployedseed>1967472593</deployedseed>
+    <deployedseed>1983240067</deployedseed>
+    <deployedseed>1214240198</deployedseed>
+    <deployedseed>686358553</deployedseed>
+    <deployedseed>103748373</deployedseed>
+    <deployedseed>2100686536</deployedseed>
+    <deployedseed>1449365130</deployedseed>
+    <deployedseed>1262829077</deployedseed>
+    <deployedseed>346475624</deployedseed>
+    <deployedseed>443892417</deployedseed>
+    <deployedseed>1134961583</deployedseed>
+    <deployedseed>149091103</deployedseed>
+    <deployedseed>1295528001</deployedseed>
+    <deployedseed>180456421</deployedseed>
+    <deployedseed>977781800</deployedseed>
+    <deployedseed>1312872831</deployedseed>
+    <deployedseed>194805013</deployedseed>
+    <deployedseed>1689528753</deployedseed>
+    <deployedseed>1417915084</deployedseed>
+    <deployedseed>2133452448</deployedseed>
+    <deployedseed>104735377</deployedseed>
+    <deployedseed>2001911610</deployedseed>
+    <deployedseed>997108967</deployedseed>
+    <deployedseed>1671708787</deployedseed>
+    <deployedseed>891656982</deployedseed>
+    <deployedseed>1318173392</deployedseed>
+    <deployedseed>1752731030</deployedseed>
+    <deployedseed>60437935</deployedseed>
+    <deployedseed>257941027</deployedseed>
+    <deployedseed>400391835</deployedseed>
+    <deployedseed>1142139730</deployedseed>
+    <deployedseed>435163024</deployedseed>
+    <deployedseed>951606768</deployedseed>
+    <deployedseed>740894435</deployedseed>
+    <deployedseed>1274149001</deployedseed>
+    <deployedseed>1667643929</deployedseed>
+    <deployedseed>1577558437</deployedseed>
+    <deployedseed>996020204</deployedseed>
+    <deployedseed>735884510</deployedseed>
+    <deployedseed>1195317825</deployedseed>
+    <deployedseed>1574282550</deployedseed>
+    <deployedseed>570087417</deployedseed>
+    <deployedseed>1541795905</deployedseed>
+    <deployedseed>432156168</deployedseed>
+    <deployedseed>958604371</deployedseed>
+    <deployedseed>1575525856</deployedseed>
+    <deployedseed>1550385913</deployedseed>
+    <deployedseed>91787205</deployedseed>
+    <deployedseed>1413155751</deployedseed>
+    <deployedseed>39511937</deployedseed>
+    <deployedseed>1120137388</deployedseed>
+    <deployedseed>240567431</deployedseed>
+    <deployedseed>1240845829</deployedseed>
+    <deployedseed>1687164420</deployedseed>
+    <deployedseed>1844889281</deployedseed>
+    <deployedseed>183289377</deployedseed>
+    <deployedseed>1141191135</deployedseed>
+    <deployedseed>2025915033</deployedseed>
+    <deployedseed>1438738253</deployedseed>
+    <deployedseed>1621963424</deployedseed>
+    <deployedseed>582158484</deployedseed>
+    <deployedseed>1777069061</deployedseed>
+    <deployedseed>610956315</deployedseed>
+    <deployedseed>764056230</deployedseed>
+    <deployedseed>1280476345</deployedseed>
+    <deployedseed>485923883</deployedseed>
+    <deployedseed>965199601</deployedseed>
+    <deployedseed>537128715</deployedseed>
+    <qtest>
+      <testcase>1</testcase>
+      <description></description>
+      <testinput>
+        <name>ans1</name>
+        <value>ta</value>
+      </testinput>
+      <expected>
+        <name>prt1</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt1-1-T</expectedanswernote>
+      </expected>
+    </qtest>
+  </question>
+</quiz>

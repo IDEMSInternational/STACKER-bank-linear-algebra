@@ -1,0 +1,416 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<quiz>
+  <question type="stack">
+    <name>
+      <text>Minimal polynomials_example 2</text>
+    </name>
+    <questiontext format="moodle_auto_format">
+      <text><![CDATA[<br>Let \(T: \mathbb{R}^2 \rightarrow  \mathbb{R}^2\) be defined by \(T (a,b)= ({@vector1@},{@vector2@})\)
+<br> Find the minimal polynomial.
+<br><b>1.</b> Find the characteristic polynomial of \(T\) in terms of \(t\).
+<br>[[input:ans1]] [[validation:ans1]] [[feedback:prt1]]
+<br><b>2.</b> Find the minimal polynomial of \(T\) in terms of \(t \).
+<br>[[input:ans2]] [[validation:ans2]] [[feedback:prt2]]]]></text>
+    </questiontext>
+    <generalfeedback format="moodle_auto_format">
+      <text><![CDATA[<p><b> Worked solution</b></p>
+<p>Let \(T: \mathbb{R}^2 \rightarrow  \mathbb{R}^2\) be defined by \(T (a,b)= ({@vector1@}, {@vector2@})\)</p>
+<p> Find the minimal polynomial.</p>
+<p>The transformation matrix of \( T\) is \(A={@matrix_T@}\) </p>
+<p>Next let's determine the characteristics polynomial \( p(T) \) of  \(T\),
+<p>\(p(T)=det \left( {@matrix_T_beta@} \right)={@f_t@}\)</p>
+<p>which can be written as \( p(T)={@expr@}\)</p>
+<p>Hence, the polynomial of least degree is  {@text@} and \(p(A)={@expr1@}={@expr2@}\)</p>
+<p>Thus the minimal polynomial for \(T\) is \({@ta2@}\)</p>]]></text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.1000000</penalty>
+    <hidden>0</hidden>
+    <idnumber></idnumber>
+    <stackversion>
+      <text>2022071300</text>
+    </stackversion>
+    <questionvariables>
+      <text>/*Defining the question*/
+t_1: rand([-3,3,5,1,2,-2,-5]);
+t_2:  rand([-3,3,5,1,2,-2,-5]);
+D:matrix([t_1,0],[0,t_2]); /*diagonal matrix D that is similar to A*/
+C: matrix([rand(3)-2,rand(3)-2],[rand(3)+1, rand(3)-2]);
+while determinant(C) = 0 do C: matrix([rand(3)-3,rand(3)-2],[rand(3)+1, rand(3)-2]);
+C;
+v_1: col(C, 1); v_2: col(C, 2); 
+ A1: C.D.invert(C); /*A is a symmetric matrix*/
+aa:A1[1,1];
+bb:A1[1,2];
+cc:A1[2,1];
+dd:A1[2,2];
+vector1:aa*a+bb*b;
+vector2:cc*a+dd*b;
+
+matrix_T_beta:matrix([aa-t,bb],[cc,dd-t]);
+matrix_T:matrix([aa,bb],[cc,dd]); /*Transformation matrix of T*/
+f_t: expand(determinant(matrix_T_beta));
+expr:factor(f_t);
+
+ta1: f_t;
+monic1: t-t_1; /*least polynomial of form t-a*/
+monic2: (t-t_1)*(t-t_2); /*least polynomial of form (t-a)(t-b)*/
+
+/*Worked solution*/
+text: if t_1=t_2 then monic1 else monic2; 
+expr1: if t_1=t_2 then (A-aa*I[2]) else (A-t_1*I[2])*(A-t_2*I[2]);
+expr2:  if t_1=t_2 then ev(matrix_T-t_1*ident(2)) else ev((matrix_T-t_1*ident(2)).(matrix_T-t_2*ident(2)));
+ta2: if t_1=t_2 then monic1 else monic2;</text>
+    </questionvariables>
+    <specificfeedback format="html">
+      <text></text>
+    </specificfeedback>
+    <questionnote format="moodle_auto_format">
+      <text><![CDATA[<p>Let \(T: \mathbb{R}^2 \rightarrow  \mathbb{R}^2\) be defined by \(T (a,b)= ({@vector1@}, {@vector2@})\)</p>
+<p> Find the minimal polynomial.</p>
+<p>The transformation matrix of \( T\) is \(A={@matrix_T@}\) </p>
+<p>Next let's determine the characteristics polynomial \( p(T) \) of  \(T\),
+<p>\(p(T)=det \left( {@matrix_T_beta@} \right)={@f_t@}\)</p>
+<p>which can be written as \( p(T)={@expr@}\)</p>
+<p>Hence, the polynomial of least degree is  {@text@} and \(p(A)={@expr1@}={@expr2@}\)</p>
+<p>Thus the minimal polynomial for \(T\) is \({@ta2@}\)</p>]]></text>
+    </questionnote>
+    <questiondescription format="moodle_auto_format">
+      <text></text>
+    </questiondescription>
+    <questionsimplify>1</questionsimplify>
+    <assumepositive>0</assumepositive>
+    <assumereal>0</assumereal>
+    <prtcorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:green;"><i class="fa fa-check"></i></span> Correct answer, well done.]]></text>
+    </prtcorrect>
+    <prtpartiallycorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:orange;"><i class="fa fa-adjust"></i></span> Your answer is partially correct.]]></text>
+    </prtpartiallycorrect>
+    <prtincorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:red;"><i class="fa fa-times"></i></span> Incorrect answer.]]></text>
+    </prtincorrect>
+    <decimals>.</decimals>
+    <scientificnotation>*10</scientificnotation>
+    <multiplicationsign>dot</multiplicationsign>
+    <sqrtsign>1</sqrtsign>
+    <complexno>i</complexno>
+    <inversetrig>cos-1</inversetrig>
+    <logicsymbol>lang</logicsymbol>
+    <matrixparens>[</matrixparens>
+    <isbroken>0</isbroken>
+    <variantsselectionseed></variantsselectionseed>
+    <input>
+      <name>ans1</name>
+      <type>algebraic</type>
+      <tans>ta1</tans>
+      <boxsize>15</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>1</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans2</name>
+      <type>algebraic</type>
+      <tans>ta2</tans>
+      <boxsize>15</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>1</showvalidation>
+      <options></options>
+    </input>
+    <prt>
+      <name>prt1</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text>/*node 1:checks for the correct answer*/
+/*N0de 2: Adding the constant variable t instead of subtracting it from the elements in the right diagonal*/
+matrix_T_beta1: matrix([aa+t,bb],[cc,dd+t]);
+mistake_1: expand(determinant(matrix_T_beta1));</text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans1</sans>
+        <tans>ta1</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>1</falsenextnode>
+        <falseanswernote>prt1-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>1</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans1</sans>
+        <tans>mistake_1</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>+</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-2-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p> The transformation matrix \(A\) should be subtracted from the elements in the right diagonal</p>]]></text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt1-2-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prt2</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text>/*node 1:checks for the correct answer*/
+/*node 2:Failing to use the polynomial of least degree satisfy p(T)=0 when t_1=t_2*/
+mistake_2: if t_1=t_2 then f_t; 
+/*Node 3: Use a monic of type t-t1 and not considered the type t-t2*/
+mistake_3: if (t_1 # t_2) then (t-t_1);
+/*Node 4: Use a monic of type t-t2 and not considered the type t-t2*/
+mistake_4: if (t_1 # t_2) then (t-t_2);</text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans2</sans>
+        <tans>ta2</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt2-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>1</falsenextnode>
+        <falseanswernote>prt2-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>1</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans2</sans>
+        <tans>mistake_2</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>+</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt2-2-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p>You should use the polynomial of least degree. Because \({@f_t@}\) can be written as \({@expr@}\)</p>]]></text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>2</falsenextnode>
+        <falseanswernote>prt2-2-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>2</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans2</sans>
+        <tans>mistake_3</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt2-3-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p>\( {@f_t@}\) can be written as \( {@expr@}\). Then the monic \( {@t-t_2@} \) must be considered too</p>]]></text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>3</falsenextnode>
+        <falseanswernote>prt2-3-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>3</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans2</sans>
+        <tans>mistake_4</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt2-4-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p>\({@f_t@}\) can be written as \( {@expr@}\). Then the monic \( {@t-t_1@} \) must be considered too</p>]]></text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt2-4-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <deployedseed>716785274</deployedseed>
+    <deployedseed>1363311268</deployedseed>
+    <deployedseed>1441256009</deployedseed>
+    <deployedseed>2013531828</deployedseed>
+    <deployedseed>1832873632</deployedseed>
+    <deployedseed>1201025821</deployedseed>
+    <deployedseed>1562130575</deployedseed>
+    <deployedseed>226912586</deployedseed>
+    <deployedseed>1766926187</deployedseed>
+    <deployedseed>1941660608</deployedseed>
+    <deployedseed>1287956945</deployedseed>
+    <deployedseed>502272354</deployedseed>
+    <deployedseed>1350191788</deployedseed>
+    <deployedseed>1520064101</deployedseed>
+    <deployedseed>1572704812</deployedseed>
+    <deployedseed>2075978114</deployedseed>
+    <deployedseed>168826870</deployedseed>
+    <deployedseed>2024004981</deployedseed>
+    <deployedseed>779993811</deployedseed>
+    <deployedseed>1003166363</deployedseed>
+    <deployedseed>1497807361</deployedseed>
+    <deployedseed>110542183</deployedseed>
+    <deployedseed>1575776390</deployedseed>
+    <deployedseed>1242360099</deployedseed>
+    <deployedseed>1584483747</deployedseed>
+    <deployedseed>896461084</deployedseed>
+    <deployedseed>1463309717</deployedseed>
+    <deployedseed>1107550381</deployedseed>
+    <deployedseed>503063054</deployedseed>
+    <deployedseed>1769467230</deployedseed>
+    <deployedseed>164256483</deployedseed>
+    <deployedseed>520114713</deployedseed>
+    <deployedseed>1479696445</deployedseed>
+    <deployedseed>381933439</deployedseed>
+    <deployedseed>2014117534</deployedseed>
+    <deployedseed>816017900</deployedseed>
+    <deployedseed>648355896</deployedseed>
+    <deployedseed>1452247488</deployedseed>
+    <deployedseed>1388949180</deployedseed>
+    <deployedseed>401147358</deployedseed>
+    <deployedseed>675726117</deployedseed>
+    <deployedseed>402690320</deployedseed>
+    <deployedseed>1393672077</deployedseed>
+    <deployedseed>1623219272</deployedseed>
+    <deployedseed>1650785630</deployedseed>
+    <deployedseed>1228523582</deployedseed>
+    <deployedseed>497622305</deployedseed>
+    <deployedseed>2107926397</deployedseed>
+    <deployedseed>1028420635</deployedseed>
+    <deployedseed>1438504751</deployedseed>
+    <deployedseed>872314139</deployedseed>
+    <deployedseed>362875461</deployedseed>
+    <deployedseed>1453232755</deployedseed>
+    <deployedseed>15535368</deployedseed>
+    <deployedseed>57285314</deployedseed>
+    <deployedseed>1298958052</deployedseed>
+    <deployedseed>61107943</deployedseed>
+    <deployedseed>1963625892</deployedseed>
+    <deployedseed>696841623</deployedseed>
+    <deployedseed>1081817134</deployedseed>
+    <deployedseed>1690903072</deployedseed>
+    <deployedseed>873281627</deployedseed>
+    <deployedseed>1076179725</deployedseed>
+    <deployedseed>1046606054</deployedseed>
+    <deployedseed>70595284</deployedseed>
+    <deployedseed>706813441</deployedseed>
+    <deployedseed>1813275274</deployedseed>
+    <deployedseed>1572531354</deployedseed>
+    <deployedseed>1769900211</deployedseed>
+    <deployedseed>824885773</deployedseed>
+    <deployedseed>753126884</deployedseed>
+    <deployedseed>784680825</deployedseed>
+    <deployedseed>1076680998</deployedseed>
+    <deployedseed>875180122</deployedseed>
+    <deployedseed>1337808921</deployedseed>
+    <qtest>
+      <testcase>1</testcase>
+      <description></description>
+      <testinput>
+        <name>ans1</name>
+        <value>ta1</value>
+      </testinput>
+      <testinput>
+        <name>ans2</name>
+        <value>ta2</value>
+      </testinput>
+      <expected>
+        <name>prt1</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt1-1-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt2</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt2-1-T</expectedanswernote>
+      </expected>
+    </qtest>
+  </question>
+</quiz>

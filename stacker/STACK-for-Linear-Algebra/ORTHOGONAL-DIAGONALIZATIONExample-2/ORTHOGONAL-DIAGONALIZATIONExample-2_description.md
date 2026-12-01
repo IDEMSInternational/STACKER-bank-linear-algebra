@@ -1,0 +1,9 @@
+GOAL: The student diagonalizes a 3x3 matrix with three distinct eigenvalues step by step, ending with a diagonalizing matrix C and C^-1 A C, and answers three comprehension items.
+DESCRIPTION: Given A, the student types the characteristic equation in lambda and the eigenvalues lambda_1 < lambda_2 < lambda_3, each with an eigenvector (3x1 matrices). Then come a dropdown conclusion ("diagonalizable"), D, the diagonalizing C, the product C^-1 A C, and a dropdown "the same". Last, a true/false item on the definition of diagonalizable (D = C^-1 A C or D = C A C) and two completion dropdowns. Nothing in it is orthogonal, despite the title.
+STRUCTURE: All parts are shown together, each with its own tree. C is checked against the student's D, and C^-1 A C against the student's C.
+RANDOMIZATION: The eigenvalues are lambda_1 in -2..0, lambda_2 = lambda_1+3..5 and lambda_3 = lambda_1+5..10. C is a random invertible integer matrix (not orthogonal). The dropdowns are shuffled, and `question10` picks the true or false definition statement.
+ANSWER TESTS: Eigenvalues are exact. The characteristic equation is compared by algebraic equivalence. The third eigenvector must equal column 3 of C exactly. D needs the right top-left 2x2 block only. C earns 1 if invertible and inverse(C) A C equals the student's D. C^-1 A C must equal inverse(ans7) A ans7.
+FEEDBACK: Swapped eigenvalues get a message and 0. There are messages for a non-invertible C and a wrong transformation. The worked solution covers the characteristic equation, eigenvectors via rref, D, C and C^-1 A C, and states the true definition. Penalty 0.1.
+KEYWORDS: characteristic equation; eigenvalues and eigenvectors; criteria for diagonalizability; similar matrices; diagonalizing matrix, diagonalization, eigenvalues, eigenvectors, characteristic equation, similar matrix, diagonalizing matrix, 3x3 matrix
+
+<!-- written from the question by Claude Opus, 2026-11-29; edit it and the build keeps your text -->

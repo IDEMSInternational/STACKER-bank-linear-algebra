@@ -1,0 +1,1039 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<quiz>
+  <question type="stack">
+    <name>
+      <text>Interpret eigenspaces</text>
+    </name>
+    <questiontext format="moodle_auto_format">
+      <text><![CDATA[<p>Consider the map \(f \colon \mathbb{R}^3 \to \mathbb{R}^3\) with<br>
+\({@space1@} = \left\{{@varvec@}\in \mathbb{R}^3 \colon {@eqn1@}\right\}\) and <br>
+\({@space2@} = \left\{{@varvec@}\in \mathbb{R}^3 \colon {@eqn2@}\right\}\)<br>
+where \({@spacenames[2]@}\) denotes the eigenspace for eigenvalue {@lambda_val@}.</p>
+<p>(a) Find a basis for \({@space1@}\) and \({@space2@}\).<br>
+In each case, give your answer as a list of column vectors, e.g. <code>[c(1,2,3), c(2,3,4)]</code>.</p>
+<p>
+Basis \({@space1@}\): [[input:ans_space1]] [[validation:ans_space1]] [[feedback:prt_space1]]
+</p>
+<p>
+Basis \({@space2@}\): [[input:ans_space2]] [[validation:ans_space2]] [[feedback:prt_space2]]
+</p>
+(b) Show that \(\mathbb{R}^3={@space1@}\oplus{@space2@}\).<br>
+<p>This holds because [[input:ans_mcqdirect]] [[validation:ans_mcqdirect]]  [[feedback:prt_mcqunique]]</p>
+<p>(c) Find a basis \(\mathcal{B}\) of \(\mathbb{C}^3\) that diagonalizes \(f\) and give the matrix \(M^{\mathcal{B}}_{\mathcal{B}}(f)\) that represents \(f\) relative to that basis.</p>
+<p>\(\mathcal{B} = \{b_1, b_2, b_3\}\)  with <br>
+\(b_1 =\)&nbsp;[[input:ans_b1]], \(b_2 =\) [[input:ans_b2]], \(b_3 =\) [[input:ans_b3]]
+</p>
+<p>{ [[validation:ans_b1]], [[validation:ans_b2]], [[validation:ans_b3]] }</p>
+<p>\(M^{\mathcal{B}}_{\mathcal{B}}(f) = \) [[input:ans_mdiag]] [[validation:ans_mdiag]]</p>
+[[feedback:prt_mdiag]]
+<p>(d) True or false: \(f\) is self-adjoint with respect to the standard scalar product. [[input:ans_tfadjoint]] [[validation:ans_tfadjoint]] [[feedback:prt_tfadjoint]]<br>
+This is because [[input:ans_mcqadjoint]] [[validation:ans_mcqadjoint]] [[feedback:prt_mcqadjoint]]</p>]]></text>
+    </questiontext>
+    <generalfeedback format="moodle_auto_format">
+      <text><![CDATA[<p>Consider the map \(f \colon \mathbb{R}^3 \to \mathbb{R}^3\) with<br>
+\({@space1@} = \left\{{@varvec@}\in \mathbb{R}^3 \colon {@eqn1@}\right\}\) and <br>
+\({@space2@} = \left\{{@varvec@}\in \mathbb{R}^3 \colon {@eqn2@}\right\}\)<br>
+where \({@spacenames[2]@}\) denotes the eigenspace for eigenvalue {@lambda_val@}.</p>
+<p>(a) Find a basis for \({@space1@}\) and \({@space2@}\).<br>
+By solving the equation and equation system respectively, we get
+<p>
+Basis \({@space1@}\): {@setify(ta_space1)@}
+</p>
+<p>
+Basis \({@space2@}\): {@setify(ta_space2)@}
+</p>
+(b) Show that \(\mathbb{R}^3={@space1@}\oplus{@space2@}\).<br>
+<p>This holds because the three basis vectors together are linearly independent, thus in particular \(\mathbb{R}^3={@space1@} + {@space2@}\) and \(\{0\}={@space1@}\cap{@space2@}\)</p>
+<p>(c) Find a basis \(\mathcal{B}\) of \(\mathbb{C}^3\) that diagonalizes \(f\) and give the matrix \(M^{\mathcal{B}}_{\mathcal{B}}(f)\) that represents \(f\) relative to that basis.</p>
+<p>Note that \({@spacenames[1]@}\) is the eigenspace for the eigenvalue \(0\), and thus the three vectors from above for an eigenbasis for the eigenvalues \(0\) and {@lambda_val@} respectively. Thus we get<br>
+\(\mathcal{B} = \{{@v_1@}, {@v_2@}, {@v_3@}\}\)</p>
+<p>\(M^{\mathcal{B}}_{\mathcal{B}}(f) = {@D@}\)</p>
+<p>(d) True or false: \(f\) is self-adjoint with respect to the standard scalar product. <br>
+{@ta_tfadjoint@}, because  \({@space1@}\) and \({@space2@}\) are {@adj_not@} orthogonal to each other. We verify this by computing the pair-wise scalar products of their corresponding basis vectors ({@setify(ta_space1)@} and  {@setify(ta_space2)@}).<br>
+\({@ta_space1[1]@} \cdot {@ta_space2[1]@} = {@ta_space1[1].ta_space2[1]@}\)
+[[ if test='dim1=1' ]]
+\({@ta_space1[1]@} \cdot {@ta_space2[2]@} = {@ta_space1[1].ta_space2[2]@}\)
+[[ else ]]
+\({@ta_space1[2]@} \cdot {@ta_space2[1]@} = {@ta_space1[2].ta_space2[1]@}\)
+[[/ if]]
+</p>]]></text>
+    </generalfeedback>
+    <defaultgrade>11.0000000</defaultgrade>
+    <penalty>0.1000000</penalty>
+    <hidden>0</hidden>
+    <idnumber></idnumber>
+    <stackversion>
+      <text>2023060500</text>
+    </stackversion>
+    <questionvariables>
+      <text><![CDATA[stack_include("https://raw.githubusercontent.com/IDEMSInternational/maximaSTACK/main/units/linearalgebra.mac");
+stack_include("https://raw.githubusercontent.com/IDEMSInternational/maximaSTACK/main/units/geometry3d.mac");
+
+varvec: matrix([x],[y],[z]);
+zerovec: matrix([0],[0],[0]);
+/* We have a kernel and an eigenspace. One has dimension 1, the other dimension two. They can appear in either order. */
+order: rand([[1,2],[2,1]]); /* 1 is kernel, 2 is eigenspace */
+lambda_val:rand([-1,1,2]);
+spacenames: ["\\operatorname{ker} f", sconcat("V_{", lambda_val, "}")];
+space1: spacenames[order[1]];
+space2: spacenames[order[2]];
+
+/* Make the diagonalized matrix D */
+dim1: rand([1,2]);
+dim2: 3-dim1;
+lambda_1: if order[1]=1 then 0 else lambda_val;
+lambda_3: if order[1]=1 then lambda_val else 0;
+lambda_2: if dim1=2 then lambda_1 else lambda_3;
+ta_lambdas: sort([lambda_1, lambda_2, lambda_3]);
+D:matrix([lambda_1,0,0],[0,lambda_2,0],[0,0,lambda_3]); 
+
+/* Make the basis change matrix C */
+C: matrix([1,0,0],[rand(3)-1, 1, 0], [rand(3)-1, rand([-1,1]), 1]).matrix([1, rand(3)-1, rand([-1,1])],[0, 1, rand([-1,1])], [0, 0, 1]);
+v_1: col(C, 1); v_2: col(C, 2); v_3: col(C, 3);
+/* Make v1 or v3 orthogonal to the rest, depending on whether we want adjoint and which one is its own eigenspace*/ 
+want_adjoint: rand([true, false]);
+vu_23: v_2-proj(v_3, v_2);
+vu_21: v_2-proj(v_1, v_2);
+vu_3: v_3 - proj(v_1, v_3) - proj(vu_21, v_3);
+vu_1: v_1 - proj(v_3, v_1) - proj(vu_23, v_1);
+if (dim1=1 and want_adjoint or dim1=2 and not want_adjoint) then v_1: vu_1 else v_3: vu_3;
+is_adjoint: is(v_1.v_3=0 and v_2.(if dim1=2 then v_3 else v_1)=0);
+C: addcol(v_1, v_2, v_3);
+
+A: C.D.invert(C);
+
+eqn1: if dim1=2 then plane_vec_to_cartesian(zerovec, v_1, v_2, varvec) else line_vec_to_cartesian(zerovec, v_1, varvec);
+eqn2: if dim2=2 then plane_vec_to_cartesian(zerovec, v_2, v_3, varvec) else line_vec_to_cartesian(zerovec, v_3, varvec);
+
+ta_mcqdirect: random_permutation([
+  [1, true, sconcat("we obtained in total 3 basis vectors and \\(", space1, "\\cap ", space2, "=\\{", 0, "\\}\\)")], 
+  [2, false, sconcat("\\(\\operatorname{dim}", space1, "+ \\operatorname{dim}", space2, "=3\\)")], 
+  [3, true, "we obtained in total 3 basis vectors and they are linearly independent"]
+]);
+v_1c: un_vec_convert(v_1); v_2c: un_vec_convert(v_2); v_3c: un_vec_convert(v_3);
+ta_space1: if dim1=2 then [v_1, v_2] else [v_1];
+ta_space1_c: if dim1=2 then [v_1c, v_2c] else [v_1c];
+ta_space1_mat: cols_to_matrix(ta_space1);
+ta_space2: if dim2=2 then [v_2, v_3] else [v_3];
+ta_space2_c: if dim2=2 then [v_2c, v_3c] else [v_3c];
+ta_space2_mat: cols_to_matrix(ta_space2);
+ta_b1: col(C, 1);
+ta_b2: col(C, 2);
+ta_b3: col(C, 3);
+ta_bdiag: C;
+ta_mdiag: D;
+ta_tfadjoint: is_adjoint;
+ta_mcqadjoint: [
+  [1, false, "the basis vectors form a symmetric matrix"], 
+  [2, false, "the basis vectors do <b>not</b> form a symmetric matrix"], 
+  [3, false, "\\(M^{\\mathcal{B}}_{\\mathcal{B}}(f)\\) is orthogonal"], 
+  [4, false, "\\(M^{\\mathcal{B}}_{\\mathcal{B}}(f)\\) is <b>not</b> orthogonal"], 
+  [5, is_adjoint, sconcat("the basis vectors of \\(", space1, "\\) are orthogonal to the basis vectors of \\(", space2, "\\)")], 
+  [6, not is_adjoint, sconcat("the basis vectors of \\(", space1, "\\) are <b>not</b> orthogonal to the basis vectors of \\(", space2, "\\)")]
+];
+
+
+/*Worked Solution*/
+A_lambda: genmatrix (lambda ([i, j], A[i,j]-lambda.ident(3)[i,j]), 3, 3);
+char_poly: expand(determinant(A_lambda));
+adj_not: if is_adjoint then "" else "not";
+
+validate_list_of_vecs(ex):= block(
+  if not(listp(ex)) then return("Your answer should be a list of column vectors")
+  else block(
+    set_ops: setify(map(safe_op,ex)),
+    if ev(emptyp(setdifference(set_ops,{"c","r","matrix"})),simp) then return("") else return("Your answer should be a list of column vectors")
+  )
+);]]></text>
+    </questionvariables>
+    <specificfeedback format="html">
+      <text></text>
+    </specificfeedback>
+    <questionnote format="moodle_auto_format">
+      <text><![CDATA[\({@space1@} = \left\{{@varvec@}\in \mathbb{R}^3 \colon {@eqn1@}\right\}\)<br>
+\({@space2@} = \left\{{@varvec@}\in \mathbb{R}^3 \colon {@eqn2@}\right\}\)<br>
+Eigenvectors: {@C@}<br>
+Eigenvalues: {@lambda_1@}, {@lambda_2@},{@lambda_3@}<br>
+Adjoint: {@want_adjoint@}, {@is_adjoint@}
+]]></text>
+    </questionnote>
+    <questiondescription format="moodle_auto_format">
+      <text></text>
+    </questiondescription>
+    <questionsimplify>1</questionsimplify>
+    <assumepositive>0</assumepositive>
+    <assumereal>0</assumereal>
+    <prtcorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:green;"><i class="fa fa-check"></i></span> Correct answer, well done.]]></text>
+    </prtcorrect>
+    <prtpartiallycorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:orange;"><i class="fa fa-adjust"></i></span> Your answer is partially correct.]]></text>
+    </prtpartiallycorrect>
+    <prtincorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:red;"><i class="fa fa-times"></i></span> Incorrect answer.]]></text>
+    </prtincorrect>
+    <decimals>.</decimals>
+    <scientificnotation>*10</scientificnotation>
+    <multiplicationsign>dot</multiplicationsign>
+    <sqrtsign>1</sqrtsign>
+    <complexno>i</complexno>
+    <inversetrig>cos-1</inversetrig>
+    <logicsymbol>lang</logicsymbol>
+    <matrixparens>[</matrixparens>
+    <isbroken>0</isbroken>
+    <variantsselectionseed></variantsselectionseed>
+    <input>
+      <name>ans_b1</name>
+      <type>matrix</type>
+      <tans>ta_b1</tans>
+      <boxsize>5</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans_b2</name>
+      <type>matrix</type>
+      <tans>ta_b2</tans>
+      <boxsize>5</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans_b3</name>
+      <type>matrix</type>
+      <tans>ta_b3</tans>
+      <boxsize>5</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans_mcqadjoint</name>
+      <type>radio</type>
+      <tans>ta_mcqadjoint</tans>
+      <boxsize>15</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>0</mustverify>
+      <showvalidation>0</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans_mcqdirect</name>
+      <type>radio</type>
+      <tans>ta_mcqdirect</tans>
+      <boxsize>15</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>0</mustverify>
+      <showvalidation>0</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans_mdiag</name>
+      <type>matrix</type>
+      <tans>ta_mdiag</tans>
+      <boxsize>5</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>1</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans_space1</name>
+      <type>algebraic</type>
+      <tans>ta_space1_c</tans>
+      <boxsize>30</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options>validator:validate_list_of_vecs,checkvars:3</options>
+    </input>
+    <input>
+      <name>ans_space2</name>
+      <type>algebraic</type>
+      <tans>ta_space2_c</tans>
+      <boxsize>30</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options>validator:validate_list_of_vecs,checkvars:3</options>
+    </input>
+    <input>
+      <name>ans_tfadjoint</name>
+      <type>boolean</type>
+      <tans>ta_tfadjoint</tans>
+      <boxsize>15</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>0</mustverify>
+      <showvalidation>0</showvalidation>
+      <options></options>
+    </input>
+    <prt>
+      <name>prt_mcqadjoint</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text></text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans_mcqadjoint</sans>
+        <tans>first(mcq_correct(ta_mcqadjoint))</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt_mcqadjoint-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt_mcqadjoint-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prt_mcqunique</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text>is_correct: elementp(ans_mcqdirect, setify(mcq_correct(ta_mcqdirect)));</text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>is_correct</sans>
+        <tans>true</tans>
+        <testoptions></testoptions>
+        <quiet>1</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt_mcquniqe-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt_mcquniqe-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prt_mdiag</name>
+      <value>4.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text>exp_bdiag: cols_to_matrix(append(ans_space1, ans_space2));
+ans_bdiag: cols_to_matrix([ans_b1, ans_b2, ans_b3]);
+exp_basis: setify(matrix_to_list(exp_bdiag));
+ans_basis: setify(matrix_to_list(ans_bdiag));
+is_basis: is(rank(ans_bdiag) = 3);
+is_diagonalization: if is_basis then is(ev(ans_bdiag.ans_mdiag.invert(ans_bdiag), ratsimp, simp) = A) else false;
+
+ans_lambdas: sort([ans_mdiag[1,1], ans_mdiag[2,2], ans_mdiag[3,3]]);
+ta_lambdas: sort([lambda_1, lambda_2, lambda_3]);
+
+</text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>Is B a basis?</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>is_basis</sans>
+        <tans>true</tans>
+        <testoptions></testoptions>
+        <quiet>1</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>1</truenextnode>
+        <trueanswernote>prt_mdiag-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>1</falsenextnode>
+        <falseanswernote>prt_mdiag-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text>The vectors \(\mathcal{B}\) you provided do not form a basis.</text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>1</name>
+        <description>Is matrix diagonal?</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>diagp(ans_mdiag)</sans>
+        <tans>true</tans>
+        <testoptions></testoptions>
+        <quiet>1</quiet>
+        <truescoremode>+</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>2</truenextnode>
+        <trueanswernote>prt_mdiag-5-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>3</falsenextnode>
+        <falseanswernote>prt_mdiag-5-F</falseanswernote>
+        <falsefeedback format="html">
+          <text>Your matrix \(M^{\mathcal{B}}_{\mathcal{B}}(f)\) is not a diagonal matrix!</text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>2</name>
+        <description>Correct eigenvalues?</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans_lambdas</sans>
+        <tans>ta_lambdas</tans>
+        <testoptions></testoptions>
+        <quiet>1</quiet>
+        <truescoremode>+</truescoremode>
+        <truescore>0.3</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>3</truenextnode>
+        <trueanswernote>prt_mdiag-2-T</trueanswernote>
+        <truefeedback format="html">
+          <text>Your matrix \(M^{\mathcal{B}}_{\mathcal{B}}(f)\) contains the correct eigenvalues on its diagonal.</text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>3</falsenextnode>
+        <falseanswernote>prt_mdiag-2-F</falseanswernote>
+        <falsefeedback format="html">
+          <text>Your matrix \(M^{\mathcal{B}}_{\mathcal{B}}(f)\) does not have the correct eigenvalues on its diagonal.</text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>3</name>
+        <description>Correct eigenvectors based on (a)?</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans_basis</sans>
+        <tans>exp_basis</tans>
+        <testoptions></testoptions>
+        <quiet>1</quiet>
+        <truescoremode>+</truescoremode>
+        <truescore>0.4</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>4</truenextnode>
+        <trueanswernote>prt_mdiag-4-T</trueanswernote>
+        <truefeedback format="html">
+          <text>Your matrix \(M^{\mathcal{B}}_{\mathcal{B}}(f)\) contains the correct eigenvalues on its diagonal.</text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>5</falsenextnode>
+        <falseanswernote>prt_mdiag-4-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>4</name>
+        <description>Diagonalizes (i.e. correct order of basis vectors)?</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>is_diagonalization</sans>
+        <tans>true</tans>
+        <testoptions></testoptions>
+        <quiet>1</quiet>
+        <truescoremode>+</truescoremode>
+        <truescore>0.3</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt_mdiag-3-T</trueanswernote>
+        <truefeedback format="html">
+          <text>Your basis \(\mathcal{B}\) and matrix \(M^{\mathcal{B}}_{\mathcal{B}}(f)\) correctly diagonalize \(f\).</text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt_mdiag-3-F</falseanswernote>
+        <falsefeedback format="html">
+          <text>Your basis \(\mathcal{B}\) and matrix \(M^{\mathcal{B}}_{\mathcal{B}}(f)\) do not correctly diagonalize \(f\).</text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>5</name>
+        <description>Diagonalizes, assuming different basis from (a)?</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>is_diagonalization</sans>
+        <tans>true</tans>
+        <testoptions></testoptions>
+        <quiet>1</quiet>
+        <truescoremode>+</truescoremode>
+        <truescore>0.7</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt_mdiag-6-T</trueanswernote>
+        <truefeedback format="html">
+          <text>Your basis \(\mathcal{B}\) and matrix \(M^{\mathcal{B}}_{\mathcal{B}}(f)\) correctly diagonalize \(f\).</text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt_mdiag-6-F</falseanswernote>
+        <falsefeedback format="html">
+          <text>Your basis \(\mathcal{B}\) and matrix \(M^{\mathcal{B}}_{\mathcal{B}}(f)\) do not correctly diagonalize \(f\).</text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prt_space1</name>
+      <value>2.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text>ans_space1_mat: cols_to_matrix(ans_space1);
+is_same_subspace: subspace_equivp(ans_space1_mat,ta_space1_mat);
+is_lin_indep: lin_indp(ans_space1_mat);</text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans_space1_mat</sans>
+        <tans>matrix([null])</tans>
+        <testoptions></testoptions>
+        <quiet>1</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt_space1-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text>Your answer is in an unexpected form.</text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>1</falsenextnode>
+        <falseanswernote>prt_space1-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>1</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>is_lin_indep</sans>
+        <tans>true</tans>
+        <testoptions></testoptions>
+        <quiet>1</quiet>
+        <truescoremode>+</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>2</truenextnode>
+        <trueanswernote>prt_space1-2-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt_space1-2-F</falseanswernote>
+        <falsefeedback format="html">
+          <text>Your vectors are linearly dependent, so they cannot form a basis.</text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>2</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>is_same_subspace</sans>
+        <tans>true</tans>
+        <testoptions></testoptions>
+        <quiet>1</quiet>
+        <truescoremode>+</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt_space1-3-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt_space1-3-F</falseanswernote>
+        <falsefeedback format="html">
+          <text>Your vectors do not span the subspace.</text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prt_space2</name>
+      <value>2.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text>ans_space2_mat: cols_to_matrix(ans_space2);
+is_same_subspace: subspace_equivp(ans_space2_mat,ta_space2_mat);
+is_lin_indep: lin_indp(ans_space2_mat);</text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans_space2_mat</sans>
+        <tans>matrix([null])</tans>
+        <testoptions></testoptions>
+        <quiet>1</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt_space2-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text>Your answer is in an unexpected form.</text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>1</falsenextnode>
+        <falseanswernote>prt_space2-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>1</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>is_lin_indep</sans>
+        <tans>true</tans>
+        <testoptions></testoptions>
+        <quiet>1</quiet>
+        <truescoremode>+</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>2</truenextnode>
+        <trueanswernote>prt_space2-2-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt_space2-2-F</falseanswernote>
+        <falsefeedback format="html">
+          <text>Your vectors are linearly dependent, so they cannot form a basis.</text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>2</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>is_same_subspace</sans>
+        <tans>true</tans>
+        <testoptions></testoptions>
+        <quiet>1</quiet>
+        <truescoremode>+</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt_space2-3-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt_space2-3-F</falseanswernote>
+        <falsefeedback format="html">
+          <text>Your vectors do not span the subspace.</text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prt_tfadjoint</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text></text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans_tfadjoint</sans>
+        <tans>ta_tfadjoint</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt_tfadjoint-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt_tfadjoint-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <deployedseed>1988086288</deployedseed>
+    <deployedseed>369155414</deployedseed>
+    <deployedseed>466934474</deployedseed>
+    <deployedseed>2080088348</deployedseed>
+    <deployedseed>1081848734</deployedseed>
+    <deployedseed>1087725392</deployedseed>
+    <deployedseed>1518275658</deployedseed>
+    <deployedseed>12640635</deployedseed>
+    <deployedseed>769108162</deployedseed>
+    <deployedseed>1834172390</deployedseed>
+    <deployedseed>1869641830</deployedseed>
+    <deployedseed>455614922</deployedseed>
+    <deployedseed>289352037</deployedseed>
+    <deployedseed>1096679391</deployedseed>
+    <deployedseed>1884447084</deployedseed>
+    <deployedseed>1969847411</deployedseed>
+    <qtest>
+      <testcase>1</testcase>
+      <description>Test case assuming the teacher's input gets full marks.</description>
+      <testinput>
+        <name>ans_b1</name>
+        <value>ta_b1</value>
+      </testinput>
+      <testinput>
+        <name>ans_b2</name>
+        <value>ta_b2</value>
+      </testinput>
+      <testinput>
+        <name>ans_b3</name>
+        <value>ta_b3</value>
+      </testinput>
+      <testinput>
+        <name>ans_mcqadjoint</name>
+        <value>first(mcq_correct(ta_mcqadjoint))</value>
+      </testinput>
+      <testinput>
+        <name>ans_mcqdirect</name>
+        <value>first(mcq_correct(ta_mcqdirect))</value>
+      </testinput>
+      <testinput>
+        <name>ans_mdiag</name>
+        <value>ta_mdiag</value>
+      </testinput>
+      <testinput>
+        <name>ans_space1</name>
+        <value>ta_space1</value>
+      </testinput>
+      <testinput>
+        <name>ans_space2</name>
+        <value>ta_space2</value>
+      </testinput>
+      <testinput>
+        <name>ans_tfadjoint</name>
+        <value>ta_tfadjoint</value>
+      </testinput>
+      <expected>
+        <name>prt_mcqadjoint</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt_mcqadjoint-1-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt_mcqunique</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt_mcquniqe-1-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt_mdiag</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt_mdiag-6-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt_space1</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt_space1-3-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt_space2</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt_space2-3-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt_tfadjoint</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt_tfadjoint-1-T</expectedanswernote>
+      </expected>
+    </qtest>
+    <qtest>
+      <testcase>2</testcase>
+      <description>Scale and permute basis</description>
+      <testinput>
+        <name>ans_b1</name>
+        <value>ta_b3</value>
+      </testinput>
+      <testinput>
+        <name>ans_b2</name>
+        <value>ev(2*ta_b2, simp)</value>
+      </testinput>
+      <testinput>
+        <name>ans_b3</name>
+        <value>ev(3*ta_b1, simp)</value>
+      </testinput>
+      <testinput>
+        <name>ans_mcqadjoint</name>
+        <value>first(mcq_correct(ta_mcqadjoint))</value>
+      </testinput>
+      <testinput>
+        <name>ans_mcqdirect</name>
+        <value>first(mcq_correct(ta_mcqdirect))</value>
+      </testinput>
+      <testinput>
+        <name>ans_mdiag</name>
+        <value>ev(matrix([0,0,1],[0,1,0],[1,0,0]).ta_mdiag.matrix([0,0,1],[0,1,0],[1,0,0]),simp);</value>
+      </testinput>
+      <testinput>
+        <name>ans_space1</name>
+        <value>ta_space1</value>
+      </testinput>
+      <testinput>
+        <name>ans_space2</name>
+        <value>ta_space2</value>
+      </testinput>
+      <testinput>
+        <name>ans_tfadjoint</name>
+        <value>ta_tfadjoint</value>
+      </testinput>
+      <expected>
+        <name>prt_mcqadjoint</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt_mcqadjoint-1-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt_mcqunique</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt_mcquniqe-1-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt_mdiag</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt_mdiag-6-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt_space1</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt_space1-3-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt_space2</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt_space2-3-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt_tfadjoint</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt_tfadjoint-1-T</expectedanswernote>
+      </expected>
+    </qtest>
+    <qtest>
+      <testcase>3</testcase>
+      <description></description>
+      <testinput>
+        <name>ans_b1</name>
+        <value>ta_b1</value>
+      </testinput>
+      <testinput>
+        <name>ans_b2</name>
+        <value>ta_b2</value>
+      </testinput>
+      <testinput>
+        <name>ans_b3</name>
+        <value>ta_b3</value>
+      </testinput>
+      <testinput>
+        <name>ans_mcqadjoint</name>
+        <value>first(mcq_correct(ta_mcqadjoint))</value>
+      </testinput>
+      <testinput>
+        <name>ans_mcqdirect</name>
+        <value>first(mcq_correct(ta_mcqdirect))</value>
+      </testinput>
+      <testinput>
+        <name>ans_mdiag</name>
+        <value>ta_mdiag</value>
+      </testinput>
+      <testinput>
+        <name>ans_space1</name>
+        <value>ta_space1_c</value>
+      </testinput>
+      <testinput>
+        <name>ans_space2</name>
+        <value>ta_space2_c</value>
+      </testinput>
+      <testinput>
+        <name>ans_tfadjoint</name>
+        <value>ta_tfadjoint</value>
+      </testinput>
+      <expected>
+        <name>prt_mcqadjoint</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt_mcqadjoint-1-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt_mcqunique</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt_mcquniqe-1-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt_mdiag</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt_mdiag-6-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt_space1</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt_space1-3-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt_space2</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt_space2-3-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt_tfadjoint</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt_tfadjoint-1-T</expectedanswernote>
+      </expected>
+    </qtest>
+    <tags>
+      <tag><text>units</text>
+</tag>
+    </tags>
+  </question>
+</quiz>

@@ -1,0 +1,9 @@
+GOAL: The student works through the eigenvalues and unit eigenvectors of a symmetric 3x3 matrix to build an orthogonal P with P^T A P diagonal.
+DESCRIPTION: A symmetric 3x3 matrix A and vectors u_1, u_2, u_3 are shown. (a) The student fills in k in A u_1 = k u_1 (`ans1`) and gives the eigenvalue for u_1 (`ans2`). (b) They enter lambda I (`ans3`), A - lambda I (`ans4`), A - lambda_2 I (`ans5`), its determinant (`ans6`), and an eigenvector for lambda_2 (`ans7`). (c) They give the eigenvalue for u_3 (`ans8`), the lengths of u_1, u_2, u_3 (`ans9`, `ans11`, `ans13`), normalised eigenvectors (`ans10`, `ans12`, `ans14`), P (`ans15`) and D (`ans16`).
+STRUCTURE: Sixteen boxes on one page with sixteen equal-weight trees, none depending on another answer.
+RANDOMIZATION: `lambda_1` is 1 to 3, `lambda_2` is `lambda_1` plus 2 to 4, and `lambda_3` is `lambda_2` plus 1 to 7. `C` is a random invertible 3x3 matrix with entries 0 to 2. It is orthonormalised by Gram-Schmidt, and A = Q D Q^T.
+ANSWER TESTS: Algebraic equivalence with `lambda_1`, lambda I, A - lambda I, A - `lambda_2` I, 0, u_2, `lambda_3`, the lengths and the normalised vectors. P gets full marks if it is invertible. D gets full marks if it is diagonal with the three eigenvalues in any order.
+FEEDBACK: Entering A - lambda I for lambda I gets 0 with a message; squared lengths get 0 with a message; a singular P is told so; D gets messages on its diagonal and off-diagonal entries. The worked solution goes through each step. Penalty 0.1.
+KEYWORDS: eigenvalues, eigenvectors, characteristic determinant, vector length, normalization, orthogonal diagonalization, eigenvalue, eigenvector, symmetric matrix, 3x3, normalize, magnitude, orthogonal diagonalization, diagonal matrix
+
+<!-- written from the question by Claude Opus, 2026-11-29; edit it and the build keeps your text -->

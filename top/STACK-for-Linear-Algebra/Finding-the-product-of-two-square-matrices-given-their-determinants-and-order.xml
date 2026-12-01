@@ -1,0 +1,220 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<quiz>
+  <question type="stack">
+    <name>
+      <text>Finding the product of two square matrices given their determinants and order</text>
+    </name>
+    <questiontext format="moodle_auto_format">
+      <text><![CDATA[<p>If \(A\) and \(B\) are square matrices of dimension \({@nn@}\) with \(|A| = {@deta@}\) and \(|B|={@detb@}\), find \(|{@aa@}AB|\).</p>
+<p>\(|{@aa@}AB| = \) [[input:ans1]] [[validation:ans1]] [[feedback:prt1]]</p>]]></text>
+    </questiontext>
+    <generalfeedback format="moodle_auto_format">
+      <text><![CDATA[<p><h3>Worked Solution</h3></p>
+<p>We will use a variety of rules of deteminants to answer this question.</p>
+<p>First, recall that if \(M\) is an \(n\times n\) matrix and \(k\in \mathbb{R}\), then \(|kM| = k^n\cdot |M|\).</p>
+<p>So, using this we can conclude that \(|{@aa@}AB| = {@aa@}^{{@nn@}}\cdot |AB| = {@aa^nn@}\cdot |AB|\).</p>
+<p>Second, recall that if \(M\) and \(N\) are \(n\times n\) matrices, then \(|MN| = |M|\cdot |N|\).</p>
+<p>Applying this, we conclude that \(|{@aa@}AB| = {@aa^nn@}\cdot |AB| = {@aa^nn@}\cdot |A| \cdot |B| = {@aa^nn@} \cdot {@lbra@}{@deta@}{@rbra@} \cdot {@lbrb@}{@detb@}{@rbrb@} = {@ta@}\).</p>]]></text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.1000000</penalty>
+    <hidden>0</hidden>
+    <idnumber></idnumber>
+    <stackversion>
+      <text>2023060500</text>
+    </stackversion>
+    <questionvariables>
+      <text><![CDATA[aa:rand(3)+2;
+nn:rand(3)+2;
+deta:rand_with_prohib(-10,10,[0,-1,1]);
+detb:rand_with_prohib(-10,10,[0,-1,1]);
+ta:aa^nn*deta*detb;
+lbrb:if detb<0 then "(" else "";
+rbrb:if detb<0 then ")" else "";
+lbra:if deta<0 then "(" else "";
+rbra:if deta<0 then ")" else "";]]></text>
+    </questionvariables>
+    <specificfeedback format="html">
+      <text></text>
+    </specificfeedback>
+    <questionnote format="moodle_auto_format">
+      <text><![CDATA[<p>Dimension of the matrix:  \({@nn@}\)</p>
+<p>\(|A| = {@deta@}\) and \(|B|={@detb@}\)</p>
+<p>\(|{@aa@}AB| ={@ta@} \) </p>
+]]></text>
+    </questionnote>
+    <questiondescription format="moodle_auto_format">
+      <text><![CDATA[<p id="author">Emmaculate Odhiambo</p>
+<p id="concept">N/A</p>
+<p id="reviewer">Nixson Kiplagat</p>
+<p id="reviewer">Georg Osang</p>
+<p id="description">Given two square matrices of order \(n\), \(A\) and \(B\), with determinants \(|A|\) and \(|B|\) respectively, the task is to find the determinant of the matrix \(|aaAB|\), where \(aa\) is a scalar. By evaluating the expression and completing the calculation, we aim to determine the value of the determinant.</p>]]></text>
+    </questiondescription>
+    <questionsimplify>1</questionsimplify>
+    <assumepositive>0</assumepositive>
+    <assumereal>0</assumereal>
+    <prtcorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:green;"><i class="fa fa-check"></i></span> Correct answer, well done.]]></text>
+    </prtcorrect>
+    <prtpartiallycorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:orange;"><i class="fa fa-adjust"></i></span> Your answer is partially correct.]]></text>
+    </prtpartiallycorrect>
+    <prtincorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:red;"><i class="fa fa-times"></i></span> Incorrect answer.]]></text>
+    </prtincorrect>
+    <decimals>.</decimals>
+    <scientificnotation>*10</scientificnotation>
+    <multiplicationsign>dot</multiplicationsign>
+    <sqrtsign>1</sqrtsign>
+    <complexno>i</complexno>
+    <inversetrig>cos-1</inversetrig>
+    <logicsymbol>lang</logicsymbol>
+    <matrixparens>[</matrixparens>
+    <isbroken>0</isbroken>
+    <variantsselectionseed></variantsselectionseed>
+    <input>
+      <name>ans1</name>
+      <type>algebraic</type>
+      <tans>ta</tans>
+      <boxsize>15</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <prt>
+      <name>prt1</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text><![CDATA[lbrb:if detb<0 then "(" else "";
+rbrb:if detb<0 then ")" else "";
+lbra:if deta<0 then "(" else "";
+rbra:if deta<0 then ")" else "";]]></text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>checks for correct answer</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans1</sans>
+        <tans>ta</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>1</truenextnode>
+        <trueanswernote>prt1-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>1</falsenextnode>
+        <falseanswernote>prt1-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>1</name>
+        <description>checks for incorrect answer</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>1</sans>
+        <tans>1</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>+</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-2-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt1-2-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <deployedseed>775491417</deployedseed>
+    <deployedseed>1347739399</deployedseed>
+    <deployedseed>1396844503</deployedseed>
+    <deployedseed>1092808734</deployedseed>
+    <deployedseed>413245671</deployedseed>
+    <deployedseed>17829039</deployedseed>
+    <deployedseed>1834307856</deployedseed>
+    <deployedseed>1540832308</deployedseed>
+    <deployedseed>777404647</deployedseed>
+    <deployedseed>1508931122</deployedseed>
+    <deployedseed>378429361</deployedseed>
+    <deployedseed>1389082304</deployedseed>
+    <deployedseed>1910508336</deployedseed>
+    <deployedseed>1792900356</deployedseed>
+    <deployedseed>1551405155</deployedseed>
+    <deployedseed>534990709</deployedseed>
+    <deployedseed>1741257880</deployedseed>
+    <deployedseed>717899696</deployedseed>
+    <deployedseed>395081615</deployedseed>
+    <deployedseed>1978656178</deployedseed>
+    <deployedseed>512475972</deployedseed>
+    <deployedseed>440910041</deployedseed>
+    <deployedseed>274055804</deployedseed>
+    <deployedseed>1681988830</deployedseed>
+    <deployedseed>1363238424</deployedseed>
+    <deployedseed>931931185</deployedseed>
+    <deployedseed>462702695</deployedseed>
+    <deployedseed>755544584</deployedseed>
+    <deployedseed>211949008</deployedseed>
+    <deployedseed>1701404960</deployedseed>
+    <deployedseed>794202462</deployedseed>
+    <deployedseed>154163873</deployedseed>
+    <deployedseed>1884415808</deployedseed>
+    <deployedseed>27881729</deployedseed>
+    <deployedseed>1928079738</deployedseed>
+    <deployedseed>614749</deployedseed>
+    <deployedseed>1131600182</deployedseed>
+    <deployedseed>2146745596</deployedseed>
+    <deployedseed>951454088</deployedseed>
+    <deployedseed>751386856</deployedseed>
+    <deployedseed>525286839</deployedseed>
+    <deployedseed>1078374070</deployedseed>
+    <deployedseed>1675770702</deployedseed>
+    <deployedseed>1528894096</deployedseed>
+    <deployedseed>1002828210</deployedseed>
+    <deployedseed>2058261</deployedseed>
+    <deployedseed>2019737717</deployedseed>
+    <deployedseed>387689616</deployedseed>
+    <deployedseed>928787873</deployedseed>
+    <deployedseed>1657971354</deployedseed>
+    <qtest>
+      <testcase>1</testcase>
+      <description></description>
+      <testinput>
+        <name>ans1</name>
+        <value>ta</value>
+      </testinput>
+      <expected>
+        <name>prt1</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt1-2-T</expectedanswernote>
+      </expected>
+    </qtest>
+  </question>
+</quiz>

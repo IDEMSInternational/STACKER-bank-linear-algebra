@@ -1,0 +1,9 @@
+GOAL: The student finds the matrix of T(x, y) = (2x+3y, 4x-5y) relative to a random basis S of R^2, by first writing a general vector in S-coordinates.
+DESCRIPTION: The student is given S = {u_1, u_2} and a general vector (a, b). The text walks through the method and leaves gaps: the two equations giving a and b in terms of the unknown coordinates x, y (two algebraic boxes, e.g. a = 3x+4y). The solved formulas for x and y and the coordinates of T(u_1) are shown. The student then enters T(u_2) as a column (matrix box), its two coordinates in S (two algebraic boxes), and finally the 2x2 matrix T_S (matrix box).
+STRUCTURE: Six boxes, each with its own tree, all marked against fixed answers; no box is marked from an earlier answer, so an error in T(u_2) carries into the coordinates and the matrix.
+RANDOMIZATION: The basis matrix M has entries drawn from 0..2 and 0..3 (STACK's rand on a matrix), redrawn until it is invertible, is not the identity and has a nonzero top-left entry. The map T is fixed.
+ANSWER TESTS: Every box: algebraic equivalence with the model answer: x*u1_1+y*u2_1 and x*u1_2+y*u2_2 for the equations, T(u_2) as a column, its coordinates `ta5` and `ta6` as exact numbers, and T_S = matrix([x1, x2],[y1, y2]). Decimals are forbidden.
+FEEDBACK: `prt1` and `prt2` have a node for swapped basis entries (score 0) with a garbled sentence; `prt3` and `prt5` have mistake nodes meant for using the wrong points (score 0) with "hint" feedback. The worked solution repeats the derivation and gives T(u_2), its coordinates and T_S.
+KEYWORDS: coordinates relative to a basis; solving 2x2 linear systems; matrix of a linear operator relative to a basis, matrix representation, basis, coordinates, linear operator, R2, change of basis
+
+<!-- written from the question by Claude Opus, 2026-11-29; edit it and the build keeps your text -->

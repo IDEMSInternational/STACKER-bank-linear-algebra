@@ -1,0 +1,641 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<quiz>
+  <question type="stack">
+    <name>
+      <text>Find subspace and orthogonal complement</text>
+    </name>
+    <questiontext format="plain_text">
+      <text><![CDATA[<p>[[lang code='en,other']]Consider the subspace 
+\(U \subseteq \mathbb{R^4}\) with [[/lang]][[lang code='it']]Considera il sottospazio 
+\(U \subseteq \mathbb{R^4}\) con[[/lang]]
+\[U: \begin{cases}
+{@eqn1@} &= 0 \\
+{@eqn2@} &= 0
+\end{cases}\]</p>
+<p>[[lang code='en,other']](a) Find the dimension of \(U\).[[/lang]][[lang code='it']](a) Trova la dimensione di \(U\).[[/lang]] [[input:ans1]] [[validation:ans1]] [[feedback:prt1]]</p>
+
+<p>[[lang code='en,other']](b) Find an orthonormal basis for \(U\).<br>Note: You can type \(\sqrt{x}\) as <code>sqrt(x)</code>[[/lang]][[lang code='it']](b) Trova una base ortonormale per \(U\).<br>Nota: Puoi scrivere \(\sqrt{x}\) come <code>sqrt(x)</code>[[/lang]]</p>
+<p>[[lang code='en,other']]Note: Give your answer as a list of column vectors, e.g. <code>[c(1,2,3), c(2,3,4)]</code>.[[/lang]][[lang code='it']]Nota: Fornisci la tua risposta come un elenco di vettori colonna, ad esempio <code>[c(1,2,3), c(2,3,4)]</code>.[[/lang]]</p>
+
+<p>\(B_{U} = \) [[input:ans_ubase]] [[validation:ans_ubase]]</p> [[feedback:prt_ubase]]
+
+<p>[[lang code='en,other']](c) Find an orthonormal basis for \(U^\perp\).[[/lang]][[lang code='it']]Trova una base ortonormale per \(U^\perp\).[[/lang]]</p>
+<p>\(B_{U^\perp} = \) [[input:ans_uTbase]] [[validation:ans_uTbase]]</p> [[feedback:prt_uTbase]]
+<p>[[lang code='en,other']]Note: Give your answer as a list of column vectors, e.g. <code>[c(1,2,3), c(2,3,4)]</code>.[[/lang]][[lang code='it']]Nota: Fornisci la tua risposta come un elenco di vettori colonna, ad esempio <code>[c(1,2,3), c(2,3,4)]</code>.[[/lang]]</p>
+
+<p>[[lang code='en,other']](d) Compute the orthogonal projection of \(v = {@vec@}\) into \(U\).[[/lang]][[lang code='it']]Calcola la proiezione ortogonale di \(v = {@vec@}\) in \(U\).[[/lang]] [[input:ans4]] [[validation:ans4]] [[feedback:prt4]]</p>]]></text>
+    </questiontext>
+    <generalfeedback format="moodle_auto_format">
+      <text><![CDATA[<p>[[lang code='en,other']](a) \(U\) is the solution space of \(A{@xvec@} = 0\) for \[A = {@lc@},\] or in other words the kernel of \(A\). Because the rank of \(A\) is \(rank(A)={@lc_rank@}\), the dimension of \(U\) is \(4 - rank(A) = {@ta1@}\).[[/lang]][[lang code='it']](a) \(U\) è lo spazio delle soluzioni di \(A{@xvec@} = 0\) per \[A = {@lc@},\] o in altre parole il nucleo di \(A\). Poiché; il rango di \(A\) è \(rank(A)={@lc_rank@}\), la dimensione di \(U\) è \(4 - rank(A) = {@ta1@}\).[[/lang]]</p>
+
+<p>[[lang code='en,other']](b) We need to find the kernel of \(A\) and therefore solve \(A{@xvec@} = 0\). Once we have a basis, we can orthogonalize using Gram-Schmidt. One possible solution basis is \(\{u_1, u_2\} = {@setify(ta2)@}\).[[/lang]][[lang code='it']](b) Dobbiamo trovare il nucleo di \(A\) e quindi risolvere \(A{@xvec@} = 0\). Una volta che abbiamo una base, possiamo ortogonalizzare utilizzando il metodo di Gram-Schmidt. Una possibile base di soluzione è \(\{u_1, u_2\} = {@setify(ta2)@}\).[[/lang]]</p>
+
+<p>[[lang code='en,other']](c) We need to find two linearly independent vectors which are orthogonal to \(u_1\) and \(u_2\). Thus we need to solve \(B{@xvec@} = 0\) for \[B={@subUmat@},\] or in other words find the kernel of \(B\). Once we have a basis of the kernel of \(B\), we can orthogonalize using Gram-Schmidt. One possible solution basis is \(\{u_3, u_4\} = {@setify(ta3)@}\).[[/lang]][[lang code='it']](c) Dobbiamo trovare due vettori linearmente indipendenti che siano ortogonali a \(u_1\) e \(u_2\). Quindi dobbiamo risolvere \(B{@xvec@} = 0\) per \[B={@subUmat@},\] o in altre parole trovare il nucleo di \(B\). Una volta ottenuta una base per il nucleo di \(B\), possiamo ortogonalizzare utilizzando il metodo di Gram-Schmidt. Un possibile insieme soluzione è \(\{u_3, u_4\} = {@setify(ta3)@}\).[[/lang]]</p>
+
+<p>[[lang code='en,other']](d) As \(u_1\) and \(u_2\) are already orthonormal, to compute the projection of \(v\) into \(U\) we simply compute \[(v\cdot u_1)u_1+(v\cdot u_2)u_2 = {@vec.u1@}{@u1@} + {@format_as_coeff(vec.u2)@}{@u2@} = {@ta4@}.\][[/lang]][[lang code='it']](d) Poiché; \(u_1\) e \(u_2\) sono già; ortonormali, per calcolare la proiezione di \(v\) in \(U\) calcoliamo semplicemente \[(v\cdot u_1)u_1+(v\cdot u_2)u_2 = {@vec.u1@}{@u1@} + {@format_as_coeff(vec.u2)@}{@u2@} = {@ta4@}.\][[/lang]]</p>]]></text>
+    </generalfeedback>
+    <defaultgrade>11.0000000</defaultgrade>
+    <penalty>0.1000000</penalty>
+    <hidden>0</hidden>
+    <idnumber></idnumber>
+    <stackversion>
+      <text>2024072400</text>
+    </stackversion>
+    <questionvariables>
+      <text><![CDATA[stack_include("https://raw.githubusercontent.com/IDEMSInternational/maximaSTACK/main/units/linearalgebra.mac");
+
+ordergreat(x1,x2,x3,x4);
+Us: [matrix(
+ [7, -7, -1,  1],
+ [7,  7, -1, -1],
+ [1, -1,  7, -7],
+ [1,  1,  7,  7]
+)/10,
+matrix(
+ [7, -1, -5,  5],
+ [7, -1,  5, -5],
+ [1,  7, -5, -5],
+ [1,  7,  5,  5]
+)/10,
+matrix(
+ [9, -3, -3,  1],
+ [3,  9, -1, -3],
+ [3, -1,  9, -3],
+ [1,  3,  3,  9]
+)/10,
+matrix(
+ [8, -4, -4,  2],
+ [4,  8, -2, -4],
+ [4, -2,  8, -4],
+ [2,  4,  4,  8]
+)/10,
+matrix(
+ [5, -5, -5,  5],
+ [5, -5,  5, -5],
+ [5,  5, -5, -5],
+ [5,  5,  5,  5]
+)/10];
+perm: random_permutation([1,2,3,4]);
+permM: genmatrix(lambda  ([i, j], if perm[i]=j then 1 else 0), 4, 4);
+U: rand(Us).permM;
+u1: col(U,1); u2: col(U,2); u3: col(U,3); u4: col(U,4);
+combin: matrix(
+ [0, 0, 1, rand([-1,1])],
+ [0, 0, 0, rand([-1,1])]
+ );
+vec: matrix([rand_with_step(-2,2,1)], [rand([-1,1])],[rand_with_step(-2,2,1)], [rand([-1,1])]);
+xvec:matrix([x1],[x2],[x3],[x4]);
+lc:combin.invert(U);
+eqn1: row(lc, 1).xvec;
+eqn2: row(lc, 2).xvec;
+lc_rank: 2;
+proj: U.matrix([1,0,0,0],[0,1,0,0],[0,0,0,0],[0,0,0,0]).transpose(U);
+
+ta2: [u1,u2];
+u_dim: length(ta2);
+ta1: u_dim; /* Same as 4-lc_rank*/
+ta3: [u3,u4];
+ta4: proj.vec;
+uT_dim: length(ta3);
+
+/*stuff for worked solution*/
+subUmat: transpose(cols_to_matrix(ta2));
+
+validate_list_of_vecs(ex):= block(
+  if not(listp(ex)) then return("Your answer should be a list of column vectors")
+  else block(
+    set_ops: setify(map(safe_op,ex)),
+    if ev(emptyp(setdifference(set_ops,{"c","r","matrix"})),simp) then return("") else return("Your answer should be a list of column vectors")
+  )
+);]]></text>
+    </questionvariables>
+    <specificfeedback format="html">
+      <text></text>
+    </specificfeedback>
+    <questionnote format="moodle_auto_format">
+      <text><![CDATA[Basis: {@U@}<br>
+{@combin@}
+\[U: \begin{cases}
+{@eqn1@} &= 0 \\
+{@eqn2@} &= 0
+\end{cases}\]
+proj({@vec@}) = {@ta4@}]]></text>
+    </questionnote>
+    <questiondescription format="html">
+      <text></text>
+    </questiondescription>
+    <questionsimplify>1</questionsimplify>
+    <assumepositive>0</assumepositive>
+    <assumereal>0</assumereal>
+    <prtcorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:green;"><i class="fa fa-check"></i></span> Correct answer, well done.]]></text>
+    </prtcorrect>
+    <prtpartiallycorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:orange;"><i class="fa fa-adjust"></i></span> Your answer is partially correct.]]></text>
+    </prtpartiallycorrect>
+    <prtincorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:red;"><i class="fa fa-times"></i></span> Incorrect answer.]]></text>
+    </prtincorrect>
+    <decimals>.</decimals>
+    <scientificnotation>*10</scientificnotation>
+    <multiplicationsign>none</multiplicationsign>
+    <sqrtsign>1</sqrtsign>
+    <complexno>i</complexno>
+    <inversetrig>cos-1</inversetrig>
+    <logicsymbol>lang</logicsymbol>
+    <matrixparens>[</matrixparens>
+    <isbroken>0</isbroken>
+    <variantsselectionseed></variantsselectionseed>
+    <input>
+      <name>ans_ubase</name>
+      <type>algebraic</type>
+      <tans>ta2</tans>
+      <boxsize>30</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>1</showvalidation>
+      <options>validator:validate_list_of_vecs,checkvars:3</options>
+    </input>
+    <input>
+      <name>ans_uTbase</name>
+      <type>algebraic</type>
+      <tans>ta3</tans>
+      <boxsize>30</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>1</showvalidation>
+      <options>validator:validate_list_of_vecs,checkvars:3</options>
+    </input>
+    <input>
+      <name>ans1</name>
+      <type>algebraic</type>
+      <tans>ta1</tans>
+      <boxsize>5</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>1</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans4</name>
+      <type>matrix</type>
+      <tans>ta4</tans>
+      <boxsize>5</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>1</showvalidation>
+      <options></options>
+    </input>
+    <prt>
+      <name>prt_ubase</name>
+      <value>4.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text>ans_basis: ans_ubase;
+ans_basis_mat: cols_to_matrix(ans_basis);
+is_lin_independent: lin_indp(ans_basis);
+is_same_subspace: subspace_equivp(ta2, ans_basis);
+is_orthogonal: orthogonal_columnsp(ans_basis);
+is_orthonormal: orthonormal_columnsp(ans_basis);</text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans_basis_mat</sans>
+        <tans>matrix([null])</tans>
+        <testoptions></testoptions>
+        <quiet>1</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt_ubase-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text>[[lang code='en,other']]Your answer is in an unexpected form.[[/lang]][[lang code='it']]La tua risposta è in una forma inaspettata.[[/lang]]</text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>1</falsenextnode>
+        <falseanswernote>prt_ubase-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>1</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>is_same_subspace</sans>
+        <tans>true</tans>
+        <testoptions></testoptions>
+        <quiet>1</quiet>
+        <truescoremode>+</truescoremode>
+        <truescore>0.5</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>2</truenextnode>
+        <trueanswernote>prt_ubase-2-T</trueanswernote>
+        <truefeedback format="html">
+          <text>[[lang code='en,other']]Your vectors span the correct subspace.[[/lang]][[lang code='it']]I tuoi vettori generano lo spazio vettoriale corretto.[[/lang]]</text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt_ubase-2-F</falseanswernote>
+        <falsefeedback format="html">
+          <text>[[lang code='en,other']]Your vectors do not span the correct subspace.[[/lang]][[lang code='it']]I tuoi vettori non generano lo spazio vettoriale corretto.[[/lang]]</text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>2</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>is_lin_independent</sans>
+        <tans>true</tans>
+        <testoptions></testoptions>
+        <quiet>1</quiet>
+        <truescoremode>+</truescoremode>
+        <truescore>0.1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>3</truenextnode>
+        <trueanswernote>prt_ubase-3-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt_ubase-3-F</falseanswernote>
+        <falsefeedback format="html">
+          <text>[[lang code='en,other']]Your vectors are not linearly independent and thus cannot form a basis.[[/lang]][[lang code='it']]I tuoi vettori non sono linearmente indipendenti e quindi non possono formare una base.[[/lang]]</text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>3</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>is_orthogonal</sans>
+        <tans>true</tans>
+        <testoptions></testoptions>
+        <quiet>1</quiet>
+        <truescoremode>+</truescoremode>
+        <truescore>0.3</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>4</truenextnode>
+        <trueanswernote>prt_ubase-4-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt_ubase-4-F</falseanswernote>
+        <falsefeedback format="html">
+          <text>[[lang code='en,other']]Your vectors are not orthogonal.[[/lang]][[lang code='it']]I tuoi vettori non sono ortogonali.[[/lang]]</text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>4</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>is_orthonormal</sans>
+        <tans>true</tans>
+        <testoptions></testoptions>
+        <quiet>1</quiet>
+        <truescoremode>+</truescoremode>
+        <truescore>0.1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt_ubase-5-T</trueanswernote>
+        <truefeedback format="html">
+          <text>[[lang code='en,other']]Your vectors are orthogonal.[[/lang]][[lang code='it']]I tuoi vettori sono ortogonali.[[/lang]]</text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt_ubase-5-F</falseanswernote>
+        <falsefeedback format="html">
+          <text>[[lang code='en,other']]Your vectors are not normalized.[[/lang]][[lang code='it']]I tuoi vettori non sono normalizzati.[[/lang]]</text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prt_uTbase</name>
+      <value>4.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text>ans_basis: cols_to_matrix(ans_uTbase);
+ans_basis_mat: cols_to_matrix(ans_basis);
+is_lin_independent: lin_indp(ans_basis);
+is_same_subspace: subspace_equivp(ta3, ans_basis);
+is_orthogonal: orthogonal_columnsp(ans_basis);
+is_orthonormal: orthonormal_columnsp(ans_basis);</text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans_basis_mat</sans>
+        <tans>matrix([null])</tans>
+        <testoptions></testoptions>
+        <quiet>1</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt_uTbase-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text>[[lang code='en,other']]Your answer is in an unexpected form.[[/lang]][[lang code='it']]La tua risposta è in una forma inaspettata.[[/lang]]</text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>1</falsenextnode>
+        <falseanswernote>prt_uTbase-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>1</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>is_same_subspace</sans>
+        <tans>true</tans>
+        <testoptions></testoptions>
+        <quiet>1</quiet>
+        <truescoremode>+</truescoremode>
+        <truescore>0.5</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>2</truenextnode>
+        <trueanswernote>prt_uTbase-2-T</trueanswernote>
+        <truefeedback format="html">
+          <text>[[lang code='en,other']]Your vectors span the correct subspace.[[/lang]][[lang code='it']]I tuoi vettori generano lo spazio vettoriale corretto.[[/lang]]</text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt_uTbase-2-F</falseanswernote>
+        <falsefeedback format="html">
+          <text>[[lang code='en,other']]Your vectors do not span the correct subspace.[[/lang]][[lang code='it']]I tuoi vettori non generano lo spazio vettoriale corretto.[[/lang]]</text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>2</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>is_lin_independent</sans>
+        <tans>true</tans>
+        <testoptions></testoptions>
+        <quiet>1</quiet>
+        <truescoremode>+</truescoremode>
+        <truescore>0.1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>3</truenextnode>
+        <trueanswernote>prt_uTbase-3-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt_uTbase-3-F</falseanswernote>
+        <falsefeedback format="html">
+          <text>[[lang code='en,other']]Your vectors are not linearly independent and thus cannot form a basis.[[/lang]][[lang code='it']]I tuoi vettori non sono linearmente indipendenti e quindi non possono formare una base.[[/lang]]</text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>3</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>is_orthogonal</sans>
+        <tans>true</tans>
+        <testoptions></testoptions>
+        <quiet>1</quiet>
+        <truescoremode>+</truescoremode>
+        <truescore>0.3</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>4</truenextnode>
+        <trueanswernote>prt_uTbase-4-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt_uTbase-4-F</falseanswernote>
+        <falsefeedback format="html">
+          <text>[[lang code='en,other']]Your vectors are not orthogonal.[[/lang]][[lang code='it']]I tuoi vettori non sono ortogonali.[[/lang]]</text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>4</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>is_orthonormal</sans>
+        <tans>true</tans>
+        <testoptions></testoptions>
+        <quiet>1</quiet>
+        <truescoremode>+</truescoremode>
+        <truescore>0.1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt_uTbase-5-T</trueanswernote>
+        <truefeedback format="html">
+          <text>[[lang code='en,other']]Your vectors are orthonormal.[[/lang]][[lang code='it']]I tuoi vettori sono ortogonali.[[/lang]]</text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt_uTbase-5-F</falseanswernote>
+        <falsefeedback format="html">
+          <text>[[lang code='en,other']]Your vectors are not normalized.[[/lang]][[lang code='it']]I tuoi vettori non sono normalizzati.[[/lang]]</text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prt1</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text></text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans1</sans>
+        <tans>ta1</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt1-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prt4</name>
+      <value>2.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text></text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans4</sans>
+        <tans>ta4</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt4-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt4-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <deployedseed>1681274871</deployedseed>
+    <deployedseed>1406713721</deployedseed>
+    <deployedseed>1805937124</deployedseed>
+    <deployedseed>2115564964</deployedseed>
+    <deployedseed>542650042</deployedseed>
+    <deployedseed>677071189</deployedseed>
+    <deployedseed>237269123</deployedseed>
+    <deployedseed>363117991</deployedseed>
+    <deployedseed>1285688798</deployedseed>
+    <deployedseed>1475680496</deployedseed>
+    <deployedseed>1992910373</deployedseed>
+    <deployedseed>325964349</deployedseed>
+    <deployedseed>2045578765</deployedseed>
+    <deployedseed>428924185</deployedseed>
+    <deployedseed>1105350321</deployedseed>
+    <deployedseed>865810054</deployedseed>
+    <deployedseed>1838276469</deployedseed>
+    <deployedseed>1184626079</deployedseed>
+    <deployedseed>1190692036</deployedseed>
+    <deployedseed>1327205038</deployedseed>
+    <deployedseed>385180206</deployedseed>
+    <deployedseed>1641952098</deployedseed>
+    <deployedseed>650997838</deployedseed>
+    <deployedseed>234963417</deployedseed>
+    <deployedseed>1451508822</deployedseed>
+    <qtest>
+      <testcase>1</testcase>
+      <description>Test case assuming the teacher's input gets full marks.</description>
+      <testinput>
+        <name>ans_ubase</name>
+        <value>ta2</value>
+      </testinput>
+      <testinput>
+        <name>ans_uTbase</name>
+        <value>ta3</value>
+      </testinput>
+      <testinput>
+        <name>ans1</name>
+        <value>ta1</value>
+      </testinput>
+      <testinput>
+        <name>ans4</name>
+        <value>ta4</value>
+      </testinput>
+      <expected>
+        <name>prt_ubase</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt_ubase-5-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt_uTbase</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt_uTbase-5-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt1</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt1-1-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt4</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt4-1-T</expectedanswernote>
+      </expected>
+    </qtest>
+    <tags>
+      <tag><text>units</text>
+</tag>
+    </tags>
+  </question>
+</quiz>

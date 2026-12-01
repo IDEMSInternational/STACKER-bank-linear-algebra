@@ -1,0 +1,711 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<quiz>
+  <question type="stack">
+    <name>
+      <text>Linear system with parameter</text>
+    </name>
+    <questiontext format="moodle_auto_format">
+      <text><![CDATA[<p>[[lang code='en,other']]Consider the following real system of linear equations depending on the parameter \({@varpar@} \in \mathbb{R}\):
+{@mat_disp_eqns(A,b,[x,y,z])@}[[/lang]][[lang code='it']]Si consideri il seguente sistema reale di equazioni lineari che dipende dal parametro \({@varpar@} \in \mathbb{R}\):
+{@mat_disp_eqns(A,b,[x,y,z])@}[[/lang]]</p>
+
+<p>[[lang code='en,other']]Determine the values of {@varpar@} for which this system is solvable, and describe the solution space for each value of {@varpar@}. Note: If the solution is not unique, you can use real parameters such as \(s, t\) to express the solution space, for example {@c(1+t, 1, s-t)@}.[[/lang]][[lang code='it']]Determina i valori di {@varpar@} per i quali questo sistema è risolvibile e descrivi lo spazio delle soluzioni per ciascun valore di {@varpar@}. Nota: Se la soluzione non è unica, puoi usare parametri reali come \(s, t\) per esprimere lo spazio delle soluzioni, ad esempio {@c(1+t, 1, s-t)@}.[[/lang]]</p>
+
+<hr>
+
+<p>[[lang code='en,other']]We have two special cases:[[/lang]][[lang code='it']]Abbiamo due casi speciali:[[/lang]]</p>
+
+<p>[[lang code='en,other']]For \(k =\) [[input:ans_k1]] [[validation:ans_k1]], the system[[/lang]][[lang code='it']]Per \(k =\) [[input:ans_k1]] [[validation:ans_k1]], il sistema[[/lang]] [[input:ans_tf1]] [[validation:ans_tf1]]. [[reveal input="ans_tf1" value="1"]] [[lang code='en,other']]The space of solutions has dimension [[input:ans_dim1]] [[validation:ans_dim1]] and is as follows:[[/lang]][[lang code='it']]Lo spazio delle soluzioni ha dimensione [[input:ans_dim1]] [[validation:ans_dim1]] e è il seguente:[[/lang]] \({@varvec@} = \) [[input:ans_sol1]] [[validation:ans_sol1]].[[/reveal]]</p>
+[[feedback:prt1]]
+
+<p>[[lang code='en,other']]For \(k =\) [[input:ans_k2]] [[validation:ans_k2]], the system[[/lang]][[lang code='it']]Per \(k =\) [[input:ans_k2]] [[validation:ans_k2]], il sistema[[/lang]] [[input:ans_tf2]] [[validation:ans_tf2]]. [[reveal input="ans_tf2" value="1"]] [[lang code='en,other']]The space of solutions has dimension [[input:ans_dim2]] [[validation:ans_dim2]] and is as follows:[[/lang]][[lang code='it']]Lo spazio delle soluzioni ha dimensione [[input:ans_dim2]] [[validation:ans_dim2]] e si presenta nel seguente modo:[[/lang]] \({@varvec@} = \) [[input:ans_sol2]] [[validation:ans_sol2]].[[/reveal]]</p>
+[[feedback:prt2]]
+
+<p>[[lang code='en,other']]For all other values of \(k\), the system[[/lang]][[lang code='it']]Per tutti gli altri valori di \(k\), il sistema[[/lang]] [[input:ans_tf3]] [[validation:ans_tf3]]. [[reveal input="ans_tf3" value="1"]] [[lang code='en,other']]The space of solutions has dimension [[input:ans_dim3]] [[validation:ans_dim3]] and is as follows:[[/lang]][[lang code='it']]Lo spazio delle soluzioni ha dimensione [[input:ans_dim3]] [[validation:ans_dim3]] e si presenta come segue:[[/lang]] \({@varvec@} = \) [[input:ans_sol3]] [[validation:ans_sol3]].[[/reveal]]</p>
+[[feedback:prt3]]]]></text>
+    </questiontext>
+    <generalfeedback format="moodle_auto_format">
+      <text>[[lang code='en,other']]We need to solve the following system of the form \(Av=b\):[[/lang]][[lang code='it']]Dobbiamo risolvere il seguente sistema della forma \(Av=b\):[[/lang]]
+
+\[{@A@}{@varvec@} = {@b@}\].
+
+[[lang code='en,other']]We can rewrite this using the augmented matrix {@aug(sysmat)@}.[[/lang]][[lang code='it']]Possiamo riscrivere questo usando la matrice aumentata {@aug(sysmat)@}.[[/lang]]
+
+[[lang code='en,other']]Using row operations, we can simplify this matrix to {@aug(REF)@}.[[/lang]][[lang code='it']]Utilizzando le operazioni sulle righe, possiamo semplificare questa matrice a {@aug(REF)@}.[[/lang]]
+
+[[lang code='en,other']]The determinant of \(A\) is {@detA@}. If the determinant of \(A\) is not zero, then this system has a unique solution. We solve the quadratic equation \({@detA@}=0\) to get that the system has a unique solution if \({@varpar@} \not\in \{{@aa@}, {@bb@}\}\).[[/lang]][[lang code='it']]Il determinante di \(A\) è {@detA@}. Se il determinante di \(A\) non è zero, allora questo sistema ha una soluzione unica. Risolviamo l'equazione quadratica \({@detA@}=0\) per ottenere che il sistema ha una soluzione unica se \({@varpar@} \not\in \{{@aa@}, {@bb@}\}\).[[/lang]]
+
+[[lang code='en,other']]To find this solution, we first look at the last equation from our simplified system: \({@format_as_coeff(REF[3,3])@}{@varz@} = {@REF[3,4]@}\). Because \({@varpar@} \neq {@bb@}\) we get \({@varz@} = {@ta_sol3[3,1]@}\).[[/lang]][[lang code='it']]Per trovare questa soluzione, prima guardiamo all'ultima equazione del nostro sistema semplificato: \({@format_as_coeff(REF[3,3])@}{@varz@} = {@REF[3,4]@}\). Poiché \({@varpar@} \neq {@bb@}\), otteniamo \({@varz@} = {@ta_sol3[3,1]@}\).[[/lang]]
+[[lang code='en,other']]Similarly, for the second equation \({@format_as_coeff(REF[2,2])@}{@vary@} = {@REF[2,4]@}\) we get \({@vary@} = {@ta_sol3[2,1]@}\) because \({@varpar@} \neq {@aa@}\). Finally, the first equation is \({@firsteqn@} = {@REF[1,4]@}\) and by substituting our values for {@vary@} and {@varz@} we get \({@varx@} = {@ta_sol3[1,1]@}\).[[/lang]][[lang code='it']]In modo simile, per la seconda equazione \({@format_as_coeff(REF[2,2])@}{@vary@} = {@REF[2,4]@}\) otteniamo \({@vary@} = {@ta_sol3[2,1]@}\) perché \({@varpar@} \neq {@aa@}\). Infine, la prima equazione è \({@firsteqn@} = {@REF[1,4]@}\) e sostituendo i nostri valori per {@vary@} e {@varz@} otteniamo \({@varx@} = {@ta_sol3[1,1]@}\).[[/lang]]
+[[lang code='en,other']]Thus the solution is \({@varvec@} = {@ta_sol3@}\) if \({@varpar@} \not\in \{{@aa@}, {@bb@}\}\)[[/lang]][[lang code='it']]Quindi la soluzione è \({@varvec@} = {@ta_sol3@}\) se \({@varpar@} \not\in \{{@aa@}, {@bb@}\}\)[[/lang]].
+
+[[lang code='en,other']]For \({@varpar@} = {@aa@}\), the second equation \({@format_as_coeff(REF[2,2])@}{@vary@} = {@REF[2,4]@}\) of our simplified system becomes \(0{@vary@} = 0\), meaning that the system has infinitely many solutions. We set \({@vary@} = t\), while we still have \({@varz@} = {@ta_sol3[3,1]@}\) as before. Substituting these into the first equation \({@firsteqn@} = {@REF[1,4]@}\) gives \({@varx@} = {@ta_sol1[1,1]@}\) and overall \({@varvec@} = {@ta_sol1@}\).[[/lang]][[lang code='it']]Per \({@varpar@} = {@aa@}\), la seconda equazione \({@format_as_coeff(REF[2,2])@}{@vary@} = {@REF[2,4]@}\) del nostro sistema semplificato diventa \(0{@vary@} = 0\), il che significa che il sistema ha un numero infinito di soluzioni. Poniamo \({@vary@} = t\), mentre ancora abbiamo \({@varz@} = {@ta_sol3[3,1]@}\) come prima. Sostituendo questi nella prima equazione \({@firsteqn@} = {@REF[1,4]@}\) otteniamo \({@varx@} = {@ta_sol1[1,1]@}\) e infine \({@varvec@} = {@ta_sol1@}\).[[/lang]]
+
+[[lang code='en,other']]For \({@varpar@} = {@bb@}\), the third equation \({@REF[3,3]@}{@varz@} = {@REF[3,4]@}\) of our simplified system becomes \(0{@varz@} = {@REF[3,4]@}\), which has no solution.[[/lang]][[lang code='it']]Per \({@varpar@} = {@bb@}\), la terza equazione \({@REF[3,3]@}{@varz@} = {@REF[3,4]@}\) del nostro sistema semplificato diventa \(0{@varz@} = {@REF[3,4]@}\), il quale non ha soluzione.[[/lang]]</text>
+    </generalfeedback>
+    <defaultgrade>9.0000000</defaultgrade>
+    <penalty>0.1000000</penalty>
+    <hidden>0</hidden>
+    <idnumber></idnumber>
+    <stackversion>
+      <text>2024072400</text>
+    </stackversion>
+    <questionvariables>
+      <text><![CDATA[stack_include("https://raw.githubusercontent.com/IDEMSInternational/maximaSTACK/main/units/linearalgebra.mac");
+
+/* we may want to change the parameter variable and permute the coordinates */
+ordergreat(x,y,z);
+varpar: k;
+varx: x;
+vary: y;
+varz: z;
+varvec: matrix([varx],[vary],[varz]);
+/* Generate the system */
+aa: rand(5)-2;
+bb: rand_with_prohib(-2, 2, [aa]);
+ccc: rand(3)+2;
+dd: rand(9)-4;
+REF: matrix([1, ccc, 1, dd],[0, ccc*(k-aa), 0, k-aa],[0, 0, k-bb, 1]);
+REFlhs: submatrix(REF, 4);
+sysmat: expand(transpose(addcol(transpose(row(REF, 1)), transpose(rand([-k, 1, -1, aa])*row(REF, 1)+row(REF, 2)), transpose((rand(4)+1)*row(REF, 1)+row(REF, 3)))));
+A: submatrix(sysmat, 4);
+b: col(sysmat, 4);
+detA: expand(determinant(A));
+firsteqn: ev(row(REFlhs, 1).varvec, simp);
+ta_k1: aa;
+ta_k2: bb;
+ta_tf1: [
+  [1,true,castext("[[lang code='en,other']]is solvable[[/lang]][[lang code='it']]è risolvibile[[/lang]]")],
+  [2,false,castext("[[lang code='en,other']]has no solution[[/lang]][[lang code='it']]non ha soluzione[[/lang]]")]
+];
+ta_tf2: [
+  [1,false,castext("[[lang code='en,other']]is solvable[[/lang]][[lang code='it']]è risolvibile[[/lang]]")],
+  [2,true,castext("[[lang code='en,other']]has no solution[[/lang]][[lang code='it']]non ha soluzione[[/lang]]")]
+];
+ta_tf3: [
+  [1,true,castext("[[lang code='en,other']]is solvable[[/lang]][[lang code='it']]è risolvibile[[/lang]]")],
+  [2,false,castext("[[lang code='en,other']]has no solution[[/lang]][[lang code='it']]non ha soluzione[[/lang]]")]
+];
+ta_dim1: 1;
+ta_dim2: EMPTYANSWER;
+ta_dim3: 0;
+ta_sol1k: matrix([dd-ccc*t-1/(k-bb)],[t],[1/(k-bb)]);
+ta_sol1: subst(k=aa, ta_sol1k);
+ta_sol2: matrix([null],[null],[null]);
+ta_sol3: matrix([dd-1-1/(k-bb)],[1/ccc],[1/(k-bb)]);
+/*Sanity checks:*/
+/*
+expand(A.ta_sol3);
+b;
+expand(subst(k=aa, A).ta_sol1);
+subst(k=aa, b);
+*/
+tas_1: [ta_tf1, ta_dim1, ta_sol1];
+tas_2: [ta_tf2, ta_dim2, ta_sol2];
+tas_3: [ta_tf3, ta_dim3, ta_sol3];
+get_feedback(tas, ans_tf, ans_dim, ans_sol) := block(
+   ta_tf: mcq_correct(tas[1])[1],
+   choice_is_correct: is(ta_tf = ans_tf),
+   score: if choice_is_correct then (if ta_tf = 1 then 0.3 else 1) else 0,
+   feedback: if choice_is_correct then "Correct, " else "Incorrect; ",
+   feedback: sconcat(feedback, "the system ", if ta_tf = 1 then "is solvable." else "has no solution."),
+   if ta_tf = 2 then return([score, feedback]),
+   dim_is_correct: is(tas[2] = ans_dim), 
+   score: if dim_is_correct then score+0.2 else score,
+   feedback: sconcat(feedback, "<br>Your dimension is ", if dim_is_correct then "correct." else "incorrect."),
+   sol_is_correct: ATSubstEquiv(copy(tas[3]),copy(ans_sol),[k])[2], 
+   score: if sol_is_correct then score+0.5 else score,
+   feedback: sconcat(feedback, "<br>Your solution is ", if sol_is_correct then "correct." else "incorrect."),
+   return([score, feedback])
+);]]></text>
+    </questionvariables>
+    <specificfeedback format="html">
+      <text></text>
+    </specificfeedback>
+    <questionnote format="moodle_auto_format">
+      <text>{@aug(sysmat)@}
+\({@varvec@} = {@ta_sol3@}\) if \({@varpar@} \not\in \{{@aa@}, {@bb@}\}\).</text>
+    </questionnote>
+    <questiondescription format="html">
+      <text></text>
+    </questiondescription>
+    <questionsimplify>1</questionsimplify>
+    <assumepositive>0</assumepositive>
+    <assumereal>0</assumereal>
+    <prtcorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:green;"><i class="fa fa-check"></i></span> Correct answer, well done.]]></text>
+    </prtcorrect>
+    <prtpartiallycorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:orange;"><i class="fa fa-adjust"></i></span> Your answer is partially correct.]]></text>
+    </prtpartiallycorrect>
+    <prtincorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:red;"><i class="fa fa-times"></i></span> Incorrect answer.]]></text>
+    </prtincorrect>
+    <decimals>.</decimals>
+    <scientificnotation>*10</scientificnotation>
+    <multiplicationsign>none</multiplicationsign>
+    <sqrtsign>1</sqrtsign>
+    <complexno>i</complexno>
+    <inversetrig>cos-1</inversetrig>
+    <logicsymbol>lang</logicsymbol>
+    <matrixparens>[</matrixparens>
+    <isbroken>0</isbroken>
+    <variantsselectionseed></variantsselectionseed>
+    <input>
+      <name>ans_dim1</name>
+      <type>algebraic</type>
+      <tans>ta_dim1</tans>
+      <boxsize>5</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options>allowempty</options>
+    </input>
+    <input>
+      <name>ans_dim2</name>
+      <type>algebraic</type>
+      <tans>ta_dim2</tans>
+      <boxsize>5</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options>allowempty</options>
+    </input>
+    <input>
+      <name>ans_dim3</name>
+      <type>algebraic</type>
+      <tans>ta_dim3</tans>
+      <boxsize>5</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options>allowempty</options>
+    </input>
+    <input>
+      <name>ans_k1</name>
+      <type>algebraic</type>
+      <tans>ta_k1</tans>
+      <boxsize>5</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans_k2</name>
+      <type>algebraic</type>
+      <tans>ta_k2</tans>
+      <boxsize>5</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans_sol1</name>
+      <type>matrix</type>
+      <tans>ta_sol1</tans>
+      <boxsize>10</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>1</showvalidation>
+      <options>allowempty</options>
+    </input>
+    <input>
+      <name>ans_sol2</name>
+      <type>matrix</type>
+      <tans>ta_sol2</tans>
+      <boxsize>10</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>1</showvalidation>
+      <options>allowempty</options>
+    </input>
+    <input>
+      <name>ans_sol3</name>
+      <type>matrix</type>
+      <tans>ta_sol3</tans>
+      <boxsize>10</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords>k</allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>1</showvalidation>
+      <options>allowempty</options>
+    </input>
+    <input>
+      <name>ans_tf1</name>
+      <type>dropdown</type>
+      <tans>ta_tf1</tans>
+      <boxsize>15</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>0</mustverify>
+      <showvalidation>0</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans_tf2</name>
+      <type>dropdown</type>
+      <tans>ta_tf2</tans>
+      <boxsize>15</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>0</mustverify>
+      <showvalidation>0</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans_tf3</name>
+      <type>dropdown</type>
+      <tans>ta_tf3</tans>
+      <boxsize>15</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>0</mustverify>
+      <showvalidation>0</showvalidation>
+      <options></options>
+    </input>
+    <prt>
+      <name>prt1</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text>[score1,feedback1]: get_feedback(tas_1, ans_tf1, ans_dim1, ans_sol1);
+[score2,feedback2]: get_feedback(tas_2, ans_tf1, ans_dim1, ans_sol1);
+tas_custom: [ta_tf3, ta_dim3, subst(k=ans_k1, ta_sol3)]
+[score3,feedback3]: get_feedback(tas_custom, ans_tf1, ans_dim1, ans_sol1);
+/* If you pick a value of k which is not special, and solve the system correctly for that value of k, you get 1/4 of the points. */
+score3: float(score3/4);</text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans_k1</sans>
+        <tans>ta_k1</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>score1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text>{@feedback1@}</text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>1</falsenextnode>
+        <falseanswernote>prt1-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>1</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans_k1</sans>
+        <tans>ta_k2</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>+</truescoremode>
+        <truescore>score2</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-2-T</trueanswernote>
+        <truefeedback format="html">
+          <text>{@feedback2@}</text>
+        </truefeedback>
+        <falsescoremode>+</falsescoremode>
+        <falsescore>score3</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt1-2-F</falseanswernote>
+        <falsefeedback format="html">
+          <text>[[lang code='en,other']]The particular value of \(k\) that you gave does not represent a special case.
+
+For your reference, for this particular value of \(k\):[[/lang]][[lang code='it']]Il valore particolare di \(k\) che hai fornito non rappresenta un caso speciale.
+
+Per tua informazione, per questo valore particolare di \(k\):[[/lang]]
+{@feedback3@}</text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prt2</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text>[score1,feedback1]: get_feedback(tas_1, ans_tf2, ans_dim2, ans_sol2);
+[score2,feedback2]: get_feedback(tas_2, ans_tf2, ans_dim2, ans_sol2);
+tas_custom: [ta_tf3, ta_dim3, subst(k=ans_k2, ta_sol3)]
+[score3,feedback3]: get_feedback(tas_custom, ans_tf2, ans_dim2, ans_sol2);
+/* If you pick a value of k which is not special, and solve the system correctly for that value of k, you get 1/4 of the points. */
+score3: float(score3/4);</text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans_k2</sans>
+        <tans>ans_k1</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt2-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text>[[lang code='en,other']]You already covered this value of \(k\) in the previous case![[/lang]][[lang code='it']]Hai già; considerato questo valore di \(k\) nel caso precedente![[/lang]]</text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>1</falsenextnode>
+        <falseanswernote>prt2-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>1</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans_k2</sans>
+        <tans>ta_k1</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>+</truescoremode>
+        <truescore>score1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt2-2-T</trueanswernote>
+        <truefeedback format="html">
+          <text>{@feedback1@}</text>
+        </truefeedback>
+        <falsescoremode>+</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>2</falsenextnode>
+        <falseanswernote>prt2-2-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>2</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans_k2</sans>
+        <tans>ta_k2</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>+</truescoremode>
+        <truescore>score2</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt2-3-T</trueanswernote>
+        <truefeedback format="html">
+          <text>{@feedback2@}</text>
+        </truefeedback>
+        <falsescoremode>+</falsescoremode>
+        <falsescore>score3</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt2-3-F</falseanswernote>
+        <falsefeedback format="html">
+          <text>[[lang code='en,other']]The particular value of \(k\) that you gave does not represent a special case.
+
+For your reference, for this particular value of \(k\):[[/lang]][[lang code='it']]Il valore particolare di \(k\) che hai fornito non rappresenta un caso speciale.
+
+Per tua informazione, per questo valore particolare di \(k\):[[/lang]]
+{@feedback3@}</text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prt3</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text>[score,feedback]: get_feedback(tas_3, ans_tf3, ans_dim3, ans_sol3);</text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>score</sans>
+        <tans>1.0</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt3-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text>{@feedback@}</text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>score</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt3-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text>{@feedback@}</text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <deployedseed>1088151361</deployedseed>
+    <deployedseed>237812081</deployedseed>
+    <deployedseed>1455003642</deployedseed>
+    <deployedseed>130799617</deployedseed>
+    <deployedseed>1594728828</deployedseed>
+    <deployedseed>520163582</deployedseed>
+    <deployedseed>1393179403</deployedseed>
+    <deployedseed>352859298</deployedseed>
+    <deployedseed>1117450304</deployedseed>
+    <deployedseed>743164458</deployedseed>
+    <deployedseed>2086192807</deployedseed>
+    <deployedseed>2093604424</deployedseed>
+    <deployedseed>2012376947</deployedseed>
+    <deployedseed>493140735</deployedseed>
+    <deployedseed>1338183567</deployedseed>
+    <deployedseed>1354033465</deployedseed>
+    <deployedseed>1234456274</deployedseed>
+    <deployedseed>1334422058</deployedseed>
+    <deployedseed>108261343</deployedseed>
+    <deployedseed>1697557227</deployedseed>
+    <deployedseed>1452148324</deployedseed>
+    <deployedseed>935806334</deployedseed>
+    <deployedseed>1258278285</deployedseed>
+    <deployedseed>71346859</deployedseed>
+    <deployedseed>684789608</deployedseed>
+    <qtest>
+      <testcase>1</testcase>
+      <description>Test case assuming the teacher's input gets full marks.</description>
+      <testinput>
+        <name>ans_dim1</name>
+        <value>ta_dim1</value>
+      </testinput>
+      <testinput>
+        <name>ans_dim2</name>
+        <value>ta_dim2</value>
+      </testinput>
+      <testinput>
+        <name>ans_dim3</name>
+        <value>ta_dim3</value>
+      </testinput>
+      <testinput>
+        <name>ans_k1</name>
+        <value>ta_k1</value>
+      </testinput>
+      <testinput>
+        <name>ans_k2</name>
+        <value>ta_k2</value>
+      </testinput>
+      <testinput>
+        <name>ans_sol1</name>
+        <value>ta_sol1</value>
+      </testinput>
+      <testinput>
+        <name>ans_sol2</name>
+        <value>ta_sol2</value>
+      </testinput>
+      <testinput>
+        <name>ans_sol3</name>
+        <value>ta_sol3</value>
+      </testinput>
+      <testinput>
+        <name>ans_tf1</name>
+        <value>first(mcq_correct(ta_tf1))</value>
+      </testinput>
+      <testinput>
+        <name>ans_tf2</name>
+        <value>first(mcq_correct(ta_tf2))</value>
+      </testinput>
+      <testinput>
+        <name>ans_tf3</name>
+        <value>first(mcq_correct(ta_tf3))</value>
+      </testinput>
+      <expected>
+        <name>prt1</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt1-1-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt2</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt2-3-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt3</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt3-1-T</expectedanswernote>
+      </expected>
+    </qtest>
+    <qtest>
+      <testcase>2</testcase>
+      <description></description>
+      <testinput>
+        <name>ans_dim1</name>
+        <value>ta_dim2</value>
+      </testinput>
+      <testinput>
+        <name>ans_dim2</name>
+        <value>ta_dim1</value>
+      </testinput>
+      <testinput>
+        <name>ans_dim3</name>
+        <value>ta_dim3</value>
+      </testinput>
+      <testinput>
+        <name>ans_k1</name>
+        <value>ta_k2</value>
+      </testinput>
+      <testinput>
+        <name>ans_k2</name>
+        <value>ta_k1</value>
+      </testinput>
+      <testinput>
+        <name>ans_sol1</name>
+        <value>ta_sol2</value>
+      </testinput>
+      <testinput>
+        <name>ans_sol2</name>
+        <value>ta_sol1</value>
+      </testinput>
+      <testinput>
+        <name>ans_sol3</name>
+        <value>ta_sol3</value>
+      </testinput>
+      <testinput>
+        <name>ans_tf1</name>
+        <value>first(mcq_correct(ta_tf2))</value>
+      </testinput>
+      <testinput>
+        <name>ans_tf2</name>
+        <value>first(mcq_correct(ta_tf1))</value>
+      </testinput>
+      <testinput>
+        <name>ans_tf3</name>
+        <value>first(mcq_correct(ta_tf3))</value>
+      </testinput>
+      <expected>
+        <name>prt1</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt1-2-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt2</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt2-2-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt3</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt3-1-T</expectedanswernote>
+      </expected>
+    </qtest>
+    <tags>
+      <tag><text>units</text>
+</tag>
+    </tags>
+  </question>
+</quiz>

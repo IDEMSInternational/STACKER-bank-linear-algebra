@@ -1,0 +1,195 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<quiz>
+  <question type="stack">
+    <name>
+      <text>Change of basis matrix</text>
+    </name>
+    <questiontext format="html">
+      <text><![CDATA[<p></p><p>Let \(B = \left \{ {@b1@}, {@b2@}\right \}\) and \(C =  \left \{{@c1@}, {@c2@}\right \}\). Where \(B\) and \(C\) are bases for \(\mathbb{R}^2\).</p>
+<p>Find the change of basis matrix from \(B\) to \(C\).<br></p>
+<p>[[input:ans1]] [[validation:ans1]][[feedback:prt1]]</p>]]></text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text><![CDATA[<h3>Worked Solution</h3>
+<p>To build the change-of-basis matrix between \(B\) and \(C\), we must first express the vectors of \(B\) relative to \(C\).</p>
+<p>So for the first vector of \(B\) we need to find \(x_1, x_2 \in \mathbb{R}\) such that \[{@b1@} = x_1 \cdot {@c1@} + x_2 \cdot {@c2@}\]<p>
+<p>Which produces two simultaneous equations and solving this we get \(x_1 = \displaystyle {@ta[1,1]@}\) and \(x_2 =\displaystyle {@ta[2,1]@}\).</p>
+<p>Similarly for {@b2@} we need to find \(y_1, y_2 \in \mathbb{R}\) such that \({@b2@} = y_1 \cdot {@c1@} + y_2 \cdot {@c2@}\)</p>
+<p>Solving this we get \(y_1 = \displaystyle {@ta[1,2]@}\) and \(y_2 = \displaystyle {@ta[2,2]@}\).<br></p>
+<p>We then put these together into a matrix \(\begin{bmatrix} x_1 & y_1 \\ x_2 & y_2 \end{bmatrix}={@ta@}\) which creates the change of basis matrix from \(B\) to \(C\).</p>]]></text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.1000000</penalty>
+    <hidden>0</hidden>
+    <idnumber></idnumber>
+    <stackversion>
+      <text>2023060500</text>
+    </stackversion>
+    <questionvariables>
+      <text>B:matrix([-1, 2],[rand(5)+1, rand(5)+1])
+b1:transpose([B[1,1],B[2,1]])
+b2:transpose([B[1,2],B[2,2]])
+i:rand(5)+1
+C:matrix([rand(5)+1, i],[-1,i]);
+c1:transpose([C[1,1],C[2,1]])
+c2:transpose([C[1,2],C[2,2]])
+ta:invert(C).B</text>
+    </questionvariables>
+    <specificfeedback format="html">
+      <text></text>
+    </specificfeedback>
+    <questionnote format="moodle_auto_format">
+      <text><![CDATA[<p> \({@B@} \text{to} {@C@}={@ta@}\)</p>]]></text>
+    </questionnote>
+    <questiondescription format="moodle_auto_format">
+      <text><![CDATA[<p id="author">Mary Sayuni<p>
+<p id="concept">N/A</p>
+<p id="reviewer">Godfrey Wabwire </p>
+<p id="reviewer">Georg Osang</p>
+<p id="description">The questions asks the student to: Compute the change of basis matrix \( P \) from basis \( B \) to basis \( C \) and express your answer in terms of the elements of matrices \( B \) and \( C \).</p>]]></text>
+    </questiondescription>
+    <questionsimplify>1</questionsimplify>
+    <assumepositive>0</assumepositive>
+    <assumereal>0</assumereal>
+    <prtcorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:green;"><i class="fa fa-check"></i></span> Correct answer, well done.]]></text>
+    </prtcorrect>
+    <prtpartiallycorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:orange;"><i class="fa fa-adjust"></i></span> Your answer is partially correct.]]></text>
+    </prtpartiallycorrect>
+    <prtincorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:red;"><i class="fa fa-times"></i></span> Incorrect answer.]]></text>
+    </prtincorrect>
+    <decimals>.</decimals>
+    <scientificnotation>*10</scientificnotation>
+    <multiplicationsign>dot</multiplicationsign>
+    <sqrtsign>1</sqrtsign>
+    <complexno>i</complexno>
+    <inversetrig>cos-1</inversetrig>
+    <logicsymbol>lang</logicsymbol>
+    <matrixparens>[</matrixparens>
+    <isbroken>0</isbroken>
+    <variantsselectionseed></variantsselectionseed>
+    <input>
+      <name>ans1</name>
+      <type>matrix</type>
+      <tans>ta</tans>
+      <boxsize>10</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <prt>
+      <name>prt1</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text></text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>checks for the correct matrix formed</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans1</sans>
+        <tans>ta</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>1</falsenextnode>
+        <falseanswernote>prt1-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>1</name>
+        <description>check if it's the inverse basis change matrix</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans1</sans>
+        <tans>invert(ta)</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>+</truescoremode>
+        <truescore>0.5</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-2-T</trueanswernote>
+        <truefeedback format="html">
+          <text>You found the change of basis matrix from \(C\) to \(B\), but you were meant to find the change of basis matrix from  \(B\) to \(C\).</text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt1-2-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <deployedseed>59390093</deployedseed>
+    <deployedseed>416939635</deployedseed>
+    <deployedseed>1943158118</deployedseed>
+    <deployedseed>1502717319</deployedseed>
+    <deployedseed>604990334</deployedseed>
+    <deployedseed>32279359</deployedseed>
+    <deployedseed>820517236</deployedseed>
+    <deployedseed>1491338476</deployedseed>
+    <deployedseed>720288708</deployedseed>
+    <deployedseed>1076175545</deployedseed>
+    <deployedseed>1443992016</deployedseed>
+    <deployedseed>1269162161</deployedseed>
+    <deployedseed>584768</deployedseed>
+    <deployedseed>1096348837</deployedseed>
+    <deployedseed>239848672</deployedseed>
+    <deployedseed>306439791</deployedseed>
+    <deployedseed>153690541</deployedseed>
+    <deployedseed>1152119157</deployedseed>
+    <deployedseed>2009655064</deployedseed>
+    <deployedseed>514736822</deployedseed>
+    <deployedseed>1857458589</deployedseed>
+    <deployedseed>1452360462</deployedseed>
+    <deployedseed>1302893733</deployedseed>
+    <deployedseed>775411133</deployedseed>
+    <deployedseed>1619041025</deployedseed>
+    <deployedseed>208200062</deployedseed>
+    <deployedseed>1649850508</deployedseed>
+    <deployedseed>159632817</deployedseed>
+    <deployedseed>22804633</deployedseed>
+    <deployedseed>1218706703</deployedseed>
+    <qtest>
+      <testcase>1</testcase>
+      <description></description>
+      <testinput>
+        <name>ans1</name>
+        <value>ta</value>
+      </testinput>
+      <expected>
+        <name>prt1</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt1-1-T</expectedanswernote>
+      </expected>
+    </qtest>
+  </question>
+</quiz>

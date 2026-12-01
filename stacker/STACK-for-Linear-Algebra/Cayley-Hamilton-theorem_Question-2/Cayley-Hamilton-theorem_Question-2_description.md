@@ -1,0 +1,9 @@
+GOAL: Find the values of x for which a 3x3 matrix containing x in three entries has a given determinant.
+DESCRIPTION: The student sees a 3x3 matrix A with x in the top-left entry, x plus a number in the entry below it and -x in the bottom-right entry, and is told det(A) equals a number. They expand the determinant, set it equal to that number, solve the resulting equation and enter the two values of x in two algebraic boxes. Despite its title the question does not use the Cayley-Hamilton theorem.
+STRUCTURE: One part with two boxes, marked together by one tree `prt1`.
+RANDOMIZATION: A non-singular 3x3 integer matrix A1 is drawn (entries in small ranges, redrawn while its determinant is 0); its determinant is the given value, and its other entries fill A around the x entries. Nothing guarantees that the equation is quadratic or that its roots are real and distinct: the x^2 coefficient is A1[1,2] - A1[2,2], which is 0 in about one draw in nine; a direct count over all draws gives about 4% with a repeated root, about 37% with complex roots and about 30% with irrational roots.
+ANSWER TESTS: The two roots of det(A) = given value, compared as a set with the student's two answers (any order, algebraic equivalence). Decimals are not forbidden.
+FEEDBACK: If the two answers are the roots of det(A) = 0 instead, 0.25 with a message that the determinant was not set equal to the given value. If exactly one answer is right, 0.25 with a message naming the right and the wrong value. The worked solution expands along the first row, shows the equation, its factorised form and the two roots.
+KEYWORDS: 3x3 determinant; cofactor expansion; solving a quadratic equation, determinant, unknown entry, cofactor expansion, quadratic equation, 3x3 matrix, solve for x
+
+<!-- written from the question by Claude Opus, 2026-11-29; edit it and the build keeps your text -->

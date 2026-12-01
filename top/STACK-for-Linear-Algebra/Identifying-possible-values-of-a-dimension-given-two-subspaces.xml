@@ -1,0 +1,451 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<quiz>
+  <question type="stack">
+    <name>
+      <text>Identifying possible values of a dimension given two subspaces</text>
+    </name>
+    <questiontext format="html">
+      <text><![CDATA[<p>Let \(S\) and \(T\) be two sub spaces of \(\mathbb{R}^{@space_dimensionality@}\) of dimension \({@dim_s@}\) and \({@dim_t@}\) respectively.</p>
+<p>Which of the following are possible values for the dimension of \(S + T\)?</p><p>Select all correct answers.</p><p>[[input:ans1]] [[validation:ans1]][[feedback:Result]]</p>]]></text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text><![CDATA[<h3>Worked Solution</h3>
+<p>\(S + T\) must have at least dimension \({@dim_t@}\) because it contains \(T\) which has dimension \({@dim_t@}\).</p>
+<p> Since \(S+T\) is also a sub space of&nbsp;\(\mathbb{R}^{@space_dimensionality@}\)&nbsp;(because \(S\) and \(T\) are), the largest possible dimension of&nbsp;\(S + T\) is \({@space_dimensionality@}\) when it is equal to&nbsp;\(\mathbb{R}^{@space_dimensionality@}\).</p>]]></text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.0000000</penalty>
+    <hidden>0</hidden>
+    <idnumber></idnumber>
+    <stackversion>
+      <text>2023060500</text>
+    </stackversion>
+    <questionvariables>
+      <text>dim_s: rand(800)+2; 
+dim_t: dim_s+1; 
+space_dimensionality: dim_s+dim_s;
+inc_dim:space_dimensionality+1;
+inc_dim1:space_dimensionality+2; 
+
+ta:random_permutation([[dim_s,false],[dim_t,true],[space_dimensionality,true], [inc_dim,false], [inc_dim1,false]]);</text>
+    </questionvariables>
+    <specificfeedback format="html">
+      <text></text>
+    </specificfeedback>
+    <questionnote format="moodle_auto_format">
+      <text><![CDATA[<p>\(S + T\) must have at least dimension \({@dim_t@}\) because it contains \(T\) which has dimension \({@dim_t@}\).</p>
+<p> Since \(S+T\) is also a sub space of&nbsp;\(\mathbb{R}^{@space_dimensionality@}\)&nbsp;(because \(S\) and \(T\) are), the largest possible dimension of&nbsp;\(S + T\) is \({@space_dimensionality@}\) when it is equal to&nbsp;\(\mathbb{R}^{@space_dimensionality@}\).</p>]]></text>
+    </questionnote>
+    <questiondescription format="moodle_auto_format">
+      <text><![CDATA[<p id="author">Nixson Kiplagat</p>
+<p id="concept">N/A</p>
+<p id="reviewer">Emmaculate Odhiambo</p>
+<p id="reviewer">Wastalas Motognon</p>
+<p id="description">This question asks you to determine the possible values for the dimension of the sum of two subspaces, S and T, in \(\mathbb{R}^4\). Subspace S has a dimension of 2, and subspace T has a dimension of 3. You need to select all the correct options that represent the potential dimensions of the sum of S and T.</p>]]></text>
+    </questiondescription>
+    <questionsimplify>1</questionsimplify>
+    <assumepositive>0</assumepositive>
+    <assumereal>0</assumereal>
+    <prtcorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:green;"><i class="fa fa-check"></i></span> Correct answer, well done.]]></text>
+    </prtcorrect>
+    <prtpartiallycorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:orange;"><i class="fa fa-adjust"></i></span> Your answer is partially correct.]]></text>
+    </prtpartiallycorrect>
+    <prtincorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:red;"><i class="fa fa-times"></i></span> Incorrect answer.]]></text>
+    </prtincorrect>
+    <decimals>.</decimals>
+    <scientificnotation>*10</scientificnotation>
+    <multiplicationsign>none</multiplicationsign>
+    <sqrtsign>1</sqrtsign>
+    <complexno>i</complexno>
+    <inversetrig>cos-1</inversetrig>
+    <logicsymbol>lang</logicsymbol>
+    <matrixparens>[</matrixparens>
+    <isbroken>0</isbroken>
+    <variantsselectionseed></variantsselectionseed>
+    <input>
+      <name>ans1</name>
+      <type>checkbox</type>
+      <tans>ta</tans>
+      <boxsize>15</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>1</requirelowestterms>
+      <checkanswertype>1</checkanswertype>
+      <mustverify>0</mustverify>
+      <showvalidation>0</showvalidation>
+      <options>latex</options>
+    </input>
+    <prt>
+      <name>Result</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text>/*Node 1: Checks for the correct first set of answers*/
+/*Node 2: Checks for the correct second set of answers*/
+/*Node 3: Checks for the correct third set of answers*/
+/*Node 4: Checks for the correct fourth set of answers*/
+/*Node 5: Checks for the correct fifth set of answers*/
+
+ans1_set: setify(ans1)
+
+</text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description> Checks for the correct first set of answers</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>elementp(dim_s, ans1_set)</sans>
+        <tans>false</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>0.2</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>1</truenextnode>
+        <trueanswernote>Result-0-T </trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>1</falsenextnode>
+        <falseanswernote>Result-0-F </falseanswernote>
+        <falsefeedback format="html">
+          <text><![CDATA[<p>In vector spaces, subspaces must have dimensions less than or equal to the ambient space \(\mathbb{R}^n\) (\(\dim(S) \leq n\)). </p><p>The dimension of the sum of subspaces, \(S + T\), must be at least the maximum of the dimensions of the individual subspaces and cannot exceed the dimension of the ambient space \(\mathbb{R}^n\) (\(\dim(S + T) \geq \max(\dim(S), \dim(T))\) and \(\dim(S + T) \leq n\)).</p>]]></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>1</name>
+        <description> Checks for the correct second set of answers</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>elementp(dim_t, ans1_set)</sans>
+        <tans>true</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>+</truescoremode>
+        <truescore>0.2</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>2</truenextnode>
+        <trueanswernote>Result-2-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>2</falsenextnode>
+        <falseanswernote>Result-2-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>2</name>
+        <description> Checks for the correct third set of answers</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>elementp(space_dimensionality, ans1_set)</sans>
+        <tans>true</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>+</truescoremode>
+        <truescore>0.2</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>3</truenextnode>
+        <trueanswernote>Result-3-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>3</falsenextnode>
+        <falseanswernote>Result-3-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>3</name>
+        <description> Checks for the correct fourth set of answers</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>elementp(inc_dim, ans1_set)</sans>
+        <tans>false</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>+</truescoremode>
+        <truescore>0.2</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>4</truenextnode>
+        <trueanswernote>Result-4-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>4</falsenextnode>
+        <falseanswernote>Result-4-F</falseanswernote>
+        <falsefeedback format="html">
+          <text><![CDATA[<p>In vector spaces, subspaces must have dimensions less than or equal to the ambient space \(\mathbb{R}^n\) (\(\dim(S) \leq n\)). </p><p>The dimension of the sum of subspaces, \(S + T\), must be at least the maximum of the dimensions of the individual subspaces and cannot exceed the dimension of the ambient space \(\mathbb{R}^n\) (\(\dim(S + T) \geq \max(\dim(S), \dim(T))\) and \(\dim(S + T) \leq n\)).</p>]]></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>4</name>
+        <description> Checks for the correct fifth set of answers</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>elementp(inc_dim1, ans1_set)</sans>
+        <tans>false</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>+</truescoremode>
+        <truescore>0.2</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>Result-5-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>Result-5-F</falseanswernote>
+        <falsefeedback format="html">
+          <text><![CDATA[<p>In vector spaces, subspaces must have dimensions less than or equal to the ambient space \(\mathbb{R}^n\) (\(\dim(S) \leq n\)). </p><p>The dimension of the sum of subspaces, \(S + T\), must be at least the maximum of the dimensions of the individual subspaces and cannot exceed the dimension of the ambient space \(\mathbb{R}^n\) (\(\dim(S + T) \geq \max(\dim(S), \dim(T))\) and \(\dim(S + T) \leq n\)).</p>]]></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <deployedseed>555009025</deployedseed>
+    <deployedseed>607390831</deployedseed>
+    <deployedseed>1029157663</deployedseed>
+    <deployedseed>1532680388</deployedseed>
+    <deployedseed>1947195051</deployedseed>
+    <deployedseed>692384060</deployedseed>
+    <deployedseed>964268498</deployedseed>
+    <deployedseed>1014954530</deployedseed>
+    <deployedseed>1566392042</deployedseed>
+    <deployedseed>666941068</deployedseed>
+    <deployedseed>1979757713</deployedseed>
+    <deployedseed>158258224</deployedseed>
+    <deployedseed>416706324</deployedseed>
+    <deployedseed>1729455637</deployedseed>
+    <deployedseed>1937647766</deployedseed>
+    <deployedseed>632226839</deployedseed>
+    <deployedseed>791307749</deployedseed>
+    <deployedseed>73252069</deployedseed>
+    <deployedseed>1177445020</deployedseed>
+    <deployedseed>2039414687</deployedseed>
+    <deployedseed>1854973682</deployedseed>
+    <deployedseed>128105404</deployedseed>
+    <deployedseed>1295033710</deployedseed>
+    <deployedseed>451701959</deployedseed>
+    <deployedseed>1464160677</deployedseed>
+    <deployedseed>2115402804</deployedseed>
+    <deployedseed>1665688690</deployedseed>
+    <deployedseed>1172363629</deployedseed>
+    <deployedseed>1323976208</deployedseed>
+    <deployedseed>359334227</deployedseed>
+    <deployedseed>1477045743</deployedseed>
+    <deployedseed>2019794881</deployedseed>
+    <deployedseed>709416309</deployedseed>
+    <deployedseed>1483867419</deployedseed>
+    <deployedseed>459729892</deployedseed>
+    <deployedseed>620055513</deployedseed>
+    <deployedseed>443807324</deployedseed>
+    <deployedseed>325118567</deployedseed>
+    <deployedseed>1078954887</deployedseed>
+    <deployedseed>221641666</deployedseed>
+    <deployedseed>535159834</deployedseed>
+    <deployedseed>929749276</deployedseed>
+    <deployedseed>842576050</deployedseed>
+    <deployedseed>53055375</deployedseed>
+    <deployedseed>1315125372</deployedseed>
+    <deployedseed>788029265</deployedseed>
+    <deployedseed>1956098534</deployedseed>
+    <deployedseed>2064745060</deployedseed>
+    <deployedseed>211659349</deployedseed>
+    <deployedseed>1613206652</deployedseed>
+    <deployedseed>2134448209</deployedseed>
+    <deployedseed>419044683</deployedseed>
+    <deployedseed>1313548074</deployedseed>
+    <deployedseed>174524955</deployedseed>
+    <deployedseed>2099686609</deployedseed>
+    <deployedseed>1386678729</deployedseed>
+    <deployedseed>1603693664</deployedseed>
+    <deployedseed>971772413</deployedseed>
+    <deployedseed>492512428</deployedseed>
+    <deployedseed>936158801</deployedseed>
+    <deployedseed>620489558</deployedseed>
+    <deployedseed>1150213960</deployedseed>
+    <deployedseed>1369292920</deployedseed>
+    <deployedseed>1558697600</deployedseed>
+    <deployedseed>314531161</deployedseed>
+    <deployedseed>165847963</deployedseed>
+    <deployedseed>38390041</deployedseed>
+    <deployedseed>95743902</deployedseed>
+    <deployedseed>843931481</deployedseed>
+    <deployedseed>2010162940</deployedseed>
+    <deployedseed>2052203729</deployedseed>
+    <deployedseed>136646819</deployedseed>
+    <deployedseed>1682467802</deployedseed>
+    <deployedseed>277136713</deployedseed>
+    <deployedseed>1432938278</deployedseed>
+    <deployedseed>440817500</deployedseed>
+    <deployedseed>1307638846</deployedseed>
+    <deployedseed>332194455</deployedseed>
+    <deployedseed>2104890806</deployedseed>
+    <deployedseed>476873121</deployedseed>
+    <deployedseed>1740401263</deployedseed>
+    <deployedseed>2028529957</deployedseed>
+    <deployedseed>1543181236</deployedseed>
+    <deployedseed>153031737</deployedseed>
+    <deployedseed>57692947</deployedseed>
+    <deployedseed>1847457638</deployedseed>
+    <deployedseed>110624816</deployedseed>
+    <deployedseed>1826285370</deployedseed>
+    <deployedseed>1229381868</deployedseed>
+    <deployedseed>1034514089</deployedseed>
+    <deployedseed>1928919563</deployedseed>
+    <deployedseed>1541173030</deployedseed>
+    <deployedseed>1857309247</deployedseed>
+    <deployedseed>1844853173</deployedseed>
+    <deployedseed>1722910035</deployedseed>
+    <deployedseed>1239838002</deployedseed>
+    <deployedseed>24128982</deployedseed>
+    <deployedseed>2002917199</deployedseed>
+    <deployedseed>386420290</deployedseed>
+    <deployedseed>518284841</deployedseed>
+    <deployedseed>2144636907</deployedseed>
+    <deployedseed>2020374429</deployedseed>
+    <deployedseed>1756147370</deployedseed>
+    <deployedseed>1726321401</deployedseed>
+    <deployedseed>1699548925</deployedseed>
+    <deployedseed>1413799533</deployedseed>
+    <deployedseed>146378901</deployedseed>
+    <deployedseed>40306977</deployedseed>
+    <deployedseed>202325131</deployedseed>
+    <deployedseed>1875510426</deployedseed>
+    <deployedseed>1306171562</deployedseed>
+    <deployedseed>817613453</deployedseed>
+    <deployedseed>1353468081</deployedseed>
+    <deployedseed>228571901</deployedseed>
+    <deployedseed>1331898007</deployedseed>
+    <deployedseed>1679638100</deployedseed>
+    <deployedseed>1971486626</deployedseed>
+    <deployedseed>1375233873</deployedseed>
+    <deployedseed>612835143</deployedseed>
+    <deployedseed>145366603</deployedseed>
+    <deployedseed>1975952874</deployedseed>
+    <deployedseed>1122477648</deployedseed>
+    <deployedseed>871393786</deployedseed>
+    <deployedseed>283164308</deployedseed>
+    <deployedseed>1003003741</deployedseed>
+    <deployedseed>389934812</deployedseed>
+    <deployedseed>1876830857</deployedseed>
+    <deployedseed>943976540</deployedseed>
+    <deployedseed>843052500</deployedseed>
+    <deployedseed>630383906</deployedseed>
+    <deployedseed>2063755962</deployedseed>
+    <deployedseed>1057626642</deployedseed>
+    <deployedseed>1499642618</deployedseed>
+    <deployedseed>758178635</deployedseed>
+    <deployedseed>1789395128</deployedseed>
+    <deployedseed>1952789423</deployedseed>
+    <deployedseed>1617562734</deployedseed>
+    <deployedseed>1709247062</deployedseed>
+    <deployedseed>1078882177</deployedseed>
+    <deployedseed>2128697800</deployedseed>
+    <deployedseed>582814718</deployedseed>
+    <deployedseed>1883382413</deployedseed>
+    <deployedseed>639596371</deployedseed>
+    <deployedseed>481921021</deployedseed>
+    <deployedseed>303578807</deployedseed>
+    <deployedseed>1202616814</deployedseed>
+    <deployedseed>47383234</deployedseed>
+    <deployedseed>1390745791</deployedseed>
+    <deployedseed>230719156</deployedseed>
+    <deployedseed>812125017</deployedseed>
+    <deployedseed>1150215205</deployedseed>
+    <deployedseed>1039284799</deployedseed>
+    <deployedseed>568273927</deployedseed>
+    <deployedseed>159615423</deployedseed>
+    <deployedseed>1095125784</deployedseed>
+    <deployedseed>663156274</deployedseed>
+    <deployedseed>683977036</deployedseed>
+    <deployedseed>600457102</deployedseed>
+    <deployedseed>1859803126</deployedseed>
+    <deployedseed>195627194</deployedseed>
+    <deployedseed>1833341257</deployedseed>
+    <deployedseed>1693229507</deployedseed>
+    <deployedseed>2068242609</deployedseed>
+    <deployedseed>292262166</deployedseed>
+    <deployedseed>1042453700</deployedseed>
+    <deployedseed>458114640</deployedseed>
+    <deployedseed>389397248</deployedseed>
+    <deployedseed>1532641397</deployedseed>
+    <deployedseed>1158713793</deployedseed>
+    <deployedseed>1710771100</deployedseed>
+    <deployedseed>106239936</deployedseed>
+    <deployedseed>1461237564</deployedseed>
+    <deployedseed>784661172</deployedseed>
+    <deployedseed>16284843</deployedseed>
+    <deployedseed>1596524998</deployedseed>
+    <deployedseed>549310813</deployedseed>
+    <deployedseed>1742399105</deployedseed>
+    <deployedseed>484762491</deployedseed>
+    <deployedseed>1090567218</deployedseed>
+    <deployedseed>21273498</deployedseed>
+    <deployedseed>1174061650</deployedseed>
+    <deployedseed>505067449</deployedseed>
+    <deployedseed>1698972727</deployedseed>
+    <deployedseed>1691216223</deployedseed>
+    <deployedseed>655398924</deployedseed>
+    <deployedseed>1269020186</deployedseed>
+    <deployedseed>1503416184</deployedseed>
+    <deployedseed>71904950</deployedseed>
+    <deployedseed>1314840933</deployedseed>
+    <deployedseed>330078971</deployedseed>
+    <deployedseed>1870758032</deployedseed>
+    <deployedseed>136653913</deployedseed>
+    <deployedseed>1136472224</deployedseed>
+    <deployedseed>1171245520</deployedseed>
+    <deployedseed>1162567165</deployedseed>
+    <deployedseed>1258728040</deployedseed>
+    <deployedseed>1615883930</deployedseed>
+    <deployedseed>1770896107</deployedseed>
+    <deployedseed>506126374</deployedseed>
+    <deployedseed>1867746625</deployedseed>
+    <deployedseed>1721418314</deployedseed>
+    <deployedseed>1047565417</deployedseed>
+    <deployedseed>1174834883</deployedseed>
+    <deployedseed>806281590</deployedseed>
+    <deployedseed>1487962126</deployedseed>
+    <deployedseed>629533098</deployedseed>
+    <deployedseed>1006321550</deployedseed>
+    <deployedseed>1471618030</deployedseed>
+    <qtest>
+      <testcase>1</testcase>
+      <description></description>
+      <testinput>
+        <name>ans1</name>
+        <value>mcq_correct(ta)</value>
+      </testinput>
+      <expected>
+        <name>Result</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty></expectedpenalty>
+        <expectedanswernote>Result-5-T</expectedanswernote>
+      </expected>
+    </qtest>
+  </question>
+</quiz>

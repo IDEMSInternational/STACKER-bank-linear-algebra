@@ -1,0 +1,9 @@
+GOAL: The student uses a row-reduced form of three dependent vectors to find the dimension of their span and sets up the system for writing a vector as a combination of two of them.
+DESCRIPTION: A set S of three vectors in R^3 and a vector w are given, together with a matrix A of the vectors and the form it reduces to. The student picks whether S is linearly independent or dependent (`ans1`) and the dimension of W = span S from 2, 3, 4 (`ans2`), both dropdowns. In the system w = a·A1 + b·A2, equation (1) is shown; they enter the right-hand side of equation (2) (`ans3`) and the whole of equation (3) in a and b (`ans4`).
+STRUCTURE: Four boxes, each with its own tree, in the order of the argument. None depends on another answer.
+RANDOMIZATION: An echelon matrix `rref` = [[1,p,q],[0,1,r],[0,0,0]] is drawn, with p and q from 1 to 5 and r from 1 to 5. A1 and A3 are multiples and combinations of its rows, and A2 is a combination of A3 and A1, so S is always dependent with a span of dimension 2. w is a combination of the rows, so it is always in W.
+ANSWER TESTS: Dropdowns: "linearly dependent" and "2". `ans3` is the second entry of w, by algebraic equivalence. `ans4` is the third-entry equation, by algebraic equivalence; whether a rearranged equation passes depends on how AlgEquiv treats equations, and no test case tries one.
+FEEDBACK: Giving w's first entry in place of the second gets 0 with a hint. A fixed equation 5a + 2b = 8 gets 0 with a hint. The worked solution restates the steps and ends with w written as a combination of A1 and A2. Penalty 0.1.
+KEYWORDS: span, linear dependence, reduced row echelon form, dimension, linear combinations, linear systems, span, linear combination, dimension, RREF, linearly dependent, vector, system of equations
+
+<!-- written from the question by Claude Opus, 2026-11-29; edit it and the build keeps your text -->

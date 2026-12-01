@@ -1,0 +1,205 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<quiz>
+  <question type="stack">
+    <name>
+      <text>Finding Linear transformation of vectors</text>
+    </name>
+    <questiontext format="html">
+      <text><![CDATA[<p></p><p>Let \(T:\mathbb{R}^2\rightarrow&nbsp;\mathbb{R}^2\) be a linear transformation such that \[ T\left (  {@transpose(u)@}\right ) = {@Tu@}\] and \[T\left ({@transpose(v)@}\right )= {@Tv@}.\]<br><br></p><p>Find \(T\left ({@transpose(w)@}\right )\).</p><p>[[input:ans1]] [[validation:ans1]][[feedback:prt1]]</p>]]></text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text><![CDATA[<h3>Worked solution</h3>
+<p>Given, \( T\left (  {@transpose(u)@}\right ) = {@Tu@}\) and \(T\left ({@transpose(v)@}\right )= {@Tv@}.\)</p>
+<p>As \(T\) is a linear transformation</p>
+<p>\(\implies T(av_{1}+bv_{2})=aTv_{1}+bTv_{2}\)</p>
+<p>Let \(Tv_{1}=T\left (  {@transpose(u)@}\right ) = {@Tu@}\) </p>
+<p>Let \(Tv_{2}=T\left ({@transpose(v)@}\right )= {@Tv@}.\)</p>
+<p>\(T(av_{1}+bv_{2})=T{@matrix_a@}\)</p>
+<p>Now \(T{@matrix_a@}=a  {@Tu@}+b  {@Tv@}\)</p>
+<p> \(T{@matrix_a@}= {@Tu*a+Tv*b@}\)</p>
+<p>Comparing with  \(T\left ({@transpose(w)@}\right )\) we have;</p>
+<p>\({@aa@}+{@bb@}={@transpose(w)[1,1]@} \implies a={@(transpose(w)[1,1]-bb)/var_u1@}  \)</p>
+<p>\({@cc@}+{@dd@}={@transpose(w)[2,1]@} \implies b={@(transpose(w)[2,1]-cc)/var_v2@}\)</p>
+<p>Substituing the value of \(a\) in \(b\) we get \({@solve(subst((transpose(w)[1,1]-bb)/var_u1,a,cc+dd=transpose(w)[2,1]),b)[1]@}\)</p>
+<p><p>Substituing back the value of \(b\) in \(a\) we get \({@solve(subst(rhs(solve(subst((transpose(w)[1,1]-bb)/var_u1,a,cc+dd=transpose(w)[2,1]),b)[1]),b,(aa+bb=transpose(w)[1,1])),a)[1]@}\)</p>
+<p> \(T{@matrix_a@}= {@Tu*(rhs(solve(subst(rhs(solve(subst((transpose(w)[1,1]-bb)/var_u1,a,cc+dd=transpose(w)[2,1]),b)[1]),b,(aa+bb=transpose(w)[1,1])),a)[1]))@}+{@Tv*(rhs(solve(subst((transpose(w)[1,1]-bb)/var_u1,a,cc+dd=transpose(w)[2,1]),b)[1]))@}={@Tw@}\)</p>]]></text>
+    </generalfeedback>
+    <defaultgrade>2.0000000</defaultgrade>
+    <penalty>0.1000000</penalty>
+    <hidden>0</hidden>
+    <idnumber></idnumber>
+    <stackversion>
+      <text>2023060500</text>
+    </stackversion>
+    <questionvariables>
+      <text>M:matrix([rand(5)+1,rand(5)],[rand(5), rand(5)]);
+a_1:rand(2)+1;
+b_1:rand(2)+1;
+u:[2+rand(2),1];
+u_trans:transpose(u);
+var_u1:u_trans[1,1];
+var_u2:u_trans[2,1];
+v:[1,4+rand(2)];
+v_trans:transpose(v);
+var_v1:v_trans[1,1];
+var_v2:v_trans[2,1];
+aa:a*var_u1;
+bb:b*var_v1;
+cc:a*var_u2;
+dd:b*var_v2;
+matrix_a:matrix([aa,bb],[cc,dd]);
+matrix_1:matrix([var_u1],[var_u2]);
+matrix_2:matrix([var_v1],[var_v2]);
+
+Tu:M.u;
+Tv:M.v;
+w:a_1*u+b_1*v;
+Tw:M.w;</text>
+    </questionvariables>
+    <specificfeedback format="html">
+      <text></text>
+    </specificfeedback>
+    <questionnote format="moodle_auto_format">
+      <text>\[ M={@M@}, Tw = {@Tw@}.\]</text>
+    </questionnote>
+    <questiondescription format="moodle_auto_format">
+      <text><![CDATA[<p id="author">Emmaculate Odhiambo</p>
+<p id="concept">Juma</p>
+<p id="reviewer"></p>
+<p id="reviewer"> Wastalas</p>
+<p id="description">This question involves a linear transformation, denoted as \(T\), that maps vectors from \(\mathbb{R}^2\) to \(\mathbb{R}^2\). The task is to determine the result of applying this transformation, \(T\), to a given vector \(w\) when expressed as its transpose. By utilizing the given information about the linear transformation's behavior on other vectors, we aim to find the value of \(T(\text{transpose}(w))\).</p>]]></text>
+    </questiondescription>
+    <questionsimplify>1</questionsimplify>
+    <assumepositive>0</assumepositive>
+    <assumereal>0</assumereal>
+    <prtcorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:green;"><i class="fa fa-check"></i></span> Correct answer, well done.]]></text>
+    </prtcorrect>
+    <prtpartiallycorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:orange;"><i class="fa fa-adjust"></i></span> Your answer is partially correct.]]></text>
+    </prtpartiallycorrect>
+    <prtincorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:red;"><i class="fa fa-times"></i></span> Incorrect answer.]]></text>
+    </prtincorrect>
+    <decimals>.</decimals>
+    <scientificnotation>*10</scientificnotation>
+    <multiplicationsign>dot</multiplicationsign>
+    <sqrtsign>1</sqrtsign>
+    <complexno>i</complexno>
+    <inversetrig>cos-1</inversetrig>
+    <logicsymbol>lang</logicsymbol>
+    <matrixparens>[</matrixparens>
+    <isbroken>0</isbroken>
+    <variantsselectionseed></variantsselectionseed>
+    <input>
+      <name>ans1</name>
+      <type>matrix</type>
+      <tans>Tw</tans>
+      <boxsize>5</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <prt>
+      <name>prt1</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text></text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>Checks for correct answer</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans1</sans>
+        <tans>Tw</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt1-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <deployedseed>1308293194</deployedseed>
+    <deployedseed>830703044</deployedseed>
+    <deployedseed>67350253</deployedseed>
+    <deployedseed>1006723738</deployedseed>
+    <deployedseed>884817235</deployedseed>
+    <deployedseed>1591992997</deployedseed>
+    <deployedseed>1560221375</deployedseed>
+    <deployedseed>131717054</deployedseed>
+    <deployedseed>887836126</deployedseed>
+    <deployedseed>1581673567</deployedseed>
+    <deployedseed>209712382</deployedseed>
+    <deployedseed>901483602</deployedseed>
+    <deployedseed>2025329293</deployedseed>
+    <deployedseed>2054415203</deployedseed>
+    <deployedseed>1480746004</deployedseed>
+    <deployedseed>1391424748</deployedseed>
+    <deployedseed>1244756737</deployedseed>
+    <deployedseed>1784948543</deployedseed>
+    <deployedseed>1691272839</deployedseed>
+    <deployedseed>1626604631</deployedseed>
+    <deployedseed>793694529</deployedseed>
+    <deployedseed>1576546835</deployedseed>
+    <deployedseed>1385097378</deployedseed>
+    <deployedseed>128180574</deployedseed>
+    <deployedseed>1279157872</deployedseed>
+    <deployedseed>264311609</deployedseed>
+    <deployedseed>1326998394</deployedseed>
+    <deployedseed>178475592</deployedseed>
+    <deployedseed>84131136</deployedseed>
+    <deployedseed>562830200</deployedseed>
+    <qtest>
+      <testcase>1</testcase>
+      <description>Test case assuming the teacher's input gets full marks.</description>
+      <testinput>
+        <name>ans1</name>
+        <value>Tw</value>
+      </testinput>
+      <expected>
+        <name>prt1</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt1-1-T</expectedanswernote>
+      </expected>
+    </qtest>
+    <qtest>
+      <testcase>2</testcase>
+      <description>Test case assuming the teacher's input gets full marks.</description>
+      <testinput>
+        <name>ans1</name>
+        <value>Tw</value>
+      </testinput>
+      <expected>
+        <name>prt1</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt1-1-T</expectedanswernote>
+      </expected>
+    </qtest>
+  </question>
+</quiz>

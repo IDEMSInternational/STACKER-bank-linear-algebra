@@ -1,0 +1,567 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<quiz>
+  <question type="stack">
+    <name>
+      <text>Orthogonal basis with respect to bilinear form</text>
+    </name>
+    <questiontext format="plain_text">
+      <text><![CDATA[<p>[[lang code='en,other']]Let \(g \colon \mathbb{R}^3 \times  \mathbb{R}^3 \to  \mathbb{R}\) be the bilinear form given by the matrix \[M_\mathcal{C}(g) = {@A@},\]
+where \(\mathcal{C} = \{e_1,e_2,e_3\}\) is the standard basis of \(\mathbb{R}^3\).[[/lang]][[lang code='it']]Sia \(g \colon \mathbb{R}^3 \times  \mathbb{R}^3 \to  \mathbb{R}\) la forma bilineare data dalla matrice \[M_\mathcal{C}(g) = {@A@},\]
+dove \(\mathcal{C} = \{e_1,e_2,e_3\}\) è la base standard di \(\mathbb{R}^3\).[[/lang]]</p>
+
+<p>[[lang code='en,other']](a) Show that \(g\) is a scalar product in \(\mathbb{R}^3\).[[/lang]][[lang code='it']](a) Mostra che \(g\) è un prodotto scalare in \(\mathbb{R}^3\).[[/lang]]</p>
+
+The form \(g\) is symmetric because \(M_\mathcal{C}(g)\) is [[input:ans_sym]] [[validation:ans_sym]] [[feedback:prt_sym]]
+
+<p>[[lang code='en,other']]To show that \(g\) is positive definite, consider \(g(v,v)\) for a vector \(v = {@xvec@}\).
+Then[[/lang]][[lang code='it']]Per dimostrare che \(g\) è definito positivo, consideriamo \(g(v,v)\) per un vettore \(v = {@xvec@}\).
+Quindi[[/lang]] \(g(v,v) = \) [[input:ans_bform_xyz]] [[validation:ans_bform_xyz]] [[feedback:prt_bform_xyz]]
+[[lang code='en,other']]We can write this expression as a sum of squares (with positive coefficients), for example like \((\dots)^2+\dots+3(\dots)^2\), as follows:[[/lang]][[lang code='it']]Possiamo scrivere questa espressione come una somma di quadrati (con coefficienti positivi), ad esempio come \((\dots)^2+\dots+3(\dots)^2\), nel modo seguente:[[/lang]]<br>
+\(g(v,v) = \) [[input:ans_bform_xyzsq]] [[validation:ans_bform_xyzsq]] [[feedback:prt_bform_xyzsq]]
+<br>
+[[lang code='en,other']]This expression is only zero if \(x=y=z=0\), and otherwise positive as it is a sum of squares. Therefore \(g\) is positive definite.[[/lang]][[lang code='it']]Questa espressione è nulla solo se \(x=y=z=0\), e altrimenti è positiva poiché; è una somma di quadrati. Pertanto \(g\) è definita positiva.[[/lang]]</p>
+
+<p>[[lang code='en,other']](b) Find a basis for \(\mathbb{R}^3\) that is orthonormal with respect to the scalar product \(g\).<br>Note: You can type \(\sqrt{x}\) as <code>sqrt(x)</code>.[[/lang]][[lang code='it']](b) Trova una base per \(\mathbb{R}^3\) che sia ortonormale rispetto al prodotto scalare \(g\).[[/lang]]</p>
+<p><div>\(B = \{\)[[input:ans_uTbase1]],&nbsp;[[input:ans_uTbase2]],&nbsp;[[input:ans_uTbase3]]\(\}\)</div></p>
+[[validation:ans_uTbase1]] [[validation:ans_uTbase2]][[validation:ans_uTbase3]]
+[[feedback:prt_uTbase]]]]></text>
+    </questiontext>
+    <generalfeedback format="moodle_auto_format">
+      <text><![CDATA[<p>[[lang code='en,other']]Let \(g \colon \mathbb{R}^3 \times  \mathbb{R}^3 \to  \mathbb{R}\) be the bilinear form given by the matrix \[M_\mathcal{C}(g) = {@A@},\]
+where \(\mathcal{C} = \{e_1,e_2,e_3\}\) is the standard basis of \(\mathbb{R}^3\).[[/lang]][[lang code='it']]Sia \(g \colon \mathbb{R}^3 \times  \mathbb{R}^3 \to  \mathbb{R}\) la forma bilineare data dalla matrice \[M_\mathcal{C}(g) = {@A@},\]
+dove \(\mathcal{C} = \{e_1,e_2,e_3\}\) è la base standard di \(\mathbb{R}^3\).[[/lang]]</p>
+
+<p>[[lang code='en,other']](a) Show that \(g\) is a scalar product in \(\mathbb{R}^3\).[[/lang]][[lang code='it']](a) Mostra che \(g\) è un prodotto scalare in \(\mathbb{R}^3\).[[/lang]]</p>
+<p>[[lang code='en,other']]The form \(g\) is linear by definition, and it is symmetric as the matrix \(M_\mathcal{C}(g)\) is symmetric.[[/lang]][[lang code='it']]La forma \(g\) è lineare per definizione, ed è simmetrica poiché; la matrice \(M_\mathcal{C}(g)\) è simmetrica.[[/lang]]</p>
+<p>[[lang code='en,other']]To show that \(g\) is positive definite, consider \(g(v,v)\) for a vector \(v = {@xvec@}\).[[/lang]][[lang code='it']]Per dimostrare che \(g\) è definito positivo, consideriamo \(g(v,v)\) per un vettore \(v = {@xvec@}\).[[/lang]]
+\[\begin{align}
+g(v,v) &= {@transpose(xvec)@}{@A@}{@xvec@} \\
+ &= {@transpose(xvec)@}{@A.xvec@} \\
+ &= {@bform_xyz@} \\
+ &= {@bform_xyzsq@}
+\end{align}\]
+[[lang code='en,other']]This expression is only zero if \(x=y=z=0\), and otherwise positive as it is a sum of squares. Therefore \(g\) is positive definite.[[/lang]][[lang code='it']]Questa espressione è nulla solo se \(x=y=z=0\), e altrimenti è positiva poiché; è una somma di quadrati. Pertanto \(g\) è definita positiva.[[/lang]]</p>
+
+<p>[[lang code='en,other']](b) Find a basis for \(\mathbb{R}^3\) that is orthonormal with respect to the scalar product \(g\).[[/lang]][[lang code='it']](b) Trova una base per \(\mathbb{R}^3\) che è ortonormale rispetto al prodotto scalare \(g\).[[/lang]]</p>
+<p>[[lang code='en,other']]We can use the Gram-Schmidt process on the standard basis \(\{e_1, e_2, e_3\}\).<br>
+First we pick \(b_1' = e_1\).[[/lang]][[lang code='it']]Possiamo utilizzare il processo di Gram-Schmidt sulla base standard \(\{e_1, e_2, e_3\}\).<br>
+Prima scegliamo \(b_1' = e_1\).[[/lang]]
+[[lang code='en,other']]Next we compute[[/lang]][[lang code='it']]Successivamente calcoliamo[[/lang]] \(b_2' = e_2 - \frac{g(b_1',e_2)}{g(b_1',b_1')}b_1' = e_2 - \frac{{@bform(ob1,e2)@}}{{@bform(ob1,ob1)@}}{@ob1@} = {@ob2@}\).<br>
+[[lang code='en,other']]Next we compute[[/lang]][[lang code='it']]Successivamente calcoliamo[[/lang]] \(b_3' = e_3 - \frac{g(b_1',e_3)}{g(b_1',b_1')}b_1' - \frac{g(b_2',e_3)}{g(b_2',b_2')}b_2' =  e_3 - \frac{{@bform(ob1,e3)@}}{{@bform(ob1,ob1)@}}{@ob1@} - \frac{{@bform(ob2,e3)@}}{{@bform(ob2,ob2)@}}{@ob2@} = {@ob3@}\).</p>
+
+<p>[[lang code='en,other']]We now need to normalize our vectors.
+We normalize \(b_1'\) to get \(b_1 = \frac{b_1'}{\sqrt{g(b_1',b_1')}} = \frac{b_1'}{\sqrt{{@bform(ob1,ob1)@}}} = {@onb1@}\).
+Similarly, after normalizing, we get \(b_2 = {@onb2@}\) and \(b_3 = {@onb3@}\).[[/lang]][[lang code='it']]Abbiamo ora bisogno di normalizzare i nostri vettori.
+Normalizziamo \(b_1'\) per ottenere \(b_1 = \frac{b_1'}{\sqrt{g(b_1',b_1')}} = \frac{b_1'}{\sqrt{{@bform(ob1,ob1)@}}} = {@onb1@}\).
+Allo stesso modo, dopo aver normalizzato, otteniamo \(b_2 = {@onb2@}\) e \(b_3 = {@onb3@}\).[[/lang]]</p>
+
+<p>[[lang code='en,other']]Thus our basis is \(\{{@onb1@},{@onb2@},{@onb3@}\}\)[[/lang]][[lang code='it']]Quindi la nostra base è \(\{{@onb1@},{@onb2@},{@onb3@}\}\)[[/lang]]</p>]]></text>
+    </generalfeedback>
+    <defaultgrade>11.0000000</defaultgrade>
+    <penalty>0.1000000</penalty>
+    <hidden>0</hidden>
+    <idnumber></idnumber>
+    <stackversion>
+      <text>2024072400</text>
+    </stackversion>
+    <questionvariables>
+      <text><![CDATA[stack_include("https://raw.githubusercontent.com/IDEMSInternational/maximaSTACK/main/units/linearalgebra.mac");
+
+xvec: matrix([x],[y],[z]);
+c_y: rand([1, 2]);
+c_xy: rand([0, 1]);
+c_yz: rand_with_prohib(0, 1, [c_xy]);
+c_xz: rand([0, 1, 2]);
+c_z: if c_xz=0 then rand([1, 2]) else 0;
+c_x: if c_xz=0 then rand([1, 2]) else 0;
+A: matrix(
+    [c_x+c_xz+c_xy, -c_xy, c_xz],
+    [-c_xy, c_y+c_yz+c_xy, -c_yz],
+    [c_xz,-c_yz, c_z+c_xz+c_yz]
+);
+bform(w,v) := ev(expand(transpose(w).A.v), ratsimp, simp);
+bform_xyzsq: c_x*x^2+c_y*y^2+c_z*z^2+c_xy*(x-y)^2+c_yz*(y-z)^2+c_xz*(x+z)^2;
+/*EqualComAss does not consider (a-b)^2=(b-a)^2*/
+bform_xyzsq_variant: c_x*x^2+c_y*y^2+c_z*z^2+c_xy*(y-x)^2+c_yz*(z-y)^2+c_xz*(x+z)^2;
+bform_xyz: expand(bform(xvec, xvec));
+ta_bform_xyz: bform_xyz;
+ta_bform_xyzsq: bform_xyzsq;
+ta_bform_xyzsq_variant: bform_xyzsq_variant;
+
+/* Sanity check: */
+s_assert(is(expand(bform_xyzsq)=bform_xyz), true);
+ta_sym: [["orthogonal", false], ["positive", false], ["symmetric", true]];
+baseM: ident(3);
+e1: col(baseM,1);
+e2: col(baseM,2);
+e3: col(baseM,3);
+OB: ev(orthogonalize(baseM, bform), expand, ratsimp, simp);
+ob1: col(OB,1);
+ob2: col(OB,2);
+ob3: col(OB,3);
+ONB: ev(normalize(OB, bform), expand, ratsimp, simp);
+onb1: col(ONB,1);
+onb2: col(ONB,2);
+onb3: col(ONB,3);
+
+/* Sometimes, maxima simplification is unable to simplify expressions to 0 or 1. This assert is to filter out those cases.*/
+s_assert(orthonormal_columnsp(ONB, A), true);]]></text>
+    </questionvariables>
+    <specificfeedback format="html">
+      <text></text>
+    </specificfeedback>
+    <questionnote format="moodle_auto_format">
+      <text>\[M_\mathcal{C}(g) = {@A@}\]
+Orthogonal basis: {@OB@}
+Orthonormal basis: {@ONB@}</text>
+    </questionnote>
+    <questiondescription format="html">
+      <text></text>
+    </questiondescription>
+    <questionsimplify>1</questionsimplify>
+    <assumepositive>0</assumepositive>
+    <assumereal>0</assumereal>
+    <prtcorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:green;"><i class="fa fa-check"></i></span> Correct answer, well done.]]></text>
+    </prtcorrect>
+    <prtpartiallycorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:orange;"><i class="fa fa-adjust"></i></span> Your answer is partially correct.]]></text>
+    </prtpartiallycorrect>
+    <prtincorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:red;"><i class="fa fa-times"></i></span> Incorrect answer.]]></text>
+    </prtincorrect>
+    <decimals>.</decimals>
+    <scientificnotation>*10</scientificnotation>
+    <multiplicationsign>none</multiplicationsign>
+    <sqrtsign>1</sqrtsign>
+    <complexno>i</complexno>
+    <inversetrig>cos-1</inversetrig>
+    <logicsymbol>lang</logicsymbol>
+    <matrixparens>[</matrixparens>
+    <isbroken>0</isbroken>
+    <variantsselectionseed></variantsselectionseed>
+    <input>
+      <name>ans_bform_xyz</name>
+      <type>algebraic</type>
+      <tans>ta_bform_xyz</tans>
+      <boxsize>30</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords>g, v</forbidwords>
+      <allowwords>x, y, z</allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>1</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans_bform_xyzsq</name>
+      <type>algebraic</type>
+      <tans>ta_bform_xyzsq</tans>
+      <boxsize>30</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords>v, g</forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>1</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans_sym</name>
+      <type>dropdown</type>
+      <tans>ta_sym</tans>
+      <boxsize>15</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>0</mustverify>
+      <showvalidation>0</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans_uTbase1</name>
+      <type>matrix</type>
+      <tans>onb1</tans>
+      <boxsize>5</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans_uTbase2</name>
+      <type>matrix</type>
+      <tans>onb2</tans>
+      <boxsize>5</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans_uTbase3</name>
+      <type>matrix</type>
+      <tans>onb3</tans>
+      <boxsize>5</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <prt>
+      <name>prt_bform_xyz</name>
+      <value>2.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text></text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans_bform_xyz</sans>
+        <tans>ta_bform_xyz</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt_bform_xyz-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt_bform_xyz-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prt_bform_xyzsq</name>
+      <value>2.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text></text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description></description>
+        <answertest>EqualComAss</answertest>
+        <sans>ans_bform_xyzsq</sans>
+        <tans>ta_bform_xyzsq</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt_bform_xyzsq-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>2</falsenextnode>
+        <falseanswernote>prt_bform_xyzsq-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>1</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans_bform_xyzsq</sans>
+        <tans>ta_bform_xyzsq</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>+</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt_bform_xyzsq-2-T</trueanswernote>
+        <truefeedback format="html">
+          <text>[[lang code='en,other']]Your expression is correct, but it looks like it is not written in the correct form (i.e. sum of squares).
+
+Note: It may be that some correctly written versions are not graded correctly here, for example, if you write \(2x^2\) as \(x^2+x^2\).[[/lang]][[lang code='it']]La tua espressione è corretta, ma sembra che non sia scritta nella forma corretta (cioè somma di quadrati).
+
+Nota: Potrebbe essere che alcune versioni correttamente scritte non vengano valutate correttamente qui, ad esempio, se scrivi \(2x^2\) come \(x^2+x^2\).[[/lang]]</text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt_bform_xyzsq-2-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>2</name>
+        <description></description>
+        <answertest>EqualComAss</answertest>
+        <sans>ans_bform_xyzsq</sans>
+        <tans>ta_bform_xyzsq_variant</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>+</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt_bform_xyzsq-3-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>1</falsenextnode>
+        <falseanswernote>prt_bform_xyzsq-3-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prt_sym</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text></text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans_sym</sans>
+        <tans>mcq_correct(ta_sym)[1]</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt_sym-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt_sym-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prt_uTbase</name>
+      <value>6.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text>ans_basis: [ans_uTbase1, ans_uTbase2, ans_uTbase3];
+is_lin_independent: lin_indp(ans_basis);
+is_orthogonal: orthogonal_columnsp(ans_basis, A);
+is_orthonormal: orthonormal_columnsp(ans_basis, A);</text>
+      </feedbackvariables>
+      <node>
+        <name>2</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>is_lin_independent</sans>
+        <tans>true</tans>
+        <testoptions></testoptions>
+        <quiet>1</quiet>
+        <truescoremode>+</truescoremode>
+        <truescore>0.2</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>3</truenextnode>
+        <trueanswernote>prt_uTbase-3-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt_uTbase-3-F</falseanswernote>
+        <falsefeedback format="html">
+          <text>[[lang code='en,other']]Your vectors are not linearly independent and thus cannot form a basis. Your vectors do not span \(\mathbb{R}^3\).[[/lang]][[lang code='it']]I tuoi vettori non sono linearmente indipendenti e quindi non possono formare una base. I tuoi vettori non generano \(\mathbb{R}^3\).[[/lang]]</text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>3</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>is_orthogonal</sans>
+        <tans>true</tans>
+        <testoptions></testoptions>
+        <quiet>1</quiet>
+        <truescoremode>+</truescoremode>
+        <truescore>0.6</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>4</truenextnode>
+        <trueanswernote>prt_uTbase-4-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt_uTbase-4-F</falseanswernote>
+        <falsefeedback format="html">
+          <text>[[lang code='en,other']]Your vectors are not orthogonal.[[/lang]][[lang code='it']]I tuoi vettori non sono ortogonali.[[/lang]]</text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>4</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>is_orthonormal</sans>
+        <tans>true</tans>
+        <testoptions></testoptions>
+        <quiet>1</quiet>
+        <truescoremode>+</truescoremode>
+        <truescore>0.2</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt_uTbase-5-T</trueanswernote>
+        <truefeedback format="html">
+          <text>[[lang code='en,other']]Your vectors are orthonormal.[[/lang]][[lang code='it']]I tuoi vettori sono ortogonali.[[/lang]]</text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt_uTbase-5-F</falseanswernote>
+        <falsefeedback format="html">
+          <text>[[lang code='en,other']]Your vectors are  orthogonal but not normalized.[[/lang]][[lang code='it']]I tuoi vettori sono ortogonali ma non normalizzati.[[/lang]]</text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <deployedseed>817455427</deployedseed>
+    <deployedseed>2073926772</deployedseed>
+    <deployedseed>803364772</deployedseed>
+    <deployedseed>1356516144</deployedseed>
+    <deployedseed>1868369386</deployedseed>
+    <deployedseed>937696884</deployedseed>
+    <deployedseed>1357813120</deployedseed>
+    <deployedseed>1408331219</deployedseed>
+    <deployedseed>1859403576</deployedseed>
+    <deployedseed>664259053</deployedseed>
+    <deployedseed>236015</deployedseed>
+    <deployedseed>1894154386</deployedseed>
+    <deployedseed>1769948193</deployedseed>
+    <deployedseed>551124521</deployedseed>
+    <deployedseed>989648246</deployedseed>
+    <deployedseed>1203765801</deployedseed>
+    <qtest>
+      <testcase>1</testcase>
+      <description>Test case assuming the teacher's input gets full marks.</description>
+      <testinput>
+        <name>ans_bform_xyz</name>
+        <value>ta_bform_xyz</value>
+      </testinput>
+      <testinput>
+        <name>ans_bform_xyzsq</name>
+        <value>ta_bform_xyzsq</value>
+      </testinput>
+      <testinput>
+        <name>ans_sym</name>
+        <value>first(mcq_correct(ta_sym))</value>
+      </testinput>
+      <testinput>
+        <name>ans_uTbase1</name>
+        <value>onb1</value>
+      </testinput>
+      <testinput>
+        <name>ans_uTbase2</name>
+        <value>onb2</value>
+      </testinput>
+      <testinput>
+        <name>ans_uTbase3</name>
+        <value>onb3</value>
+      </testinput>
+      <expected>
+        <name>prt_bform_xyz</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt_bform_xyz-1-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt_bform_xyzsq</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt_bform_xyzsq-1-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt_sym</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt_sym-1-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt_uTbase</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt_uTbase-5-T</expectedanswernote>
+      </expected>
+    </qtest>
+    <tags>
+      <tag><text>units</text>
+</tag>
+    </tags>
+  </question>
+</quiz>

@@ -1,0 +1,9 @@
+GOAL: For a 2x3 matrix, the student finds the rref, the rank and the nullity, and orthonormal bases of the null space and the row space.
+DESCRIPTION: The student is given a 2x3 integer matrix A. (a) Enter rref(A) (matrix box). (b) Enter the rank. (c) Enter the dimension of the null space. (d) Enter an orthonormal basis of the null space (one 3x1 matrix box). (e) Enter the dimension of the row space. (f) Enter two vectors forming an orthonormal basis of the row space (two 3x1 boxes). Seven boxes: four matrix boxes and three for numbers.
+STRUCTURE: Six parts shown together, each with its own tree; `prt6` marks both row-space vectors together by their properties. The other parts are marked against fixed values.
+RANDOMIZATION: The rref is fixed as [[1,0,r],[0,1,0]] with r from 1 to 5. A's rows are random multiples and combinations of the rref rows (multipliers 1..5 and 1..3), so A has rank 2.
+ANSWER TESTS: (a) the rref, any equivalent form. (b) 2. (c) 1. (d) the unit vector (-r, 0, 1)/sqrt(r^2+1), compared with that one vector only. (e) 2. (f) property marking: the two vectors are independent (0.1), each has length 1 (0.1 each), they are orthogonal (0.3), and each lies in the row space (0.2 each). Penalty 0.1 a try.
+FEEDBACK: (a) A row echelon form that is not reduced gets 0.5 with a message. (b) The nullity given as the rank gets 0 with a message. (d) The basis vector left unnormalised gets 0.5 with "divide by its length". (f) A message for each property that fails. A worked solution covers rank-nullity, the null-space vector and normalising the rref rows.
+KEYWORDS: reduced row echelon form; rank; nullity and the rank-nullity theorem; null space; row space; normalising a vector; orthonormal basis, rref, rank, nullity, null space, row space, orthonormal basis, normalization, rank-nullity theorem
+
+<!-- written from the question by Claude Opus, 2026-11-29; edit it and the build keeps your text -->

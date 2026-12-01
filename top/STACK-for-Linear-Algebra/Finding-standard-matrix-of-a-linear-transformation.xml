@@ -1,0 +1,199 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<quiz>
+  <question type="stack">
+    <name>
+      <text>Finding standard matrix of a linear transformation</text>
+    </name>
+    <questiontext format="html">
+      <text><![CDATA[<p></p><p>Find the standard matrix (i.e. relative to the canonical basis) of the linear transformation given by \[ T{@vx@} = {@TD@}.\]</p>
+<p>[[input:ans1]] [[validation:ans1]] [[feedback:prt1]]</p>]]></text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text><![CDATA[<h3>Worked Solution</h3>
+<p>To find the standard matrix of a linear transformation relative to the canonical basis, let's say you have a linear transformation \(T=\mathbb{R}^3 \to \mathbb{R}^3\) represented by a matrix \(A\). The standard matrix \([T]\) is the matrix that represents the same linear transformation, but relative to the standard basis.</p>
+<p>The standard basis vectors in \(\mathbb{R}^3\) for \(e_1=\begin{bmatrix}
+1\\ 
+0\\ 
+0
+\end{bmatrix}, e_2=\begin{bmatrix}
+0\\ 
+1\\ 
+0
+\end{bmatrix}, e_3=\begin{bmatrix}
+0\\ 
+0\\ 
+1
+\end{bmatrix}\) </p>
+<p>To find the standard matrix, you apply the linear transformation to each of these basis vectors and form a matrix with the results. The columns of the matrix are the images of the basis vectors under the linear transformation.</p>
+<p>Let's our linear transformation \(T\) be represented by the matrix</p>
+<p>\(A=\begin{bmatrix}
+a & b & c\\ 
+ d&  e& f\\ 
+ g& h & i
+\end{bmatrix}\)</p>
+<p>Applying \(T\) to each basis vector, you get</p>
+<p>\(e_1=\begin{bmatrix}
+a\\ 
+d\\ 
+g
+\end{bmatrix}, e_2=\begin{bmatrix}
+b\\ 
+e\\ 
+h
+\end{bmatrix}, e_3=\begin{bmatrix}
+c\\ 
+f\\ 
+i
+\end{bmatrix}\)</p>
+<p>So, the matrix we are looking for has as columns the vectors \(T(e_1), T(e_2), T(e_3)\), resulting in {@M@}.</p>]]></text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.1000000</penalty>
+    <hidden>0</hidden>
+    <idnumber></idnumber>
+    <stackversion>
+      <text>2023060500</text>
+    </stackversion>
+    <questionvariables>
+      <text>ordergreat(z,x,y)
+M:matrix([1,1+rand(3),0],[-1,0,0],[2+rand(4),-5-rand(4),0])
+vx:transpose([x,y,z])
+TD:M.vx</text>
+    </questionvariables>
+    <specificfeedback format="html">
+      <text></text>
+    </specificfeedback>
+    <questionnote format="moodle_auto_format">
+      <text><![CDATA[<p> \( T{@vx@} = {@TD@}={@M@}\)</p>]]></text>
+    </questionnote>
+    <questiondescription format="moodle_auto_format">
+      <text><![CDATA[<p id="author">Mary Sayuni</p>
+<p id="concept">NA</p>
+<p id="reviewer">Godfrey Wabwire</p>
+<p id="reviewer">Wastalas Motognon</p>
+<p id="description">Given a linear transformation, need to find its standard matrix</p>]]></text>
+    </questiondescription>
+    <questionsimplify>1</questionsimplify>
+    <assumepositive>0</assumepositive>
+    <assumereal>0</assumereal>
+    <prtcorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:green;"><i class="fa fa-check"></i></span> Correct answer, well done.]]></text>
+    </prtcorrect>
+    <prtpartiallycorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:orange;"><i class="fa fa-adjust"></i></span> Your answer is partially correct.]]></text>
+    </prtpartiallycorrect>
+    <prtincorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:red;"><i class="fa fa-times"></i></span> Incorrect answer.]]></text>
+    </prtincorrect>
+    <decimals>.</decimals>
+    <scientificnotation>*10</scientificnotation>
+    <multiplicationsign>none</multiplicationsign>
+    <sqrtsign>1</sqrtsign>
+    <complexno>i</complexno>
+    <inversetrig>cos-1</inversetrig>
+    <logicsymbol>lang</logicsymbol>
+    <matrixparens>[</matrixparens>
+    <isbroken>0</isbroken>
+    <variantsselectionseed></variantsselectionseed>
+    <input>
+      <name>ans1</name>
+      <type>matrix</type>
+      <tans>M</tans>
+      <boxsize>3</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <prt>
+      <name>prt1</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text></text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>checks for the correct answer</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans1</sans>
+        <tans>M</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt1-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <deployedseed>402264035</deployedseed>
+    <deployedseed>1058717896</deployedseed>
+    <deployedseed>873749828</deployedseed>
+    <deployedseed>492784446</deployedseed>
+    <deployedseed>1499524575</deployedseed>
+    <deployedseed>2014829726</deployedseed>
+    <deployedseed>791320956</deployedseed>
+    <deployedseed>1993079229</deployedseed>
+    <deployedseed>1092149282</deployedseed>
+    <deployedseed>2114664482</deployedseed>
+    <deployedseed>1999642267</deployedseed>
+    <deployedseed>390893479</deployedseed>
+    <deployedseed>1264830672</deployedseed>
+    <deployedseed>1467195541</deployedseed>
+    <deployedseed>80672169</deployedseed>
+    <deployedseed>8208554</deployedseed>
+    <deployedseed>869713273</deployedseed>
+    <deployedseed>2118922024</deployedseed>
+    <deployedseed>1567922720</deployedseed>
+    <deployedseed>161676956</deployedseed>
+    <qtest>
+      <testcase>1</testcase>
+      <description></description>
+      <testinput>
+        <name>ans1</name>
+        <value>M</value>
+      </testinput>
+      <expected>
+        <name>prt1</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt1-1-T</expectedanswernote>
+      </expected>
+    </qtest>
+    <qtest>
+      <testcase>2</testcase>
+      <description></description>
+      <testinput>
+        <name>ans1</name>
+        <value>ev(M+M,simp)</value>
+      </testinput>
+      <expected>
+        <name>prt1</name>
+        <expectedscore>0.0000000</expectedscore>
+        <expectedpenalty>0.1000000</expectedpenalty>
+        <expectedanswernote>prt1-1-F</expectedanswernote>
+      </expected>
+    </qtest>
+  </question>
+</quiz>

@@ -1,0 +1,229 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<quiz>
+  <question type="stack">
+    <name>
+      <text>Finding the Standard matrix of a given linear transformation</text>
+    </name>
+    <questiontext format="moodle_auto_format">
+      <text><![CDATA[<p>Determine the standard matrix of the following linear transformation given below without reading the coefficients of \( x,y,z.\)</p>
+<p>\({@scalars@}={@matrix_1@}\)</p>
+<p>[[input:ans1]] [[validation:ans1]][[feedback:prt1]]</p>]]></text>
+    </questiontext>
+    <generalfeedback format="moodle_auto_format">
+      <text><![CDATA[<h3><b>Worked Solution</b></h3>
+<p>\({@scalars@}={@matrix_1@}\)</p>
+<p>\(\quad\quad\quad ={@ta_2@} \cdot {@scalars_1@} \)</p>
+<p> Therefore , \( {@ta_2@} \) is the standard matrix.</p>]]></text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.1000000</penalty>
+    <hidden>0</hidden>
+    <idnumber></idnumber>
+    <stackversion>
+      <text>2023060500</text>
+    </stackversion>
+    <questionvariables>
+      <text>coef_z:rand(5);
+coef_x:rand(5);
+coef_y:rand(4);
+eq_1:coef_x*x-coef_y*y-coef_z*z;
+eq_2:-coef_x*x+coef_y*y+coef_z*z;
+eq_3:coef_x*x+coef_y*y+coef_z*z;
+matrix_1:matrix([eq_1],[eq_2],[eq_3]);
+matrix:matrix([coef_x,-coef_y,-coef_z],[-coef_x,coef_y,coef_z],[coef_x,coef_y,coef_z]);
+scalars_1:matrix([x],[y],[z]);
+scalars:T(matrix([x],[y],[z]));
+ta_1:matrix.scalars;simp:false;
+ta_2:matrix;
+ta_3:transpose(ta_2);</text>
+    </questionvariables>
+    <specificfeedback format="html">
+      <text></text>
+    </specificfeedback>
+    <questionnote format="moodle_auto_format">
+      <text><![CDATA[<p>Determine the standard matrix of the following linear transformation given below without reading the coefficients of \( x,y,z.\)</p>
+<p>\({@scalars@}={@matrix_1@}={@ta_2@}\)</p>]]></text>
+    </questionnote>
+    <questiondescription format="moodle_auto_format">
+      <text><![CDATA[<p id="author">[Godfrey Wabwire]</p>
+<p id="concept">N/A</p>
+<p id="reviewer">Nixson Kiplagat</p>
+<p id="reviewer">Wastalas Motognon</p>
+<p id="description"> "
+This question involves determining the standard matrix of a linear transformation. The task is to find the matrix representation of the transformation without directly reading the coefficients of x,y, and z."</p>]]></text>
+    </questiondescription>
+    <questionsimplify>1</questionsimplify>
+    <assumepositive>0</assumepositive>
+    <assumereal>0</assumereal>
+    <prtcorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:green;"><i class="fa fa-check"></i></span> Correct answer, well done.]]></text>
+    </prtcorrect>
+    <prtpartiallycorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:orange;"><i class="fa fa-adjust"></i></span> Your answer is partially correct.]]></text>
+    </prtpartiallycorrect>
+    <prtincorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:red;"><i class="fa fa-times"></i></span> Incorrect answer.]]></text>
+    </prtincorrect>
+    <decimals>.</decimals>
+    <scientificnotation>*10</scientificnotation>
+    <multiplicationsign>dot</multiplicationsign>
+    <sqrtsign>1</sqrtsign>
+    <complexno>i</complexno>
+    <inversetrig>cos-1</inversetrig>
+    <logicsymbol>lang</logicsymbol>
+    <matrixparens>[</matrixparens>
+    <isbroken>0</isbroken>
+    <variantsselectionseed></variantsselectionseed>
+    <input>
+      <name>ans1</name>
+      <type>matrix</type>
+      <tans>ta_2</tans>
+      <boxsize>5</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <prt>
+      <name>prt1</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text>/*node 1:Checking for correct answer*/
+/*node 2:Inputting the matrix with variables x,y and z*/
+mistake_2:matrix_1;
+/*Node 3:Writing the matrix as a transpose*/
+mistake_3:ta_3;</text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>checks for correct answer</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans1</sans>
+        <tans>ta_2</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>1</falsenextnode>
+        <falseanswernote>prt1-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>1</name>
+        <description>Inputting the matrix with variables x,y and z</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans1</sans>
+        <tans>mistake_2</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>+</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-2-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p>The matrix should only include  numbers without the variables</p>]]></text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>2</falsenextnode>
+        <falseanswernote>prt1-2-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>2</name>
+        <description>Writing the matrix as a transpose</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans1</sans>
+        <tans>mistake_3</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>+</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-3-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p>The question requires you to simply write the matrix not it’s transpose </p>]]></text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt1-3-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <deployedseed>1569468064</deployedseed>
+    <deployedseed>1967795453</deployedseed>
+    <deployedseed>1897345562</deployedseed>
+    <deployedseed>2062552674</deployedseed>
+    <deployedseed>1397828911</deployedseed>
+    <deployedseed>965018996</deployedseed>
+    <deployedseed>2012946993</deployedseed>
+    <deployedseed>133085532</deployedseed>
+    <deployedseed>869876892</deployedseed>
+    <deployedseed>1369086573</deployedseed>
+    <deployedseed>436336197</deployedseed>
+    <deployedseed>149638470</deployedseed>
+    <deployedseed>352532099</deployedseed>
+    <deployedseed>1739113561</deployedseed>
+    <deployedseed>1159821952</deployedseed>
+    <deployedseed>1903972345</deployedseed>
+    <deployedseed>725679423</deployedseed>
+    <deployedseed>1033405700</deployedseed>
+    <deployedseed>1622780410</deployedseed>
+    <deployedseed>289253120</deployedseed>
+    <deployedseed>1136238370</deployedseed>
+    <deployedseed>1205139028</deployedseed>
+    <deployedseed>691423482</deployedseed>
+    <deployedseed>1247477</deployedseed>
+    <deployedseed>1631157145</deployedseed>
+    <deployedseed>651233998</deployedseed>
+    <deployedseed>1069510619</deployedseed>
+    <deployedseed>380539273</deployedseed>
+    <deployedseed>1917915852</deployedseed>
+    <deployedseed>174632827</deployedseed>
+    <deployedseed>743521393</deployedseed>
+    <qtest>
+      <testcase>1</testcase>
+      <description></description>
+      <testinput>
+        <name>ans1</name>
+        <value>ta_2</value>
+      </testinput>
+      <expected>
+        <name>prt1</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt1-1-T</expectedanswernote>
+      </expected>
+    </qtest>
+  </question>
+</quiz>

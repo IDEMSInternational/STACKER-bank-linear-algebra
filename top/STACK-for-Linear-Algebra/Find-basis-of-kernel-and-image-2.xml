@@ -1,0 +1,637 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<quiz>
+  <question type="stack">
+    <name>
+      <text>Find basis of kernel and image</text>
+    </name>
+    <questiontext format="plain_text">
+      <text><![CDATA[<p>[[lang code='en,other']]Let[[/lang]][[lang code='it']]Fate[[/lang]] \(A = {@A@}\).</p>
+
+[[lang code='en,other']](a) Find the dimension of \(\text{ker }A\) and give a basis.[[/lang]][[lang code='it']](a) Trova la dimensione di \(\text{ker }A\) e fornisci una base.[[/lang]]
+
+[[lang code='en,other']]Dimension[[/lang]][[lang code='it']]Dimensione[[/lang]]: [[input:ans_kernel_dim]][[validation:ans_kernel_dim]]
+
+<p>\(B_{\text{ker}} = \) [[input:ans_ker]] [[validation:ans_ker]] [[feedback:prt_ker]]</p>
+<p>[[lang code='en,other']]Note: Give your answer as a list of column vectors, e.g. <code>[c(1,2,3), c(2,3,4)]</code>.[[/lang]][[lang code='it']]Nota: Fornisci la tua risposta come un elenco di vettori colonna, ad esempio <code>[c(1,2,3), c(2,3,4)]</code>.[[/lang]]</p>
+
+[[lang code='en,other']](b) Find the dimension of \(\text{Im }A\) and give a basis.[[/lang]][[lang code='it']](b) Trovare la dimensione di \(\text{Im }A\) e fornire una base.[[/lang]]
+
+[[lang code='en,other']]Dimension[[/lang]][[lang code='it']]Dimensione[[/lang]]: [[input:ans_image_dim]][[validation:ans_image_dim]]
+
+<p>\(B_{\text{im}} = \) [[input:ans_im]] [[validation:ans_im]] [[feedback:prt_im]]</p>
+<p>[[lang code='en,other']]Note: Give your answer as a list of column vectors, e.g. <code>[c(1,2,3), c(2,3,4)]</code>.[[/lang]][[lang code='it']]Nota: Fornisci la tua risposta come un elenco di vettori colonna, ad esempio <code>[c(1,2,3), c(2,3,4)]</code>.[[/lang]]</p>
+
+<p>[[lang code='en,other']](c) True or False: \(\mathbb{R}^3\) is a direct sum of \(\text{ker }A\)  and \(\text{Im }A\)[[/lang]][[lang code='it']](c) Vero o falso: \(\mathbb{R}^3\) è una somma diretta di \(\text{ker }A\) e \(\text{Im }A\)[[/lang]] [[input:ans_tf]][[validation:ans_tf]] [[feedback:prt_tf]]<br>
+[[lang code='en,other']]This is because[[/lang]][[lang code='it']]Questo è perché;[[/lang]] [[input:ans_expl]][[validation:ans_expl]] [[feedback:prt_expl]]
+</p>]]></text>
+    </questiontext>
+    <generalfeedback format="plain_text">
+      <text><![CDATA[<p>[[lang code='en,other']]Let[[/lang]][[lang code='it']]Fate[[/lang]] \(A = {@A@}\).</p>
+
+<p>[[lang code='en,other']](a) Find the dimension of \(\text{ker }A\) and give a basis.[[/lang]][[lang code='it']](a) Trova la dimensione di \(\text{ker }A\) e fornisci una base.[[/lang]]</p>
+
+<p>[[lang code='en,other']]To find \(\text{ker }A\), we need to find the solution space of \(Ax=0\). [[/lang]][[lang code='it']]Per trovare il nucleo di \(A\), dobbiamo trovare lo spazio delle soluzioni di \(Ax=0\).[[/lang]]</p>
+
+<p>[[lang code='en,other']]Using row operations, we reduce {@A@} to {@rrefA@} and find[[/lang]][[lang code='it']]Utilizzando le operazioni sulle righe, riduciamo {@A@} a {@rrefA@} e troviamo[[/lang]]
+[[ if test="is(ker_dim=1)"]]
+[[lang code='en,other']]{@rrefA3@} as a basis vector of the solution space.[[/lang]][[lang code='it']]{@rrefA3@} come vettore base dello spazio soluzione.[[/lang]]
+[[ else ]]
+[[lang code='en,other']]{@rrefA2@} and {@rrefA3@} as basis vectors of the solution space.[[/lang]][[lang code='it']]{@rrefA2@} e {@rrefA3@} come vettori della base dello spazio soluzione.[[/lang]]
+[[/ if ]]
+[[lang code='en,other']]Thus the dimension of  \(\text{ker }A\) is {@ker_dim@}.[[/lang]][[lang code='it']]Quindi la dimensione di \(\text{ker }A\) è {@ker_dim@}.[[/lang]]</p>
+
+<p>[[lang code='en,other']](b) Find the dimension of \(\text{Im }A\) and give a basis.[[/lang]][[lang code='it']](b) Trovare la dimensione di \(\text{Im }A\) e fornire una base.[[/lang]]</p>
+
+<p>[[lang code='en,other']]To find \(\text{Im }A\), we need to determine the column space of \(A\). [[/lang]][[lang code='it']]Per trovare \(\text{Im }A\), dobbiamo determinare lo spazio delle colonne di \(A\).[[/lang]]
+[[ if test="is(im_dim=1)"]]
+[[lang code='en,other']]We observe that all column vectors are multiples of each other, and thus we can pick any non-zero column as the basis of the column space. Thus,[[/lang]][[lang code='it']]Osserviamo che tutti i vettori colonna sono multipli l'uno dell'altro, e quindi possiamo scegliere qualsiasi colonna diversa da zero come base dello spazio colonna. Pertanto,[[/lang]]
+[[ else ]]
+[[lang code='en,other']]We observe that the column vectors are linearly dependent, but they are not all multiples of each other. Thus we can pick any two linearly independent columns as the basis of the column space. Optionally, to get a nicer basis, we can rescale/recombine the vectors to get that [[/lang]][[lang code='it']]Osserviamo che i vettori colonna sono linearmente dipendenti, ma non sono tutti multipli l'uno dell'altro. Possiamo quindi scegliere due vettori colonna linearmente indipendenti come base dello spazio colonna. Opzionalmente, per ottenere una base più; ordinata, possiamo ridimensionare/ricombinare i vettori per ottenere ciò;.[[/lang]]
+[[/ if ]]
+[[lang code='en,other']]\(\text{Im }A\) is spanned by {@setify(im_basis)@} and its dimension is {@im_dim@}.[[/lang]][[lang code='it']]\(\text{Im }A\) è generato da {@setify(im_basis)@} e la sua dimensione è {@im_dim@}.[[/lang]]</p>
+
+<p>[[lang code='en,other']](c) True or False: \(\mathbb{R}^3\) is a direct sum of \(\text{ker }A\)  and \(\text{Im }A\)[[/lang]][[lang code='it']](c) Vero o falso: \(\mathbb{R}^3\) è una somma diretta di \(\text{ker }A\) e \(\text{Im }A\)[[/lang]]</p>
+
+<p>[[ if test="is_direct_sum"]][[lang code='en,other']]
+We observe that \(\text{ker }A \cap \text{Im }A = \emptyset\), because all three kernel/image basis vectors are linearly independent. We know from the kernel/image theorem that \(\text{dim}(\text{ker }A)+\text{dim}(\text{Im }A)=3\), and therefore we must also have \(\text{ker }A \cup \text{Im }A = \mathbb{R}^3\). Therefore \(\mathbb{R}^3\) is a direct sum of \(\text{ker }A\)  and \(\text{Im }A\). [[/lang]][[lang code='it']]Osserviamo che \(\text{ker }A \cap \text{Im }A = \emptyset\), perché; tutti e tre i vettori della base del nucleo/dell'immagine sono linearmente indipendenti. Sappiamo dal teorema del nucleo/dell'immagine che \(\text{dim}(\text{ker }A)+\text{dim}(\text{Im }A)=3\), e quindi dobbiamo avere anche \(\text{ker }A \cup \text{Im }A = \mathbb{R}^3\). Perciò; \(\mathbb{R}^3\) è somma diretta di \(\text{ker }A\)  e \(\text{Im }A\).[[/lang]]
+[[ else ]]
+[[ if test="is(im_dim=1)"]]
+[[lang code='en,other']]Because our basis vector of  \(\text{Im }A\) is a linear combination of the basis vectors of \(\text{ker }A\), [[/lang]][[lang code='it']]Poiché; il nostro vettore base di \(\text{Im }A\) è una combinazione lineare dei vettori base di \(\text{ker }A\),[[/lang]]
+[[ else ]]
+[[lang code='en,other']]Because our basis vector of \(\text{ker }A\) is a linear combination of the basis vectors of  \(\text{Im }A\), [[/lang]][[lang code='it']]Poiché; il nostro vettore base di \(\text{ker }A\) è una combinazione lineare dei vettori base di \(\text{Im }A\),[[/lang]]
+[[/ if ]]
+[[lang code='en,other']]we have that \(\text{ker }A \cap \text{Im }A \neq \emptyset\). Therefore \(\mathbb{R}^3\) cannot be a direct sum of \(\text{ker }A\)  and \(\text{Im }A\).[[/lang]][[lang code='it']]Abbiamo che \(\text{ker }A \cap \text{Im }A \neq \emptyset\). Dunque \(\mathbb{R}^3\) non può; essere una somma diretta di \(\text{ker }A\) e \(\text{Im }A\).[[/lang]]
+[[/ if ]]</p>]]></text>
+    </generalfeedback>
+    <defaultgrade>11.0000000</defaultgrade>
+    <penalty>0.1000000</penalty>
+    <hidden>0</hidden>
+    <idnumber></idnumber>
+    <stackversion>
+      <text>2024072400</text>
+    </stackversion>
+    <questionvariables>
+      <text><![CDATA[stack_include("https://raw.githubusercontent.com/IDEMSInternational/maximaSTACK/main/units/linearalgebra.mac");
+
+type: rand(4)+1;
+a: rand_with_prohib(-3, 3, [0]);
+b: rand_with_prohib(-3, 3, [0]);
+Js: [
+    matrix([0,0,0],[0,a,0],[0,0,b]), /*dim(kernel) = 1, ker+im = R3*/
+    matrix([0,1,0],[0,0,0],[0,0,b]), /*dim(kernel) = 1, ker+im != R3*/
+    matrix([0,0,0],[0,0,0],[0,0,b]), /*dim(kernel) = 2, ker+im = R3*/
+    matrix([0,0,0],[0,0,1],[0,0,0])  /*dim(kernel) = 2, ker+im != R3*/
+];
+J: Js[type];
+T: matrix([1,0,0],[rand([-1,1]), 1, 0], [rand([-2,-1,1,2]), rand([-1,1]), 1]).matrix([1, rand([-1,1]), rand([-1,1])],[0, 1, rand([-2,-1,1,2])], [0, 0, 1]);
+A: T.J.invert(T);
+rrefA: rref(A);
+rrefA2: col(rrefA, 2) - matrix([0], [1], [0]);
+rrefA3: col(rrefA, 3) - matrix([0], [0], [1]);
+e1: matrix([1],[0],[0]); e2: matrix([0],[1],[0]); e3: matrix([0],[0],[1]);
+Te1: T.e1; Te2: T.e2; Te3: T.e3;
+ATe1: A.T.e1; ATe2: A.T.e2; ATe3: A.T.e3;
+ker_basis: if type <= 2 then [T.e1] else [T.e1, T.e2];
+im_basis: if type <= 2 then [A.T.e2, A.T.e3] else [A.T.e3];
+ker_dim: length(ker_basis);
+im_dim: length(im_basis);
+is_direct_sum: oddp(type);
+ta_expl: [
+[1, false, "dim(ker A) + dim(Im A) < 3"],
+[3, false, "dim(ker A) + dim(Im A) > 3"],
+[4, is_direct_sum, "ker A ∩ Im A = {0}"],
+[5, is_direct_sum, "ker A + Im A = ℝ³"],
+[6, not is_direct_sum, "ker A ∩ Im A ≠ {0}"],
+[7, not is_direct_sum, "ker A + Im A ≠ ℝ³"]
+];
+
+validate_list_of_vecs(ex):= block(
+  if not(listp(ex)) then return("Your answer should be a list of column vectors")
+  else block(
+    set_ops: setify(map(safe_op,ex)),
+    if ev(emptyp(setdifference(set_ops,{"c","r","matrix"})),simp) then return("") else return("Your answer should be a list of column vectors")
+  )
+);]]></text>
+    </questionvariables>
+    <specificfeedback format="html">
+      <text></text>
+    </specificfeedback>
+    <questionnote format="moodle_auto_format">
+      <text>Matrix:{@A@}  
+Kernel: {@ker_basis@}
+Image: {@im_basis@}
+Is direct sum: {@is_direct_sum@}
+Type: {@type@}</text>
+    </questionnote>
+    <questiondescription format="html">
+      <text></text>
+    </questiondescription>
+    <questionsimplify>1</questionsimplify>
+    <assumepositive>0</assumepositive>
+    <assumereal>0</assumereal>
+    <prtcorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:green;"><i class="fa fa-check"></i></span> Correct answer, well done.]]></text>
+    </prtcorrect>
+    <prtpartiallycorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:orange;"><i class="fa fa-adjust"></i></span> Your answer is partially correct.]]></text>
+    </prtpartiallycorrect>
+    <prtincorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:red;"><i class="fa fa-times"></i></span> Incorrect answer.]]></text>
+    </prtincorrect>
+    <decimals>.</decimals>
+    <scientificnotation>*10</scientificnotation>
+    <multiplicationsign>none</multiplicationsign>
+    <sqrtsign>1</sqrtsign>
+    <complexno>i</complexno>
+    <inversetrig>cos-1</inversetrig>
+    <logicsymbol>lang</logicsymbol>
+    <matrixparens>[</matrixparens>
+    <isbroken>0</isbroken>
+    <variantsselectionseed></variantsselectionseed>
+    <input>
+      <name>ans_expl</name>
+      <type>dropdown</type>
+      <tans>ta_expl</tans>
+      <boxsize>15</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>0</mustverify>
+      <showvalidation>0</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans_im</name>
+      <type>algebraic</type>
+      <tans>im_basis</tans>
+      <boxsize>30</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>1</showvalidation>
+      <options>validator:validate_list_of_vecs,checkvars:3</options>
+    </input>
+    <input>
+      <name>ans_image_dim</name>
+      <type>algebraic</type>
+      <tans>im_dim</tans>
+      <boxsize>5</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>0</mustverify>
+      <showvalidation>0</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans_ker</name>
+      <type>algebraic</type>
+      <tans>ker_basis</tans>
+      <boxsize>30</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>1</showvalidation>
+      <options>validator:validate_list_of_vecs,checkvars:3</options>
+    </input>
+    <input>
+      <name>ans_kernel_dim</name>
+      <type>algebraic</type>
+      <tans>ker_dim</tans>
+      <boxsize>5</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>0</mustverify>
+      <showvalidation>0</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans_tf</name>
+      <type>boolean</type>
+      <tans>is_direct_sum</tans>
+      <boxsize>15</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>0</mustverify>
+      <showvalidation>0</showvalidation>
+      <options></options>
+    </input>
+    <prt>
+      <name>prt_expl</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text>is_correct: elementp(ans_expl, setify(mcq_correct(ta_expl)));</text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>is_correct</sans>
+        <tans>true</tans>
+        <testoptions></testoptions>
+        <quiet>1</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt_expl-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt_expl-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prt_im</name>
+      <value>4.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text>ans_im_mat: cols_to_matrix(ans_im);
+is_lin_independent: lin_indp(ans_im);
+is_same_subspace: subspace_equivp(im_basis, ans_im);</text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans_image_dim</sans>
+        <tans>im_dim</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>0.2</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>3</truenextnode>
+        <trueanswernote>prt_im-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>3</falsenextnode>
+        <falseanswernote>prt_im-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text>[[lang code='en,other']]Your image dimension is incorrect.[[/lang]][[lang code='it']]Le dimensioni della tua immagine sono sbagliate.[[/lang]]</text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>1</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>is_same_subspace</sans>
+        <tans>true</tans>
+        <testoptions></testoptions>
+        <quiet>1</quiet>
+        <truescoremode>+</truescoremode>
+        <truescore>0.6</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>2</truenextnode>
+        <trueanswernote>prt_im-2-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>2</falsenextnode>
+        <falseanswernote>prt_im-2-F</falseanswernote>
+        <falsefeedback format="html">
+          <text>[[lang code='en,other']]Your basis vectors do not span the image.[[/lang]][[lang code='it']]I tuoi vettori di base non spaziano sull'immagine.[[/lang]]</text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>2</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>is_lin_independent</sans>
+        <tans>true</tans>
+        <testoptions></testoptions>
+        <quiet>1</quiet>
+        <truescoremode>+</truescoremode>
+        <truescore>0.2</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt_im-3-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt_im-3-F</falseanswernote>
+        <falsefeedback format="html">
+          <text>[[lang code='en,other']]Your vectors are not linearly independent and thus cannot form a basis.[[/lang]][[lang code='it']]I tuoi vettori non sono linearmente indipendenti e quindi non possono formare una base.[[/lang]]</text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>3</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans_im_mat</sans>
+        <tans>matrix([null])</tans>
+        <testoptions></testoptions>
+        <quiet>1</quiet>
+        <truescoremode>+</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt_im-4-T</trueanswernote>
+        <truefeedback format="html">
+          <text>[[lang code='en,other']]Your answer is in an unexpected form.[[/lang]][[lang code='it']]La tua risposta è in una forma inaspettata.[[/lang]]</text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>1</falsenextnode>
+        <falseanswernote>prt_im-4-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prt_ker</name>
+      <value>4.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text>ans_ker_mat: cols_to_matrix(ans_ker);
+is_lin_independent: lin_indp(ans_ker);
+is_same_subspace: subspace_equivp(ker_basis, ans_ker);</text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans_kernel_dim</sans>
+        <tans>ker_dim</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>0.2</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>3</truenextnode>
+        <trueanswernote>prt_ker-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>3</falsenextnode>
+        <falseanswernote>prt_ker-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text>[[lang code='en,other']]Your kernel dimension is incorrect.[[/lang]][[lang code='it']]La dimensione del tuo nucleo è errata.[[/lang]]</text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>1</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>is_same_subspace</sans>
+        <tans>true</tans>
+        <testoptions></testoptions>
+        <quiet>1</quiet>
+        <truescoremode>+</truescoremode>
+        <truescore>0.6</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>2</truenextnode>
+        <trueanswernote>prt_ker-2-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>2</falsenextnode>
+        <falseanswernote>prt_ker-2-F</falseanswernote>
+        <falsefeedback format="html">
+          <text>[[lang code='en,other']]Your basis vectors do not span the kernel.[[/lang]][[lang code='it']]I vettori della base non generano lo spazio nucleo.[[/lang]]</text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>2</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>is_lin_independent</sans>
+        <tans>true</tans>
+        <testoptions></testoptions>
+        <quiet>1</quiet>
+        <truescoremode>+</truescoremode>
+        <truescore>0.2</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt_ker-3-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt_ker-3-F</falseanswernote>
+        <falsefeedback format="html">
+          <text>[[lang code='en,other']]Your vectors are not linearly independent and thus cannot form a basis.[[/lang]][[lang code='it']]I tuoi vettori non sono linearmente indipendenti e quindi non possono formare una base.[[/lang]]</text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>3</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans_ker_mat</sans>
+        <tans>matrix([null])</tans>
+        <testoptions></testoptions>
+        <quiet>1</quiet>
+        <truescoremode>+</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt_ker-4-T</trueanswernote>
+        <truefeedback format="html">
+          <text>[[lang code='en,other']]Your answer is in an unexpected form.[[/lang]][[lang code='it']]La tua risposta è in una forma inaspettata.[[/lang]]</text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>1</falsenextnode>
+        <falseanswernote>prt_ker-4-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prt_tf</name>
+      <value>2.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text></text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans_tf</sans>
+        <tans>is_direct_sum</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt_tf-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt_tf-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <deployedseed>45</deployedseed>
+    <deployedseed>2131186012</deployedseed>
+    <deployedseed>1198297708</deployedseed>
+    <deployedseed>505386390</deployedseed>
+    <deployedseed>1757249731</deployedseed>
+    <deployedseed>463422937</deployedseed>
+    <deployedseed>367091561</deployedseed>
+    <deployedseed>102632556</deployedseed>
+    <deployedseed>408857358</deployedseed>
+    <deployedseed>1925566006</deployedseed>
+    <deployedseed>1675881613</deployedseed>
+    <deployedseed>808728586</deployedseed>
+    <deployedseed>566318112</deployedseed>
+    <deployedseed>1735348518</deployedseed>
+    <deployedseed>2024284581</deployedseed>
+    <deployedseed>1712591038</deployedseed>
+    <deployedseed>1901674446</deployedseed>
+    <deployedseed>562414263</deployedseed>
+    <deployedseed>680741757</deployedseed>
+    <deployedseed>154382743</deployedseed>
+    <deployedseed>477404733</deployedseed>
+    <deployedseed>1273882274</deployedseed>
+    <deployedseed>1479958287</deployedseed>
+    <deployedseed>1125144465</deployedseed>
+    <deployedseed>1877589194</deployedseed>
+    <deployedseed>1715768885</deployedseed>
+    <deployedseed>1986894854</deployedseed>
+    <deployedseed>2065215287</deployedseed>
+    <deployedseed>927665720</deployedseed>
+    <deployedseed>418440770</deployedseed>
+    <deployedseed>1900173753</deployedseed>
+    <qtest>
+      <testcase>1</testcase>
+      <description>Test case assuming the teacher's input gets full marks.</description>
+      <testinput>
+        <name>ans_expl</name>
+        <value>first(mcq_correct(ta_expl))</value>
+      </testinput>
+      <testinput>
+        <name>ans_im</name>
+        <value>im_basis</value>
+      </testinput>
+      <testinput>
+        <name>ans_image_dim</name>
+        <value>im_dim</value>
+      </testinput>
+      <testinput>
+        <name>ans_ker</name>
+        <value>ker_basis</value>
+      </testinput>
+      <testinput>
+        <name>ans_kernel_dim</name>
+        <value>ker_dim</value>
+      </testinput>
+      <testinput>
+        <name>ans_tf</name>
+        <value>is_direct_sum</value>
+      </testinput>
+      <expected>
+        <name>prt_expl</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt_expl-1-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt_im</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt_im-3-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt_ker</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt_ker-3-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt_tf</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt_tf-1-T</expectedanswernote>
+      </expected>
+    </qtest>
+    <tags>
+      <tag><text>units</text>
+</tag>
+    </tags>
+  </question>
+</quiz>

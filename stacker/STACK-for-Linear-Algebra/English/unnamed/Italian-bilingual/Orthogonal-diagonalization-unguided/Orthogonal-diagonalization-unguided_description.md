@@ -1,0 +1,9 @@
+GOAL: The student writes the matrix of a map on R^3, decides whether it is an isomorphism and self-adjoint, and finds an orthonormal eigenbasis (English and Italian).
+DESCRIPTION: f(x,y,z) is given as a column of linear expressions. (a) Its matrix A (3x3 box). (b) True/false: f is an isomorphism. (c) True/false: f is self-adjoint. (d) An orthonormal basis b1, b2, b3 that diagonalizes f (three 3x1 boxes, sqrt allowed).
+STRUCTURE: Everything is shown at once, with independent trees.
+RANDOMIZATION: `lambda_1` is drawn from -4..-2, `lambda_2` = `lambda_1` + 1..3 and `lambda_3` = `lambda_2` + 1..3, so 0 is an eigenvalue in some variants. `C` has ±1 entries and is orthonormalized by the library, and A = Q·D·Q^T. `ta_tfiso` is true exactly when no eigenvalue is 0, and `ta_tfsadj` is always true.
+ANSWER TESTS: A: algebraic equivalence. True/false: the keyed value. Basis: linearly independent, orthogonal, normalized, and Q^T·A·Q diagonal for full marks. Any orthonormal eigenbasis in any order and with any signs is accepted.
+FEEDBACK: "not linearly independent", "not orthogonal" and "not normalized" each end the tree at 0; "do not diagonalize"; 0.5 if the vectors diagonalize A when used as rows. Penalty 0.1. The worked solution gives det A, the characteristic polynomial, the eigenvalues and the eigenbasis.
+KEYWORDS: matrix of a linear map in the canonical basis; isomorphism and nonzero determinant; self-adjoint map and symmetric matrix; characteristic polynomial; eigenvectors of a symmetric matrix are orthogonal; normalization; orthonormal basis, orthogonal diagonalization, self-adjoint, symmetric matrix, isomorphism, determinant, orthonormal basis, eigenvectors, spectral theorem, linear map R3, bilingual Italian
+
+<!-- written from the question by Claude Opus, 2026-11-29; edit it and the build keeps your text -->

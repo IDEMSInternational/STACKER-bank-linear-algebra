@@ -1,0 +1,510 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<quiz>
+  <question type="stack">
+    <name>
+      <text>Angle and orthogonality between vectors - Example 4.8</text>
+    </name>
+    <questiontext format="moodle_auto_format">
+      <text><![CDATA[<p>Given that the vector space matrices of size  \(2\) by \(2\), \(M_{22}\), have an inner product defined by 
+\(〈A,B〉=tr〈B^T \cdot A〉\) where \(tr\) is trace.</p>
+<p>Determine whether or not the matrices \(A={@A@}\) and \(B={@B@}\) are orthogonal with respect to each other using the following steps.</p>
+<p>Step 1: Compute \(B^T\) and \(B^T \cdot A\)</p>
+<p>\(B^T=\)[[input:ans1]] [[validation:ans1]][[feedback:prt1]]</p>
+<p>\(B^T \cdot A=\)[[input:ans2]] [[validation:ans2]][[feedback:prt2]]</p>
+<p>Step 2: Compute \(〈A, B〉\)  </p>
+<p>\(〈A, B〉=\)[[input:ans3]] [[validation:ans3]][[feedback:prt3]]</p>
+<p>Step 3: From step 2, we can conclude that \(A\) and \(B\) are  [[input:ans4]] [[validation:ans4]][[feedback:prt4]] </p>]]></text>
+    </questiontext>
+    <generalfeedback format="moodle_auto_format">
+      <text><![CDATA[<h3>Worked Solution</h3>
+<p>Recall that the inner product is defined by \(〈A,B〉\)\(=tr\)(\(B^T \cdot A\)). We can rewrite this as;</p>
+<p>\(〈A,B〉\)\(=tr(B^T \cdot A)\) \(= tr \left [{@B@}^{T} \cdot {@A@}\right ]\)</p>  
+<p> \(\quad\quad= tr \left [{@B_trans@} \cdot {@A@}\right ]\) (tansposing)</p>
+ <p> \(\quad\quad={@ta1@}\) (Multiplying the two matrices)</p>
+<p>Since the trace of a matrix is the addition of leading diagonal entries, therefore we will have;</p>
+<p>\({@ta1@}={@ta1[1,1]@}+{@ta1[2,2]@}={@tr@}\). </p>
+[[ if test='tr=0' ]]
+<p>Hence, \(A\) and \(B\) are orthogonal since the inner product  \( 〈A,B〉\) is equal to zero.</p> 
+
+[[ else ]]
+
+<p>Hence, \(A\) and \(B\) are not orthogonal since the inner product  \( 〈A,B〉\) is not equal to zero.</p> 
+
+[[/ if ]]]]></text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.1000000</penalty>
+    <hidden>0</hidden>
+    <idnumber></idnumber>
+    <stackversion>
+      <text>2023060500</text>
+    </stackversion>
+    <questionvariables>
+      <text><![CDATA[A:matrix([rand([-1,1]),rand_with_step(-5,5,1)],[rand_with_step(-7,5,1),rand_with_step(-5,5,1)]);/*Matrix B*/
+B:rand(matrix([3,4],[5,4]));/*matrix A*/
+orthog: rand([true, false]); /*indicates whether we want the matrices to be orthogonal. If it's 'false', we may still have an orthogonal matrix though.*/
+B[1,1]: if orthog then -(B[1,2]*A[1,2]+B[2,1]*A[2,1]+B[2,2]*A[2,2])/A[1,1] else B[1,1];
+B_trans:transpose(B);/*B transpose*/
+ta1:B_trans.A;/*matrix A multiplied by Btranspose */
+tr:ta1[1,1]+ta1[2,2];/*trace*/
+is_orthogonal: if tr=0 then true else false;
+ta4_2: [["orthogonal", is_orthogonal],["not orthogonal", not is_orthogonal]];
+
+
+/*possible mistakes*/
+A_trans:transpose(A);/*B transpose*/
+ta2:A_trans.B;/*matrix B multiplied by Atranspose */
+tt_1:ta2[1,1]+ta2[2,2];/*trace*/]]></text>
+    </questionvariables>
+    <specificfeedback format="html">
+      <text></text>
+    </specificfeedback>
+    <questionnote format="moodle_auto_format">
+      <text><![CDATA[<p>Given that the vector space matrices of size  \(2\) by \(2\), \(M_{22}\), have an inner product defined by 
+\(〈A,B〉=tr〈B^T \cdot A〉\) where \(tr\) is trace.</p>
+<p>Step 1: Compute \(B^T\) and \(B^T \cdot A\)</p>
+<p>\(B^T={@B_trans@}\)</p>
+<p>\(B^T \cdot A={@ta1@}\)</p>
+<p>Step 2: Compute \(〈A, B〉\)  </p>
+<p>\(〈A, B〉={@tr@}\)</p>
+<p>Step 3: From step 2, we can conclude that \(A\) and \(B\) are  \({@mcq_correct(ta4_2)[1]@}\) </p>]]></text>
+    </questionnote>
+    <questiondescription format="moodle_auto_format">
+      <text><![CDATA[<p id="author">Mary Sayuni<p>
+<p id="concept"></p>
+<p id="reviewer">Godfrey Wabwire </p>
+<p id="reviewer">Georg Osang</p>
+<p id="description">This question asks students to  find the orthogonality of vector space matrices of size  \(2\) by \(2\), \(M_{22}\), have an inner product defined by \(〈A,B〉=tr〈B^T \cdot A〉\) where \(tr\) is trace, \(A={@A@}\) and \(B={@B@}\) are orthogonal with respect to each other using given steps.</p>]]></text>
+    </questiondescription>
+    <questionsimplify>1</questionsimplify>
+    <assumepositive>0</assumepositive>
+    <assumereal>0</assumereal>
+    <prtcorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:green;"><i class="fa fa-check"></i></span> Correct answer, well done.]]></text>
+    </prtcorrect>
+    <prtpartiallycorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:orange;"><i class="fa fa-adjust"></i></span> Your answer is partially correct.]]></text>
+    </prtpartiallycorrect>
+    <prtincorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:red;"><i class="fa fa-times"></i></span> Incorrect answer.]]></text>
+    </prtincorrect>
+    <decimals>.</decimals>
+    <scientificnotation>*10</scientificnotation>
+    <multiplicationsign>dot</multiplicationsign>
+    <sqrtsign>1</sqrtsign>
+    <complexno>i</complexno>
+    <inversetrig>cos-1</inversetrig>
+    <logicsymbol>lang</logicsymbol>
+    <matrixparens>[</matrixparens>
+    <isbroken>0</isbroken>
+    <variantsselectionseed></variantsselectionseed>
+    <input>
+      <name>ans1</name>
+      <type>matrix</type>
+      <tans>B_trans</tans>
+      <boxsize>15</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans2</name>
+      <type>matrix</type>
+      <tans>ta1</tans>
+      <boxsize>15</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans3</name>
+      <type>numerical</type>
+      <tans>tr</tans>
+      <boxsize>15</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans4</name>
+      <type>dropdown</type>
+      <tans>ta4_2</tans>
+      <boxsize>15</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>0</mustverify>
+      <showvalidation>0</showvalidation>
+      <options></options>
+    </input>
+    <prt>
+      <name>prt1</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text>/*Node 1 checks for correct answer*/
+/*Node 2: mistake:Finding the transpose of matrix A instead of B*/
+mistake_2:A_trans;</text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>checks for the correct answer B_transpose</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans1</sans>
+        <tans>B_trans</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>1</falsenextnode>
+        <falseanswernote>prt1-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>1</name>
+        <description>checkc if A is transposed instead of B</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans1</sans>
+        <tans>A_trans</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>+</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-2-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p>You have calculated the transpose of matrix of \(A\) instead of \(B\). Remember the first question requires you to find \(B^{T}\)</p>]]></text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt1-2-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prt2</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text>/*Node 1 checks for correct answer*/
+/*Node 2: mistake:Finding the transpose of A instead of B and then multiplying it with matrix B inorder to find the trace.*/
+mistake_2:ta2;</text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>Checks for the correct answer ta1</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans2</sans>
+        <tans>ta1</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt2-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>1</falsenextnode>
+        <falseanswernote>prt2-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>1</name>
+        <description>checks  for the second mistake</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans2</sans>
+        <tans>mistake_2</tans>
+        <testoptions></testoptions>
+        <quiet>1</quiet>
+        <truescoremode>+</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt2-2-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p>You seem to have find the transpose of \(A\) which should not be the case. Inorder to find the trace, you need to find the transpose of \(B\) then multiply with the matrix \(A\) and proceed by adding the leading diagonal entries.</p>]]></text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt2-2-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prt3</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text>/*Node 1 checks for correct answer*/
+/*Node 2: mistake:You have computed the trace correctly but your answer for step 1 was incorrect.*/
+mistake_2:ans2[1,1]+ans2[2,2];</text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>checks for the corrrect answer tr</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans3</sans>
+        <tans>tr</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt3-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>1</falsenextnode>
+        <falseanswernote>prt3-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>1</name>
+        <description>checks for the first mistake in this prt</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans3</sans>
+        <tans>mistake_2</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>+</truescoremode>
+        <truescore>0.5</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt3-2-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p>You have computed the trace correctly but your answer for step 1 was incorrect.</p>]]></text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt3-2-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prt4</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text><![CDATA[is_orthogonal_student: if ans3=0 then "orthogonal" else "not orthogonal";]]></text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>checks for the correct option</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans4</sans>
+        <tans>mcq_correct(ta4_2)[1]</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt4-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>1</falsenextnode>
+        <falseanswernote>prt4-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>1</name>
+        <description>checks if an3=0 and the corresponding correct option</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans4</sans>
+        <tans>is_orthogonal_student</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>+</truescoremode>
+        <truescore>0.5</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt4-2-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p>Based on your answer in step 2 you made a correct choice but your answer for step 2 was incorrect.</p>]]></text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt4-2-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <deployedseed>749668978</deployedseed>
+    <deployedseed>1943559099</deployedseed>
+    <deployedseed>1586104636</deployedseed>
+    <deployedseed>1545150082</deployedseed>
+    <deployedseed>1777535131</deployedseed>
+    <deployedseed>920970041</deployedseed>
+    <deployedseed>87515295</deployedseed>
+    <deployedseed>1009396064</deployedseed>
+    <deployedseed>1553832415</deployedseed>
+    <deployedseed>426529503</deployedseed>
+    <deployedseed>205487100</deployedseed>
+    <deployedseed>562246199</deployedseed>
+    <deployedseed>225712603</deployedseed>
+    <deployedseed>672811763</deployedseed>
+    <deployedseed>510983530</deployedseed>
+    <deployedseed>522414113</deployedseed>
+    <deployedseed>800294619</deployedseed>
+    <deployedseed>961609395</deployedseed>
+    <deployedseed>5424920</deployedseed>
+    <deployedseed>939054006</deployedseed>
+    <deployedseed>1486313062</deployedseed>
+    <deployedseed>959600278</deployedseed>
+    <deployedseed>871296166</deployedseed>
+    <deployedseed>1549219135</deployedseed>
+    <deployedseed>1202275085</deployedseed>
+    <deployedseed>358436688</deployedseed>
+    <deployedseed>1863676362</deployedseed>
+    <deployedseed>1809469988</deployedseed>
+    <deployedseed>1256348522</deployedseed>
+    <deployedseed>1743110673</deployedseed>
+    <deployedseed>629241939</deployedseed>
+    <deployedseed>867219498</deployedseed>
+    <deployedseed>1772504684</deployedseed>
+    <deployedseed>1548237955</deployedseed>
+    <deployedseed>1424549688</deployedseed>
+    <deployedseed>1354966122</deployedseed>
+    <deployedseed>2059382936</deployedseed>
+    <deployedseed>915916945</deployedseed>
+    <deployedseed>541230871</deployedseed>
+    <deployedseed>2014057993</deployedseed>
+    <deployedseed>73980291</deployedseed>
+    <deployedseed>282087470</deployedseed>
+    <deployedseed>661368458</deployedseed>
+    <deployedseed>1021339902</deployedseed>
+    <deployedseed>1250031387</deployedseed>
+    <deployedseed>1562458597</deployedseed>
+    <deployedseed>1097272783</deployedseed>
+    <deployedseed>1126772315</deployedseed>
+    <deployedseed>1753013155</deployedseed>
+    <deployedseed>658545158</deployedseed>
+    <qtest>
+      <testcase>1</testcase>
+      <description></description>
+      <testinput>
+        <name>ans1</name>
+        <value>B_trans</value>
+      </testinput>
+      <testinput>
+        <name>ans2</name>
+        <value>ta1</value>
+      </testinput>
+      <testinput>
+        <name>ans3</name>
+        <value>tr</value>
+      </testinput>
+      <testinput>
+        <name>ans4</name>
+        <value>first(mcq_correct(ta4_2))</value>
+      </testinput>
+      <expected>
+        <name>prt1</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt1-1-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt2</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt2-1-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt3</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt3-1-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt4</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt4-1-T</expectedanswernote>
+      </expected>
+    </qtest>
+  </question>
+</quiz>

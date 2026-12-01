@@ -1,0 +1,750 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<quiz>
+  <question type="stack">
+    <name>
+      <text>Finding the orthornomal basis of a matrix</text>
+    </name>
+    <questiontext format="moodle_auto_format">
+      <text><![CDATA[<p>Suppose we have a matrix \(A={@A@}\)</p>
+<br>(a) Find the <b>rref</b> of \(A=\)[[input:ans1]]
+<p>[[validation:ans1]] [[feedback:prt1]]</p>
+<p>(b) Find the rank of \(A=\) [[input:ans2]] [[validation:ans2]] [[feedback:prt2]]</p>
+<p>(c) Find the dimension of the nullspace of \(A=\)  [[input:ans3]] [[validation:ans3]] [[feedback:prt3]]</p>
+<br>(d) Find an orthonormal basis of the null space of \(A=\) [[input:ans4]]
+<p>[[validation:ans4]][[feedback:prt4]]</p>
+<p>(e) The dimension of the row space \(=\) [[input:ans5]] [[validation:ans5]] [[feedback:prt5]]</p>
+<p>(f) Find an orthonormal basis of the row space of \(A\)</p>
+<b>\(= \left\{\begin{matrix}\\ \\ \\ \\ \\ \end{matrix}\right.\)[[input:ans6]]\(,\) [[input:ans7]] \(\left.\begin{matrix}\\ \\ \\ \\ \\ \end{matrix}\right\}\)</b> 
+<p>[[validation:ans6]] [[feedback:prt6]] [[validation:ans7]]</p>]]></text>
+    </questiontext>
+    <generalfeedback format="moodle_auto_format">
+      <text><![CDATA[<p><b>Worked Solution</b></p>
+<p>(a) The <b>rref</b> of \(A={@ta1@}\)</p>
+<p>(b) Find the rank of \(A\)</p>
+<p>The rank of a matrix \(A\) is the number of nonzero rows in a reduced row echelon matrix.
+Since A is in echelon form and it has two nonzero rows,</p>
+<p>the rank is \({@ta2@}\)</p>
+<p>(c) Find the dimension of the nullspace of \(A\)</p>
+<p>We can actually find the nullity directly from the rref matrix. We can see that the first and second columns are pivot columns, and the other one column is a free column, with free variables. Because there is only one free variable.</p>
+<p>For an \(m × n\) matrix of real numbers such that \(\text{rank (A) = r}\), the rank-nullity theorem says that</p>
+<p>\(\text{rank(A) + dim(N(A)) = n}\)</p>
+<p>In this case, the given matrix \(A\) is a \(2 × 3\) matrix, then \(n = 3\), and \(\text{rank(A)}=2\). So,</p>
+<p>\(\text{dim(N(A)) = n - rank(A)}\)</p>
+<p>\(=3-2\)</p>
+<p>\(={@ta3@}\)</p>
+<p>(d) Find an orthonormal basis of the null space of \(A\)</p>
+<p>We find a basis of null space of \(A\)</p>
+<p>The null space consists of the solutions of \(Ax=0\) .</p>
+<p>Since we have the reduced row echelon form of in <b>part (a)</b>, the solutions \(x={@solutionx@}\) satisfy \(x_1={@x_1@}\) and \(x_2=0\),</p>
+<p>hence the general solution is \(x={@general_solution@}=x_3{@soln_null@}\)</p>
+<p>Therefore, the set \( \begin{Bmatrix} {@soln_null@}  \end{Bmatrix}\) is a basis of the null space of \(A\)    </p>
+<p>Since the length of the basis vector is \( \sqrt{{@a@}^{2}+{@b@}^{2}+{@c@}^{2}}={@norm_null@} \neq 1\), is not an orthonormal basis.</p>
+<p><b>Thus, we divide the vector by its length and obtain an orthonormal basis</b></p>
+<p>Orthonormal basis of the null space of \(A\) is  \({@ta4@}\).</p>
+<p>(e) The dimension of the row space. </p>
+<p>The dimension of the row space of \(A\) is the number of leading <b>1's in rref(A)</b>. Which is \({@ta5@}\)</p>
+</p>
+<p>(f) Find an orthonormal basis of the row space of A.</p>
+<p>By the row space method, the nonzero rows in reduced row echelon form a basis of the row space of \(A\). Thus \( \begin{Bmatrix} {@soln_row1@},{@soln_row2@}  \end{Bmatrix}\) is a basis of the row space of \(A \).</p>
+<p>Since the dot (inner) product of these two vectors is \(0\) , they are <b>orthogonal</b>. </p>
+<p>The length of the vectors is {@norm_row1@}  and {@norm_row2@} , respectively. </p>
+<p>Hence an orthonormal basis of the row space of \(A\) is \( \begin{Bmatrix} {@ta6@},{@ta7@} \end{Bmatrix}\) </p>]]></text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.1000000</penalty>
+    <hidden>0</hidden>
+    <idnumber></idnumber>
+    <stackversion>
+      <text>2023060500</text>
+    </stackversion>
+    <questionvariables>
+      <text>rref: matrix([1, 0, rand(5)+1],[0,1,0]);  /*rref of A*/
+A1: (rand(5)+1)*row(rref, 1)-(rand(3)+1)*row(rref, 2);
+A3: (rand(3)+1)*row(rref, 2); /*A1 and A3 are guaranteed linearly independent*/
+A: append(A1, A3);/*question*/
+rank_A:rank(A); /*rank of A*/
+nullity_A:nullity(A); /*dimension of the nullspace:Dim(N(A))=nullity(A) */
+soln_null: matrix([-rref[1,3]],[-rref[2,3]],[1]); /*the general solution*/
+norm_null:sqrt(soln_null.soln_null); 
+normalization_null:soln_null/norm_null; /*orthonormal basis*/
+dimension_rowspace:rank_A; /* number of leading 1's in rref(A)*/
+soln_row1:transpose(row(rref,1)); /*the nonzero rows in reduced row echelon*/
+soln_row2:transpose(row(rref,2));
+norm_row1:sqrt(soln_row1.soln_row1); /*Scalar product to obtain the norm:normalization*/
+norm_row2:sqrt(soln_row2.soln_row2);
+solutionx:matrix([x_1],[x_2],[x_3]);
+solutions:matrix([x_3],[x_2],[x_3]);
+general_solution:soln_null*solutions;
+a:row(soln_null,1)[1][1];b:row(soln_null,2)[1][1];c:row(soln_null,3)[1][1];
+x_1:row(general_solution,1)[1][1];
+/*Model answers*/
+ta1:rref;
+ta2:rank_A;
+ta3:nullity_A;
+ta4:normalization_null;
+ta5:dimension_rowspace;
+ta6:soln_row1/norm_row1;
+ta7:soln_row2/norm_row2;</text>
+    </questionvariables>
+    <specificfeedback format="html">
+      <text></text>
+    </specificfeedback>
+    <questionnote format="moodle_auto_format">
+      <text><![CDATA[<p>\(A={@A@}\)</p>
+<p>(a) The <b>rref</b> of \(A={@ta1@}\)</p>
+<p>the rank of A is \({@ta2@}\)</p>]]></text>
+    </questionnote>
+    <questiondescription format="moodle_auto_format">
+      <text></text>
+    </questiondescription>
+    <questionsimplify>1</questionsimplify>
+    <assumepositive>0</assumepositive>
+    <assumereal>0</assumereal>
+    <prtcorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:green;"><i class="fa fa-check"></i></span> Correct answer, well done.]]></text>
+    </prtcorrect>
+    <prtpartiallycorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:orange;"><i class="fa fa-adjust"></i></span> Your answer is partially correct.]]></text>
+    </prtpartiallycorrect>
+    <prtincorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:red;"><i class="fa fa-times"></i></span> Incorrect answer.]]></text>
+    </prtincorrect>
+    <decimals>.</decimals>
+    <scientificnotation>*10</scientificnotation>
+    <multiplicationsign>dot</multiplicationsign>
+    <sqrtsign>1</sqrtsign>
+    <complexno>i</complexno>
+    <inversetrig>cos-1</inversetrig>
+    <logicsymbol>lang</logicsymbol>
+    <matrixparens>[</matrixparens>
+    <isbroken>0</isbroken>
+    <variantsselectionseed></variantsselectionseed>
+    <input>
+      <name>ans1</name>
+      <type>matrix</type>
+      <tans>ta1</tans>
+      <boxsize>5</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans2</name>
+      <type>algebraic</type>
+      <tans>ta2</tans>
+      <boxsize>5</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans3</name>
+      <type>algebraic</type>
+      <tans>ta3</tans>
+      <boxsize>5</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans4</name>
+      <type>matrix</type>
+      <tans>ta4</tans>
+      <boxsize>5</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans5</name>
+      <type>algebraic</type>
+      <tans>ta5</tans>
+      <boxsize>5</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans6</name>
+      <type>matrix</type>
+      <tans>ta6</tans>
+      <boxsize>3</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans7</name>
+      <type>matrix</type>
+      <tans>ta7</tans>
+      <boxsize>3</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <prt>
+      <name>prt1</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text>/*node 1 checks for the correct answer*/
+/*node 2 mistake: Computing the echelon form of A*/
+mistake_2:echelon(A);</text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans1</sans>
+        <tans>ta1</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>1</falsenextnode>
+        <falseanswernote>prt1-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>1</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans1</sans>
+        <tans>mistake_2</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>+</truescoremode>
+        <truescore>0.5</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-2-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p>You seem to have computed the echelon form. Instead you need to compute the <b>rref</b> of \(A\)</p>]]></text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt1-2-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prt2</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text>/*node 1 checks for the correct answer*/
+/*node 2 mistake:Forgetting to divide the vector with its norm*/
+mistake_2:nullity_A;</text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans2</sans>
+        <tans>ta2</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt2-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>1</falsenextnode>
+        <falseanswernote>prt2-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>1</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans2</sans>
+        <tans>mistake_2</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>+</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt2-2-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p>You seem to have computed the nullity of \(A\). Here you are supposed to compute the rank.</p>]]></text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt2-2-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prt3</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text></text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans3</sans>
+        <tans>ta3</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt3-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt3-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prt4</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text>/*node 1 checks for the correct answer*/
+/*node 2 mistake:Forgetting to divide the vector with its norm*/
+mistake_2:soln_null;</text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans4</sans>
+        <tans>ta4</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt4-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>1</falsenextnode>
+        <falseanswernote>prt4-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>1</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans4</sans>
+        <tans>mistake_2</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>+</truescoremode>
+        <truescore>0.5</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt4-2-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p>You forgot to divide the vector with its norm, recall that we should divide the vector by its length and obtain an orthonormal basis.</p>]]></text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt4-2-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prt5</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text></text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans5</sans>
+        <tans>ta5</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt5-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt5-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prt6</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text>null_vec:matrix([0],[0],[0]);
+m: append(transpose(ans6), transpose(ans7));
+rnk: rank(m); /*in the row space*/
+are_orthogonal: if ans6.ans7=0 then true else false; /*both orthogonal*/
+is_normalized1: if ans6.ans6=1 then true else false; 
+is_normalized2: if ans7.ans7=1 then true else false;
+/*node 2 mistake:Forgetting to divide the vector with its norm*/
+mistake_2:if norm_row1=1 then true else false; /*not normalized*/
+mistake_3:if norm_row2=1 then true else false;/*not normalized*/
+is_in_rowspace1: is(rank(append(A, transpose(ans6))) = 2);
+is_in_rowspace2: is(rank(append(A, transpose(ans7))) = 2);</text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>rnk</sans>
+        <tans>2</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>0.1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>1</truenextnode>
+        <trueanswernote>prt6-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>1</falsenextnode>
+        <falseanswernote>prt6-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text>Your vectors are not linearly independent.</text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>1</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>is_normalized1</sans>
+        <tans>true</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>+</truescoremode>
+        <truescore>0.1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>2</truenextnode>
+        <trueanswernote>prt6-2-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>2</falsenextnode>
+        <falseanswernote>prt6-2-F</falseanswernote>
+        <falsefeedback format="html">
+          <text>Your first vector is not normalized.</text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>2</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>is_normalized2</sans>
+        <tans>true</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>+</truescoremode>
+        <truescore>0.1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>3</truenextnode>
+        <trueanswernote>prt6-3-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>3</falsenextnode>
+        <falseanswernote>prt6-3-F</falseanswernote>
+        <falsefeedback format="html">
+          <text>Your second vector is not normalized.</text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>3</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>are_orthogonal</sans>
+        <tans>true</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>+</truescoremode>
+        <truescore>0.3</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>4</truenextnode>
+        <trueanswernote>prt6-4-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>4</falsenextnode>
+        <falseanswernote>prt6-4-F</falseanswernote>
+        <falsefeedback format="html">
+          <text>Your vectors are not orthogonal.</text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>4</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>is_in_rowspace1</sans>
+        <tans>true</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>+</truescoremode>
+        <truescore>0.2</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>5</truenextnode>
+        <trueanswernote>prt6-5-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>5</falsenextnode>
+        <falseanswernote>prt6-5-F</falseanswernote>
+        <falsefeedback format="html">
+          <text>Your first vector is not in the rowspace.</text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>5</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>is_in_rowspace2</sans>
+        <tans>true</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>+</truescoremode>
+        <truescore>0.2</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt6-6-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt6-6-F</falseanswernote>
+        <falsefeedback format="html">
+          <text>Your second vector is not in the rowspace.</text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <deployedseed>1727326401</deployedseed>
+    <deployedseed>529583076</deployedseed>
+    <deployedseed>1862607143</deployedseed>
+    <deployedseed>506547942</deployedseed>
+    <deployedseed>212885552</deployedseed>
+    <deployedseed>498744512</deployedseed>
+    <deployedseed>381180701</deployedseed>
+    <deployedseed>552367765</deployedseed>
+    <deployedseed>1384845133</deployedseed>
+    <deployedseed>1193115187</deployedseed>
+    <deployedseed>485053167</deployedseed>
+    <deployedseed>1130702403</deployedseed>
+    <deployedseed>2120524683</deployedseed>
+    <deployedseed>826105883</deployedseed>
+    <deployedseed>482775971</deployedseed>
+    <deployedseed>362595159</deployedseed>
+    <deployedseed>1547865192</deployedseed>
+    <deployedseed>1081115012</deployedseed>
+    <deployedseed>680250190</deployedseed>
+    <deployedseed>192952604</deployedseed>
+    <deployedseed>1242286667</deployedseed>
+    <deployedseed>1437931285</deployedseed>
+    <deployedseed>1713367970</deployedseed>
+    <deployedseed>1019931789</deployedseed>
+    <deployedseed>1498300186</deployedseed>
+    <deployedseed>852790512</deployedseed>
+    <deployedseed>1150337134</deployedseed>
+    <deployedseed>1430292838</deployedseed>
+    <deployedseed>2054167047</deployedseed>
+    <deployedseed>1628414313</deployedseed>
+    <deployedseed>1568225166</deployedseed>
+    <deployedseed>1727777569</deployedseed>
+    <deployedseed>1794966946</deployedseed>
+    <deployedseed>1040360870</deployedseed>
+    <deployedseed>1492671738</deployedseed>
+    <deployedseed>399012152</deployedseed>
+    <deployedseed>1728972498</deployedseed>
+    <deployedseed>1120122910</deployedseed>
+    <deployedseed>1747571796</deployedseed>
+    <deployedseed>1566258692</deployedseed>
+    <deployedseed>48086624</deployedseed>
+    <deployedseed>1480832231</deployedseed>
+    <deployedseed>128841619</deployedseed>
+    <deployedseed>1700682923</deployedseed>
+    <deployedseed>2016247398</deployedseed>
+    <deployedseed>2099334208</deployedseed>
+    <deployedseed>592721477</deployedseed>
+    <deployedseed>928462952</deployedseed>
+    <deployedseed>1688840609</deployedseed>
+    <deployedseed>1439496362</deployedseed>
+    <deployedseed>144028818</deployedseed>
+    <deployedseed>1868239440</deployedseed>
+    <deployedseed>2918736</deployedseed>
+    <deployedseed>720227402</deployedseed>
+    <deployedseed>1628382179</deployedseed>
+    <deployedseed>1815233701</deployedseed>
+    <deployedseed>1338999957</deployedseed>
+    <deployedseed>904945857</deployedseed>
+    <deployedseed>974249610</deployedseed>
+    <deployedseed>2086635349</deployedseed>
+    <deployedseed>1273330738</deployedseed>
+    <deployedseed>235359429</deployedseed>
+    <deployedseed>924016617</deployedseed>
+    <deployedseed>889533980</deployedseed>
+    <deployedseed>1702876357</deployedseed>
+    <deployedseed>2048764593</deployedseed>
+    <deployedseed>281143919</deployedseed>
+    <deployedseed>112688465</deployedseed>
+    <deployedseed>947650302</deployedseed>
+    <deployedseed>983213560</deployedseed>
+    <deployedseed>1713861059</deployedseed>
+    <deployedseed>1606277002</deployedseed>
+    <deployedseed>1661697206</deployedseed>
+    <deployedseed>567534903</deployedseed>
+    <deployedseed>1817312117</deployedseed>
+    <deployedseed>1446567781</deployedseed>
+    <deployedseed>401942964</deployedseed>
+    <deployedseed>1026417122</deployedseed>
+    <deployedseed>1613754796</deployedseed>
+    <deployedseed>2097246512</deployedseed>
+    <deployedseed>1501206370</deployedseed>
+  </question>
+</quiz>

@@ -1,0 +1,9 @@
+GOAL: The student diagonalizes a 2x2 matrix with two distinct eigenvalues step by step and uses it to compute a power of the matrix, then answers three comprehension items.
+DESCRIPTION: Given A (2x2), the student enters the characteristic equation in lambda, the eigenvalues lambda_1 < lambda_2 with an eigenvector for each (2x1 matrices), a dropdown conclusion ("diagonalizable"), D and D^n, the diagonalizing C, the product C^-1 A C, a dropdown "the same", and A^n. Then a true/false item on the definition of diagonalizable (shown as D = C^-1 A C or D = C A C) and two completion dropdowns.
+STRUCTURE: All parts are shown together, each with its own tree. C is checked against the student's D, and C^-1 A C against the student's C.
+RANDOMIZATION: lambda_1 is in -3..1 and lambda_2 = lambda_1+6..10. C is a random invertible integer 2x2, n is in 2..6, the dropdowns are shuffled, and `question10` picks the true (odd) or false (even) definition statement.
+ANSWER TESTS: Eigenvalues are exact. The characteristic equation is compared by algebraic equivalence with det(A - lambda I) = 0. D needs {lambda_1, lambda_2} on the diagonal in either order, with zeros off it. C earns 1 if invertible and inverse(C) A C equals the student's D. C^-1 A C must equal inverse(ans7) A ans7. D^n and A^n are exact.
+FEEDBACK: Swapped eigenvalues get a message and 0. The entry-by-entry power `A^power` in the last box scores 0 with a message about "direct multiplication". There are messages for a non-invertible C and a wrong transformation. The worked solution covers every step.
+KEYWORDS: characteristic equation; eigenvalues and eigenvectors; criteria for diagonalizability; similar matrices; diagonalizing matrix; powers of diagonal matrices, diagonalization, eigenvalues, eigenvectors, characteristic equation, similar matrix, diagonalizing matrix, matrix power, 2x2 matrix
+
+<!-- written from the question by Claude Opus, 2026-11-29; edit it and the build keeps your text -->

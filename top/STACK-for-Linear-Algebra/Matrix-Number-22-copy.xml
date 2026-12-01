@@ -1,0 +1,316 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<quiz>
+  <question type="stack">
+    <name>
+      <text>Matrix-Number 22 (copy)</text>
+    </name>
+    <questiontext format="moodle_auto_format">
+      <text><![CDATA[<p>Let \(A\) be the matrix</p>
+\[A={@M2@}\]
+<p>Find a set of vectors, \(S\), so that the null space of the matrix \(A\) is the span of \(S\), that is, \(\text{span}(S)=\mathcal{N}(A)\).</p>
+
+<b>\(\quad \quad  S = \) \(\left\{\begin{matrix}
+\\ \\ \\ \\ \\ \\ \end{matrix}\right.\)[[input:ans6]]\(,\) [[input:ans7]]\(\left.\begin{matrix}\\ \\ \\ \\ \\ \\ \end{matrix}\right\}\)[[validation:ans6]] [[validation:ans7]]</b>
+[[feedback:prt6]]]]></text>
+    </questiontext>
+    <generalfeedback format="moodle_auto_format">
+      <text><![CDATA[<p>Worked Solution</p>
+<p>Let A be the matrix \(A={@M2@}\)</p>
+<p>We proceed as follows:</p>
+<p><b>Step 1:</b> Find the row reduction echelon form of the matrix \(A\).</p>
+<p>Let us denote this <b>r.r.e.f</b> as matrix \(R\).</p> 
+<b>\(R ={@ta_1@}\)</b>
+<p><b>Step 2:</b> Solve the homogeneous systems of linear equations: 
+</p>
+<p> \(\quad \quad {@ta_1@}.{@scalars@}={@scalars_0@}\)</p>
+<p>\( \quad \quad w ={@ta_2@}\)</p>
+<p>\(\quad \quad  x ={@ta_3@} \)</p>
+<p><b>Step 3:</b> Write the inputs \(w,x,y,z\) such that</p>
+<b> \({@scalars@}= y \cdot {@ta_1a@}+ z \cdot {@ta_2a@} \)</b>
+<p><b>Step 4:</b> Deduce the set S which is a null space of matrix \(A\).</p>
+<b>\(\quad \quad  S = \) \(\left\{\begin{matrix}
+\\ \\ \\ \\ \\ \end{matrix}\right.\) \({@ta_1a@} , {@ta_2a@} \)\(\left.\begin{matrix}\\ \\ \\ \\ \\ \end{matrix}\right\}\)</b>]]></text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.1000000</penalty>
+    <hidden>0</hidden>
+    <idnumber></idnumber>
+    <stackversion>
+      <text>2022071300</text>
+    </stackversion>
+    <questionvariables>
+      <text>rref: matrix([1, 0, rand(5)+1, rand(5)+1], [0, 1, rand(5)+1, rand(5)+1], [0,0,0,0]);
+A1: (rand(5)+1)*row(rref, 1)-(rand(3)+1)*row(rref, 2);
+A3: (rand(3)+1)*row(rref, 1); /*A1 and A3 are guaranteed linearly independent*/
+A2: (rand(5)+1)*A3-(rand(3)+1)*A1;
+M2: append(A1, A2, A3);/*question*/
+ta_1a: matrix([-rref[1,3]],[-rref[2,3]],[1],[0]);
+ta_2a: matrix([-rref[1,4]],[-rref[2,4]],[0],[1]);
+scalars:matrix([w],[x],[y],[z]);
+scalars_0:0*matrix([w],[x],[y],[z]);
+solving_system:rref.scalars;
+row_1:first(row(solving_system,1)[1]); aa:rhs(solve(row_1,w)[1]); /*Soln for w*/
+row_2:first(row(solving_system,2)[1]); bb:rhs(solve(row_2,x)[1]); /*Soln for x*/
+
+/*Model answers*/
+ta_1:rref;
+ta_2:aa;
+ta_3:bb;</text>
+    </questionvariables>
+    <specificfeedback format="html">
+      <text></text>
+    </specificfeedback>
+    <questionnote format="moodle_auto_format">
+      <text>{@M2@}</text>
+    </questionnote>
+    <questiondescription format="moodle_auto_format">
+      <text></text>
+    </questiondescription>
+    <questionsimplify>1</questionsimplify>
+    <assumepositive>0</assumepositive>
+    <assumereal>0</assumereal>
+    <prtcorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:green;"><i class="fa fa-check"></i></span> Correct answer, well done.]]></text>
+    </prtcorrect>
+    <prtpartiallycorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:orange;"><i class="fa fa-adjust"></i></span> Your answer is partially correct.]]></text>
+    </prtpartiallycorrect>
+    <prtincorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:red;"><i class="fa fa-times"></i></span> Incorrect answer.]]></text>
+    </prtincorrect>
+    <decimals>.</decimals>
+    <scientificnotation>*10</scientificnotation>
+    <multiplicationsign>dot</multiplicationsign>
+    <sqrtsign>1</sqrtsign>
+    <complexno>i</complexno>
+    <inversetrig>cos-1</inversetrig>
+    <logicsymbol>lang</logicsymbol>
+    <matrixparens>[</matrixparens>
+    <isbroken>0</isbroken>
+    <variantsselectionseed></variantsselectionseed>
+    <input>
+      <name>ans6</name>
+      <type>matrix</type>
+      <tans>ta_1a</tans>
+      <boxsize>3</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>0</mustverify>
+      <showvalidation>0</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans7</name>
+      <type>matrix</type>
+      <tans>ta_2a</tans>
+      <boxsize>3</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>0</mustverify>
+      <showvalidation>0</showvalidation>
+      <options></options>
+    </input>
+    <prt>
+      <name>prt6</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text>null_vec:matrix([0],[0],[0]);
+m: append(transpose(ans6), transpose(ans7));
+rnk: rank(m);
+is_good1: if M2.ans6=null_vec then true else false;
+is_good2: if M2.ans7=null_vec then true else false;</text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>rnk</sans>
+        <tans>2</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>1</truenextnode>
+        <trueanswernote>prt6-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt6-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text>Your two vectors are not linearly independent</text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>1</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>is_good1</sans>
+        <tans>true</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>+</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>2</truenextnode>
+        <trueanswernote>prt6-2-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt6-2-F</falseanswernote>
+        <falsefeedback format="html">
+          <text>Your first vector is not in the nullspace.</text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>2</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>is_good2</sans>
+        <tans>true</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>+</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt6-3-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt6-3-F</falseanswernote>
+        <falsefeedback format="html">
+          <text>Your second vector is not in the nullspace</text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <deployedseed>915876798</deployedseed>
+    <deployedseed>623929481</deployedseed>
+    <deployedseed>2059501141</deployedseed>
+    <deployedseed>1841347039</deployedseed>
+    <deployedseed>1100074144</deployedseed>
+    <deployedseed>261532827</deployedseed>
+    <deployedseed>192637891</deployedseed>
+    <deployedseed>2086643110</deployedseed>
+    <deployedseed>368477188</deployedseed>
+    <deployedseed>71404770</deployedseed>
+    <deployedseed>793385079</deployedseed>
+    <deployedseed>447634674</deployedseed>
+    <deployedseed>899375474</deployedseed>
+    <deployedseed>1222175376</deployedseed>
+    <deployedseed>1492944016</deployedseed>
+    <deployedseed>1155321994</deployedseed>
+    <deployedseed>1891553531</deployedseed>
+    <deployedseed>1748700203</deployedseed>
+    <deployedseed>283669284</deployedseed>
+    <deployedseed>294088659</deployedseed>
+    <deployedseed>2094337325</deployedseed>
+    <deployedseed>511946664</deployedseed>
+    <deployedseed>1022970308</deployedseed>
+    <deployedseed>1186153910</deployedseed>
+    <deployedseed>710845211</deployedseed>
+    <deployedseed>119334622</deployedseed>
+    <deployedseed>375002901</deployedseed>
+    <deployedseed>1579827928</deployedseed>
+    <deployedseed>1991922698</deployedseed>
+    <deployedseed>499472409</deployedseed>
+    <deployedseed>1341465930</deployedseed>
+    <deployedseed>11691931</deployedseed>
+    <deployedseed>1946612707</deployedseed>
+    <deployedseed>1936417907</deployedseed>
+    <deployedseed>78209505</deployedseed>
+    <deployedseed>342859479</deployedseed>
+    <deployedseed>1736332504</deployedseed>
+    <deployedseed>796515827</deployedseed>
+    <deployedseed>1032081323</deployedseed>
+    <deployedseed>1258681780</deployedseed>
+    <deployedseed>494844645</deployedseed>
+    <deployedseed>297090719</deployedseed>
+    <deployedseed>1299177135</deployedseed>
+    <deployedseed>1820819987</deployedseed>
+    <deployedseed>1159714219</deployedseed>
+    <deployedseed>1810458042</deployedseed>
+    <deployedseed>2013199185</deployedseed>
+    <deployedseed>594610612</deployedseed>
+    <deployedseed>607540952</deployedseed>
+    <deployedseed>608879813</deployedseed>
+    <deployedseed>2109568771</deployedseed>
+    <deployedseed>767460237</deployedseed>
+    <deployedseed>655948360</deployedseed>
+    <deployedseed>878126494</deployedseed>
+    <deployedseed>1740312352</deployedseed>
+    <deployedseed>1008616234</deployedseed>
+    <deployedseed>709818498</deployedseed>
+    <deployedseed>937586312</deployedseed>
+    <deployedseed>165920616</deployedseed>
+    <deployedseed>2092716310</deployedseed>
+    <deployedseed>1333501645</deployedseed>
+    <deployedseed>412178761</deployedseed>
+    <deployedseed>818189040</deployedseed>
+    <deployedseed>599315375</deployedseed>
+    <deployedseed>1686501532</deployedseed>
+    <deployedseed>460085265</deployedseed>
+    <deployedseed>123568955</deployedseed>
+    <deployedseed>1206501885</deployedseed>
+    <deployedseed>1541524339</deployedseed>
+    <deployedseed>1976258281</deployedseed>
+    <deployedseed>1703966391</deployedseed>
+    <deployedseed>1981320520</deployedseed>
+    <deployedseed>1095691001</deployedseed>
+    <deployedseed>2063669939</deployedseed>
+    <deployedseed>1001383088</deployedseed>
+    <deployedseed>1195294919</deployedseed>
+    <deployedseed>765426440</deployedseed>
+    <deployedseed>370769789</deployedseed>
+    <deployedseed>59821368</deployedseed>
+    <deployedseed>1600296763</deployedseed>
+    <deployedseed>1969271410</deployedseed>
+    <deployedseed>92258609</deployedseed>
+    <deployedseed>1503216912</deployedseed>
+    <deployedseed>1094250547</deployedseed>
+    <deployedseed>1345438442</deployedseed>
+    <deployedseed>757433897</deployedseed>
+    <deployedseed>909678899</deployedseed>
+    <deployedseed>1937306483</deployedseed>
+    <deployedseed>1650739821</deployedseed>
+    <deployedseed>935080634</deployedseed>
+    <deployedseed>1879878371</deployedseed>
+    <deployedseed>1517555384</deployedseed>
+    <deployedseed>986431120</deployedseed>
+    <deployedseed>915752340</deployedseed>
+    <deployedseed>442004589</deployedseed>
+    <deployedseed>1766570449</deployedseed>
+    <deployedseed>1840553207</deployedseed>
+    <deployedseed>1366186286</deployedseed>
+    <deployedseed>726286407</deployedseed>
+    <deployedseed>704715484</deployedseed>
+  </question>
+</quiz>

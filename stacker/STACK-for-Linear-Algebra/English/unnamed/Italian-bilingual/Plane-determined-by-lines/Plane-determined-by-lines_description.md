@@ -1,0 +1,9 @@
+GOAL: The student classifies two lines in space, decides whether a unique plane contains both, and gives that plane by a point and two spanning vectors (English and Italian).
+DESCRIPTION: Lines r and s are given parametrically (parameters t and τ). (a) A radio button for their relation: identical / parallel but not identical / intersecting in a unique point / skew. (b) A radio: K does not exist / exists and is unique / exists but is not unique. (c) Spanning vectors w1, w2 and a base point P of K (three 3x1 boxes).
+STRUCTURE: Everything is shown at once, and the three parts are marked independently.
+RANDOMIZATION: `M` is a product of unit triangular matrices with entries -3..3 and ±1, and its columns give the directions. `P` has entries -1..2. `case_n` is 2 (parallel) or 3 (intersecting); identical and skew are offered but never drawn, so (b) is always "exists and is unique".
+ANSWER TESTS: Radios: the keyed option. (c): w1, w2 independent and spanning the direction space of K (any pair), and P satisfying K's Cartesian equation (any point of K).
+FEEDBACK: 0.7 for the spanning vectors and 0.3 for the point. Dependent vectors skip straight to the point check. Messages: "not linearly independent", "do not span K", "P not in K". Penalty 0. The worked solution explains the case, the choice of spanning vectors and the Cartesian equation.
+KEYWORDS: parametric equations of a line; direction vectors; linear dependence; parallel, intersecting and skew lines; plane through two lines; parametric form of a plane, lines in space, parallel lines, intersecting lines, skew lines, plane containing two lines, parametric equations, direction vector, spanning vectors, affine space, bilingual Italian
+
+<!-- written from the question by Claude Opus, 2026-11-29; edit it and the build keeps your text -->

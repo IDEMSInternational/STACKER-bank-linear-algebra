@@ -1,0 +1,260 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<quiz>
+  <question type="stack">
+    <name>
+      <text>Orthogonality-Example 6</text>
+    </name>
+    <questiontext format="moodle_auto_format">
+      <text><![CDATA[<p>Orthogonally diagonalize the following symmetric matrix \(A\)</p>
+<p>\({@A@}\)</p>
+<p>a) Give a matrix \(D\) that is a diagonalization of \(A\)</p>
+<p>[[input:ans1]] [[validation:ans1]] [[feedback:prt1]] </p>
+<p>b) Give an orthogonal matrix \(C\) such that \(D=C^T.A.C\) </p>
+<p>[[input:ans2]] [[validation:ans2]] [[feedback:prt2]] </p>]]></text>
+    </questiontext>
+    <generalfeedback format="moodle_auto_format">
+      <text><![CDATA[<p>Worked solution</p>
+<p>The eigen values and corresponding eigenspaces of this matrix are as follows</p>
+<p>\(\lambda _1={@lambda_1@},v_1=\left \{ s
+{@eigenspaces1@}: s \in \mathbb{R} \right \}; \lambda _2={@lambda_2@}, v_2=\left \{ s
+{@eigenspaces2@}: s \in \mathbb{R} \right \}\)</p>
+<p>Since \(A\) is symmetric we know that it can be diagonalizable to give</p>
+<p>\(D={@D@}\)</p>
+<p>Let us determine the transformation.The eigenspaces \(v_1\) and  \(v_2\) are, as is to be expected, orthogonal. Use a unit vector in each eigenspace as columns of an orthogonal matrix \(C\). We get </p>
+<p>\(C={@C_normalized@}\)</p>
+<p>The orthogonal transformation that leads to \(D\) is </p>
+<p>\(C^T.A.C={@C_normalized@} \cdot {@A@} \cdot {@transpose(C_normalized)@}\) \(={@D@}\)</p>
+<p>The orthogonal matrix \(C\) is \({@C_normalized@}\) </p>]]></text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.1000000</penalty>
+    <hidden>0</hidden>
+    <idnumber></idnumber>
+    <stackversion>
+      <text>2022071300</text>
+    </stackversion>
+    <questionvariables>
+      <text>/*Defining the question*/
+lambda_1:rand(4)+1;
+lambda_2:lambda_1+rand(5)+3;
+D:matrix([lambda_1,0],[0,lambda_2]); /*diagonal matrix D that is similar to A*/
+C: matrix([rand(3)-3,rand(3)-2],[rand(3)+1,rand(3)+1]);
+while determinant(C) = 0 do C: matrix([rand(3)-3,rand(3)-2],[rand(3)+1,rand(3)+1]);
+C;
+/*Prepare Gram-Schmidt process*/
+proj(u, v) := v.u/(u.u)*u;
+u_1: col(C,1);
+v_2: col(C,2);
+/*orthogonalize*/
+u_2: v_2 - proj(u_1, v_2);
+/*normalize*/
+u_1: u_1/sqrt(u_1.u_1);
+u_2: u_2/sqrt(u_2.u_2);
+C_normalized:addcol(u_1,u_2);
+ A: C_normalized.D.transpose(C_normalized);
+ta1:D;
+ta2:C_normalized;
+C_trans:transpose(C_normalized);
+C_normalized.A.transpose(C_normalized);
+is(D=C_normalized.A.transpose(C_normalized));
+/*eigen spaces*/
+identity_matrix:matrix([lambda_2,0],[0,lambda_2]);
+eigen_space:identity_matrix-A;
+eigenspaces1:col(eigen_space,1);
+eigenspaces2:col(eigen_space,2);</text>
+    </questionvariables>
+    <specificfeedback format="html">
+      <text></text>
+    </specificfeedback>
+    <questionnote format="moodle_auto_format">
+      <text><![CDATA[<p>Orthogonally diagonalize the following symmetric matrix \(A\)</p>
+<p>\({@A@}\)</p>]]></text>
+    </questionnote>
+    <questiondescription format="moodle_auto_format">
+      <text></text>
+    </questiondescription>
+    <questionsimplify>1</questionsimplify>
+    <assumepositive>0</assumepositive>
+    <assumereal>0</assumereal>
+    <prtcorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:green;"><i class="fa fa-check"></i></span> Correct answer, well done.]]></text>
+    </prtcorrect>
+    <prtpartiallycorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:orange;"><i class="fa fa-adjust"></i></span> Your answer is partially correct.]]></text>
+    </prtpartiallycorrect>
+    <prtincorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:red;"><i class="fa fa-times"></i></span> Incorrect answer.]]></text>
+    </prtincorrect>
+    <decimals>.</decimals>
+    <scientificnotation>*10</scientificnotation>
+    <multiplicationsign>dot</multiplicationsign>
+    <sqrtsign>1</sqrtsign>
+    <complexno>i</complexno>
+    <inversetrig>cos-1</inversetrig>
+    <logicsymbol>lang</logicsymbol>
+    <matrixparens>[</matrixparens>
+    <isbroken>0</isbroken>
+    <variantsselectionseed></variantsselectionseed>
+    <input>
+      <name>ans1</name>
+      <type>matrix</type>
+      <tans>ta1</tans>
+      <boxsize>5</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans2</name>
+      <type>matrix</type>
+      <tans>ta2</tans>
+      <boxsize>5</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <prt>
+      <name>prt1</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text>has_the_right_diagonal: is({ans1[1,1],ans1[2,2]}= {lambda_1,lambda_2});
+
+is_diagonal: is(ans1[1,2]=0 and ans1[2,1]=0);</text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>has_the_right_diagonal</sans>
+        <tans>true</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>1</truenextnode>
+        <trueanswernote>prt1-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt1-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>1</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>is_diagonal</sans>
+        <tans>true</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>+</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-2-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt1-2-F</falseanswernote>
+        <falsefeedback format="html">
+          <text><![CDATA[<p>The other  diagonal entries are not correct</p>]]></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prt2</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text>are_orthogonal: if col(ans2,1).col(ans2,2)=0 then true else false; /*both orthogonal*/</text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>are_orthogonal</sans>
+        <tans>true</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt2-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt2-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text><![CDATA[<p>Your answer is not orthogonal </p>]]></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <deployedseed>1742947024</deployedseed>
+    <deployedseed>656493896</deployedseed>
+    <deployedseed>310329489</deployedseed>
+    <deployedseed>963097237</deployedseed>
+    <deployedseed>381696048</deployedseed>
+    <deployedseed>2030918492</deployedseed>
+    <qtest>
+      <testcase>1</testcase>
+      <description></description>
+      <testinput>
+        <name>ans1</name>
+        <value>ta1</value>
+      </testinput>
+      <testinput>
+        <name>ans2</name>
+        <value>ta2</value>
+      </testinput>
+      <expected>
+        <name>prt1</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt1-2-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt2</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt2-1-T</expectedanswernote>
+      </expected>
+    </qtest>
+  </question>
+</quiz>

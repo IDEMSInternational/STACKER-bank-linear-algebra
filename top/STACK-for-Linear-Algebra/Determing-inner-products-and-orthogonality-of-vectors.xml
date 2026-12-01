@@ -1,0 +1,310 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<quiz>
+  <question type="stack">
+    <name>
+      <text>Determing inner products and orthogonality of vectors</text>
+    </name>
+    <questiontext format="moodle_auto_format">
+      <text><![CDATA[<p>Consider the vectors \(p={@p@}\) and \(q={@q@}\) in the vectorspace of polynomials.</p>
+<p>a) Find \(〈p,q〉\) [[input:ans1]] [[validation:ans1]][[feedback:prt1]]</p>
+<p>b) \(p\) and \(q\) are orthogonal? [[input:ans2]] [[validation:ans2]][[feedback:prt2]]</p>
+<p>c) Why? [[input:ans3]] [[validation:ans3]][[feedback:prt3]]]]></text>
+    </questiontext>
+    <generalfeedback format="moodle_auto_format">
+      <text><![CDATA[<p><h3>Worked solution</h3></p>
+<p>For \(p={@p@}\) and \(q={@q@}\), we have;</p>
+<p>\(\langle p,q \rangle\)\(=\langle{@p@},{@q@}\rangle\)</p>
+<p>\(\quad\quad=\langle({@coef_sp@}) \cdot x^{2}+({@coef_xp@}) \cdot x+{@constant_p@}, ({@coef_sq@}) \cdot x^{2}+({@coef_xq@}) \cdot x+{@constant_q@}\rangle \) [Expanding the functions]</p>
+<p>\(\quad\quad={@coef_sp@} \cdot ({@coef_sq@})+{@coef_xp@} \cdot ({@coef_xq@})+{@constant_p@} \cdot ({@constant_q@})\) [multiplying the coefficient of \(p\) and \(q\) with their respective degree of polynomials]</p>
+<p>\(\quad\quad={@ta@}\).</p> 
+
+[[ if test='ta=0' ]]
+<p>Therefore the vector \( 〈p,q〉\) is orthogonal since the inner product is equal to zero</p> 
+
+[[ else ]]
+
+
+<p>Therefore the vector \( 〈p,q〉\) is not orthogonal since the inner product is not equal to zero</p> 
+
+[[/ if ]]]]></text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.1000000</penalty>
+    <hidden>0</hidden>
+    <idnumber></idnumber>
+    <stackversion>
+      <text>2023060500</text>
+    </stackversion>
+    <questionvariables>
+      <text><![CDATA[coef_sp :-1*rand(3)+1; /*coefficient for x^2 for vector p*/
+coef_sq :rand(4)+1; /*coefficient for x^2 for vector q*/
+coef_xp:rand(3)+1; /*coefficient for x for vector p*/
+coef_xq:rand(2)+1;/*coefficient for x for vector q*/
+constant_p:rand(2)+1;/*value of the constant in  p */
+constant_q:rand([1,-1]);/*value of the constant in  q*/
+want_orthogonal:rand([true,false]);
+constant_p: if want_orthogonal =true then -(coef_xp*coef_xq+coef_sp*coef_sq)/constant_q else constant_p;
+p:coef_sp *x^2+coef_xp*x+constant_p;	/*vector p*/
+q:coef_sq *x^2+coef_xq*x+constant_q;  /*vector q*/ 
+/*model answers*/
+ta:(coef_sp*coef_sq)+(coef_xp*coef_xq)+(constant_p*constant_q);
+is_orthogonal: if ta=0 then true else false;
+ta_2:[["Because the inner product is 0",is_orthogonal],["Because the inner product is not 0",not is_orthogonal],["None of the above",false]];]]></text>
+    </questionvariables>
+    <specificfeedback format="html">
+      <text></text>
+    </specificfeedback>
+    <questionnote format="moodle_auto_format">
+      <text><![CDATA[<p>\(p = {@p@}, q = {@q@}\)</p><p> inner product: {@ta@}</p>]]></text>
+    </questionnote>
+    <questiondescription format="moodle_auto_format">
+      <text><![CDATA[<p id="author">Emmaculate Odhiambo</p>
+<p id="concept"></p>
+<p id="reviewer">Godfrey Wabwire </p>
+<p id="reviewer">Georg Osang</p>
+<p id="description">Given two vectors \(p\) and \(q\), need to find their inner product and determine whether they are orthogonal or not giving reasons.</p>]]></text>
+    </questiondescription>
+    <questionsimplify>1</questionsimplify>
+    <assumepositive>0</assumepositive>
+    <assumereal>0</assumereal>
+    <prtcorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:green;"><i class="fa fa-check"></i></span> Correct answer, well done.]]></text>
+    </prtcorrect>
+    <prtpartiallycorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:orange;"><i class="fa fa-adjust"></i></span> Your answer is partially correct.]]></text>
+    </prtpartiallycorrect>
+    <prtincorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:red;"><i class="fa fa-times"></i></span> Incorrect answer.]]></text>
+    </prtincorrect>
+    <decimals>.</decimals>
+    <scientificnotation>*10</scientificnotation>
+    <multiplicationsign>dot</multiplicationsign>
+    <sqrtsign>1</sqrtsign>
+    <complexno>i</complexno>
+    <inversetrig>cos-1</inversetrig>
+    <logicsymbol>lang</logicsymbol>
+    <matrixparens>[</matrixparens>
+    <isbroken>0</isbroken>
+    <variantsselectionseed></variantsselectionseed>
+    <input>
+      <name>ans1</name>
+      <type>algebraic</type>
+      <tans>ta</tans>
+      <boxsize>5</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans2</name>
+      <type>boolean</type>
+      <tans>is_orthogonal</tans>
+      <boxsize>15</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>0</mustverify>
+      <showvalidation>0</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans3</name>
+      <type>radio</type>
+      <tans>ta_2</tans>
+      <boxsize>15</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>0</mustverify>
+      <showvalidation>0</showvalidation>
+      <options>nonotanswered</options>
+    </input>
+    <prt>
+      <name>prt1</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text></text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>Checks for correct answer</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans1</sans>
+        <tans>ta</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt1-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prt2</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text></text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>Checks for correct answer</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans2</sans>
+        <tans>is_orthogonal</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt2-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt2-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prt3</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text></text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>Checks for correct answer</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans3</sans>
+        <tans>mcq_correct(ta_2)[1]</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt3-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt3-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <deployedseed>263467598</deployedseed>
+    <deployedseed>99715821</deployedseed>
+    <deployedseed>2005171885</deployedseed>
+    <deployedseed>2084176698</deployedseed>
+    <deployedseed>1977583055</deployedseed>
+    <deployedseed>1859203561</deployedseed>
+    <deployedseed>1776179107</deployedseed>
+    <deployedseed>2061190875</deployedseed>
+    <deployedseed>1795383905</deployedseed>
+    <deployedseed>986304947</deployedseed>
+    <deployedseed>90997133</deployedseed>
+    <deployedseed>532806991</deployedseed>
+    <deployedseed>1852743758</deployedseed>
+    <deployedseed>104433</deployedseed>
+    <deployedseed>2120785682</deployedseed>
+    <deployedseed>366636335</deployedseed>
+    <deployedseed>15271313</deployedseed>
+    <deployedseed>559938279</deployedseed>
+    <deployedseed>786596466</deployedseed>
+    <deployedseed>249529313</deployedseed>
+    <deployedseed>289061833</deployedseed>
+    <deployedseed>1271700147</deployedseed>
+    <deployedseed>585667598</deployedseed>
+    <deployedseed>1403621109</deployedseed>
+    <deployedseed>1204087342</deployedseed>
+    <deployedseed>1568634150</deployedseed>
+    <deployedseed>1284565776</deployedseed>
+    <deployedseed>944735313</deployedseed>
+    <deployedseed>1054226387</deployedseed>
+    <deployedseed>921041948</deployedseed>
+    <qtest>
+      <testcase>1</testcase>
+      <description>Test case assuming the teacher's input gets full marks.</description>
+      <testinput>
+        <name>ans1</name>
+        <value>ta</value>
+      </testinput>
+      <testinput>
+        <name>ans2</name>
+        <value>is_orthogonal</value>
+      </testinput>
+      <testinput>
+        <name>ans3</name>
+        <value>first(mcq_correct(ta_2))</value>
+      </testinput>
+      <expected>
+        <name>prt1</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt1-1-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt2</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt2-1-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt3</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt3-1-T</expectedanswernote>
+      </expected>
+    </qtest>
+  </question>
+</quiz>

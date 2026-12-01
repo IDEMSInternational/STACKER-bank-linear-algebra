@@ -1,0 +1,269 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<quiz>
+  <question type="stack">
+    <name>
+      <text>Vector Operations: Scalar Multiplication and Addition</text>
+    </name>
+    <questiontext format="html">
+      <text><![CDATA[<p>Find:</p>
+<br> \(\quad {@a@}{@u@} + {@b@}{@v@}=\) [[input:ans1]] [[validation:ans1]]
+<p>[[feedback:prt1]]</p>]]></text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text><![CDATA[<h3>Worked Solution</h3>
+<p>To find the result of the expression \( {@a@}{@u@} + {@b@}{@v@},\) we need to perform scalar multiplication and then add the corresponding components. </p>
+<p>\[ {@a@}{@u@} + {@b@}{@v@} = {@a*u@}+{@b*v@} = {@ta@}\].</p>]]></text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.1000000</penalty>
+    <hidden>0</hidden>
+    <idnumber></idnumber>
+    <stackversion>
+      <text>2023060500</text>
+    </stackversion>
+    <questionvariables>
+      <text>u:transpose(rand(matrix([5,5,5,5]))+matrix([2,2,2,2]))
+v:transpose(rand(matrix([5,4,4,5]))+matrix([2,-8,-8,2]))
+b:2+rand(2)
+a:b+1
+ta:a*u+b*v</text>
+    </questionvariables>
+    <specificfeedback format="html">
+      <text></text>
+    </specificfeedback>
+    <questionnote format="moodle_auto_format">
+      <text>\[ {@a@}{@u@} + {@b@}{@v@} = {@ta@}\]</text>
+    </questionnote>
+    <questiondescription format="moodle_auto_format">
+      <text><![CDATA[<p id="author">Godfrey Wabwire</p>
+<p id="concept">NA</p>
+<p id="reviewer">Emmaculate Odhiambo</p>
+<p id="reviewer">[2]</p>
+<p id="description">Step-by-step vector operations involving scalar multiplication and addition</p>]]></text>
+    </questiondescription>
+    <questionsimplify>1</questionsimplify>
+    <assumepositive>0</assumepositive>
+    <assumereal>0</assumereal>
+    <prtcorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:green;"><i class="fa fa-check"></i></span> Correct answer, well done.]]></text>
+    </prtcorrect>
+    <prtpartiallycorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:orange;"><i class="fa fa-adjust"></i></span> Your answer is partially correct.]]></text>
+    </prtpartiallycorrect>
+    <prtincorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:red;"><i class="fa fa-times"></i></span> Incorrect answer.]]></text>
+    </prtincorrect>
+    <decimals>.</decimals>
+    <scientificnotation>*10</scientificnotation>
+    <multiplicationsign>dot</multiplicationsign>
+    <sqrtsign>1</sqrtsign>
+    <complexno>i</complexno>
+    <inversetrig>cos-1</inversetrig>
+    <logicsymbol>lang</logicsymbol>
+    <matrixparens>[</matrixparens>
+    <isbroken>0</isbroken>
+    <variantsselectionseed></variantsselectionseed>
+    <input>
+      <name>ans1</name>
+      <type>matrix</type>
+      <tans>ta</tans>
+      <boxsize>5</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords>+,*</forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <prt>
+      <name>prt1</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text></text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>checks for correct answer</description>
+        <answertest>EqualComAss</answertest>
+        <sans>ans1</sans>
+        <tans>ta</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>1</falsenextnode>
+        <falseanswernote>prt1-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>1</name>
+        <description>checks for correct answer</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans1</sans>
+        <tans>ta</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-2-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p>Please fully simplify your matrix entries! &nbsp;In future you may loose marks for unsimplified entries.</p>]]></text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt1-2-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <deployedseed>436924139</deployedseed>
+    <deployedseed>1766228419</deployedseed>
+    <deployedseed>962547969</deployedseed>
+    <deployedseed>1782512964</deployedseed>
+    <deployedseed>84124607</deployedseed>
+    <deployedseed>1945094786</deployedseed>
+    <deployedseed>1488346681</deployedseed>
+    <deployedseed>655594418</deployedseed>
+    <deployedseed>2060497142</deployedseed>
+    <deployedseed>740448071</deployedseed>
+    <deployedseed>1654520212</deployedseed>
+    <deployedseed>802196637</deployedseed>
+    <deployedseed>792074270</deployedseed>
+    <deployedseed>1201633637</deployedseed>
+    <deployedseed>1898696976</deployedseed>
+    <deployedseed>2125963722</deployedseed>
+    <deployedseed>203923044</deployedseed>
+    <deployedseed>356557560</deployedseed>
+    <deployedseed>2124742906</deployedseed>
+    <deployedseed>1745116249</deployedseed>
+    <deployedseed>1185337579</deployedseed>
+    <deployedseed>1087419597</deployedseed>
+    <deployedseed>1415378586</deployedseed>
+    <deployedseed>851305494</deployedseed>
+    <deployedseed>542228375</deployedseed>
+    <deployedseed>1831149624</deployedseed>
+    <deployedseed>1361601321</deployedseed>
+    <deployedseed>423379635</deployedseed>
+    <deployedseed>1131080529</deployedseed>
+    <deployedseed>1978435396</deployedseed>
+    <deployedseed>276170955</deployedseed>
+    <deployedseed>1764032309</deployedseed>
+    <deployedseed>1809898889</deployedseed>
+    <deployedseed>1894121278</deployedseed>
+    <deployedseed>1816827475</deployedseed>
+    <deployedseed>221688346</deployedseed>
+    <deployedseed>63236068</deployedseed>
+    <deployedseed>455972898</deployedseed>
+    <deployedseed>1328497238</deployedseed>
+    <deployedseed>1599382978</deployedseed>
+    <deployedseed>1429674536</deployedseed>
+    <deployedseed>464851893</deployedseed>
+    <deployedseed>802281609</deployedseed>
+    <deployedseed>1321641329</deployedseed>
+    <deployedseed>1795394815</deployedseed>
+    <deployedseed>2104797889</deployedseed>
+    <deployedseed>1043085843</deployedseed>
+    <deployedseed>1400598041</deployedseed>
+    <deployedseed>788736875</deployedseed>
+    <deployedseed>438535783</deployedseed>
+    <deployedseed>1259264059</deployedseed>
+    <deployedseed>2145570324</deployedseed>
+    <deployedseed>262070087</deployedseed>
+    <deployedseed>1023449065</deployedseed>
+    <deployedseed>319633681</deployedseed>
+    <deployedseed>452378055</deployedseed>
+    <deployedseed>531222909</deployedseed>
+    <deployedseed>2065140068</deployedseed>
+    <deployedseed>1738646958</deployedseed>
+    <deployedseed>878522088</deployedseed>
+    <deployedseed>61068503</deployedseed>
+    <deployedseed>1289206527</deployedseed>
+    <deployedseed>312821748</deployedseed>
+    <deployedseed>1851790651</deployedseed>
+    <deployedseed>628076701</deployedseed>
+    <deployedseed>1633453084</deployedseed>
+    <deployedseed>880305653</deployedseed>
+    <deployedseed>1669957493</deployedseed>
+    <deployedseed>20318131</deployedseed>
+    <deployedseed>254110353</deployedseed>
+    <deployedseed>1077293467</deployedseed>
+    <deployedseed>2078599790</deployedseed>
+    <deployedseed>1766066065</deployedseed>
+    <deployedseed>257405949</deployedseed>
+    <deployedseed>1485865344</deployedseed>
+    <deployedseed>1413311883</deployedseed>
+    <deployedseed>204159602</deployedseed>
+    <deployedseed>364153593</deployedseed>
+    <deployedseed>1736599511</deployedseed>
+    <deployedseed>899028907</deployedseed>
+    <deployedseed>2020797311</deployedseed>
+    <deployedseed>339115502</deployedseed>
+    <deployedseed>670016143</deployedseed>
+    <deployedseed>113682216</deployedseed>
+    <deployedseed>1324656604</deployedseed>
+    <deployedseed>728546496</deployedseed>
+    <deployedseed>1381418555</deployedseed>
+    <deployedseed>1075057120</deployedseed>
+    <deployedseed>2014534020</deployedseed>
+    <deployedseed>1481072884</deployedseed>
+    <deployedseed>407198312</deployedseed>
+    <deployedseed>2017581281</deployedseed>
+    <deployedseed>556772418</deployedseed>
+    <deployedseed>1540134684</deployedseed>
+    <deployedseed>346512635</deployedseed>
+    <deployedseed>536135790</deployedseed>
+    <deployedseed>26716545</deployedseed>
+    <qtest>
+      <testcase>1</testcase>
+      <description></description>
+      <testinput>
+        <name>ans1</name>
+        <value>ta</value>
+      </testinput>
+      <expected>
+        <name>prt1</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt1-1-T</expectedanswernote>
+      </expected>
+    </qtest>
+    <qtest>
+      <testcase>2</testcase>
+      <description></description>
+      <testinput>
+        <name>ans1</name>
+        <value>ev(ta+matrix([2],[5],[6],[4]),simp)</value>
+      </testinput>
+      <expected>
+        <name>prt1</name>
+        <expectedscore>0.0000000</expectedscore>
+        <expectedpenalty>0.1000000</expectedpenalty>
+        <expectedanswernote>prt1-2-F</expectedanswernote>
+      </expected>
+    </qtest>
+  </question>
+</quiz>

@@ -1,0 +1,9 @@
+GOAL: Decide whether two 2x2 matrices are orthogonal under the inner product <A,B> = tr(B^T A) by transposing, multiplying and taking the trace.
+DESCRIPTION: Given random 2x2 integer matrices A and B, the student works in three steps: enter B^T and the product B^T A (two matrix grids), enter the value of <A,B> (a number box), and choose "orthogonal" or "not orthogonal" from a dropdown. Four boxes.
+STRUCTURE: Shown together. Step 2 is marked with follow-through from the student's product in step 1; step 3 is marked with follow-through from the student's value in step 2.
+RANDOMIZATION: A has first entry -1 or 1 and the other entries integers between -7 and 5. B's entries are drawn from 0..2, 0..3, 0..4 and 0..3; `orthog` is true or false with equal chance, and when it is true B's top-left entry is reset so that the trace is 0. When `orthog` is false the matrices can still be orthogonal by chance, and the conclusion is taken from the actual trace.
+ANSWER TESTS: `ans1`: transpose of B; `ans2`: B^T A; `ans3`: the trace of B^T A; all by algebraic equivalence. `ans4`: the option that matches whether the trace is 0.
+FEEDBACK: `prt1` recognises A^T in place of B^T (0 marks, with a message). `prt2` recognises A^T B in place of B^T A (0 marks; the node is set to quiet). `prt3` gives 0.5 when the student's value is the trace of their own wrong product from step 2. `prt4` gives 0.5 when the choice matches the student's own value in step 2 though that value was wrong. The worked solution transposes, multiplies, adds the diagonal and states the conclusion for the drawn case.
+KEYWORDS: matrix transpose; matrix multiplication; trace; inner product on matrices; orthogonality, inner product, trace, transpose, orthogonal matrices, M22, matrix product, orthogonality
+
+<!-- written from the question by Claude Opus, 2026-11-29; edit it and the build keeps your text -->

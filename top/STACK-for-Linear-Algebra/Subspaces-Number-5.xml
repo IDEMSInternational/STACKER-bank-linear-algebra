@@ -1,0 +1,376 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<quiz>
+  <question type="stack">
+    <name>
+      <text>Subspaces-Number 5</text>
+    </name>
+    <questiontext format="plain_text">
+      <text><![CDATA[<p><b>Consider the following question and its proof. Fill in the blank spaces and answer the questions below.</b></p>
+<p>Let \(V=\mathbb{R}^{2}\). Show that the set 
+ \(W=\left \{ \begin{bmatrix}
+x\\ 
+0
+\end{bmatrix}:x\in \mathbb{R} \right \}\) is a subspace of \(\mathbb{R}^{2}\).</p>
+<p><b>Proof:</b></p>
+<p>To show that a set \(V\)  is a vector space you need to prove the following three properties:
+<p>a) The zero vector is in the vector space \(V\). </p>
+<p>b) The sum of any two vectors from \(V\)  is in the vector space \(V\) .</p>
+<p>c) Scalar multiplication of a vector in \(V\)  gives a vector in the vector space \(V\). </p>
+<p></p>
+<p>a) \(\begin{bmatrix} 0\\  0 \end{bmatrix}\in W\) because it is the form \(\begin{bmatrix}
+ x\\ 
+0
+\end{bmatrix}\) for \(x=0\)</p>
+<p>b) Let \(\alpha \in \mathbb{R}\) and  \(\begin{bmatrix} x\\  0 \end{bmatrix}, \begin{bmatrix}
+y\\  0 \end{bmatrix} \in W\). </p>
+<p>Then by adding the two vectors</p>
+<p>\(\begin{bmatrix} x\\  0 \end{bmatrix}+ \begin{bmatrix} y\\  0 \end{bmatrix}  \) = [[input:ans1]] \(\in W\). [[validation:ans1]][[feedback:prt1]]</p>
+ <p>Why is \(\begin{bmatrix} x+y\\  0 \end{bmatrix}\in W\)? [[input:ans2]][[validation:ans2]][[feedback:prt2]]</p>
+<p>c) Similarly</p>
+<p>\(\alpha \begin{bmatrix}
+x\\ 
+0
+\end{bmatrix}=\)[[input:ans3]][[validation:ans3]][[feedback:prt3]] \(\in W\)</p>
+<p>Thus \(W\) is a subspace of \(V\)</p>]]></text>
+    </questiontext>
+    <generalfeedback format="moodle_auto_format">
+      <text><![CDATA[<p>Worked solution</p>
+<p>Considering the following question and its proof</p>
+<p>Let \(V=\mathbb{R}^{2}\). Show that the set 
+ \(W=\left \{ \begin{bmatrix}
+x\\ 
+0
+\end{bmatrix}:x\epsilon \mathbb{R} \right \}\) is a subspace of \(\mathbb{R}^{2}\).</p>
+<p><b>Proof:</b></p>
+<p>To show that a set is a vector space we prove the following three properties:
+<p>a) The zero vector is in the vector space \(V\). </p>
+<p>b) The sum of any two vectors from \(V\)  is in the vector space \(V\) .</p>
+<p>c) Scalar multiplication of a vector in \(V\)  gives a vector in the vector space \(V\). </p>
+<p> a)\(\begin{bmatrix} 0\\  0 \end{bmatrix}\in W\) because it is the form \(\begin{bmatrix}
+ x\\ 
+0
+\end{bmatrix}\) for \(x=0\)</p>
+<p>b) Let \(\alpha \epsilon \mathbb{R}\) and </p>
+<p>\(\begin{bmatrix}
+x\\ 
+0
+\end{bmatrix},\begin{bmatrix}
+y\\ 
+0
+\end{bmatrix}\epsilon W\)The value of \(x\) is \(0\)</p>
+<p>Then by addition of vectors</p>
+<p>\(\begin{bmatrix}
+x\\ 
+0
+\end{bmatrix}+\begin{bmatrix}
+y\\ 
+0
+\end{bmatrix}=\begin{bmatrix}
+x+y\\ 
+0
+\end{bmatrix}\epsilon W\) because its second entry is zero</p>
+<p>c) Similarly</p>
+<p>\(\alpha \begin{bmatrix}
+x\\ 
+0
+\end{bmatrix}=\alpha \begin{bmatrix}
+\alpha x\\ 
+0
+\end{bmatrix}\epsilon W\)</p>
+<p>Thus \(W\) is a subspace of \(V\)</p>]]></text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.1000000</penalty>
+    <hidden>0</hidden>
+    <idnumber></idnumber>
+    <stackversion>
+      <text>2022071300</text>
+    </stackversion>
+    <questionvariables>
+      <text><![CDATA[ta1:matrix([x+y],[0]);
+ta2:random_permutation([["because the second entry is 0", true],["they are vectors", false],["they are scalars", false]]);
+ta3:matrix([alpha*x],[0]);
+ta4:0;]]></text>
+    </questionvariables>
+    <specificfeedback format="html">
+      <text></text>
+    </specificfeedback>
+    <questionnote format="moodle_auto_format">
+      <text><![CDATA[<p>Let \(V=\mathbb{R}\).Show that the set</p>
+<P>\(W=\left \{ \begin{bmatrix}
+x\\ 
+0
+\end{bmatrix};x\epsilon \mathbb{R} \right \}\)={@ta1@},{@ta2@},{@ta3@}</P>]]></text>
+    </questionnote>
+    <questiondescription format="moodle_auto_format">
+      <text></text>
+    </questiondescription>
+    <questionsimplify>1</questionsimplify>
+    <assumepositive>0</assumepositive>
+    <assumereal>0</assumereal>
+    <prtcorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:green;"><i class="fa fa-check"></i></span> Correct answer, well done.]]></text>
+    </prtcorrect>
+    <prtpartiallycorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:orange;"><i class="fa fa-adjust"></i></span> Your answer is partially correct.]]></text>
+    </prtpartiallycorrect>
+    <prtincorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:red;"><i class="fa fa-times"></i></span> Incorrect answer.]]></text>
+    </prtincorrect>
+    <decimals>.</decimals>
+    <scientificnotation>*10</scientificnotation>
+    <multiplicationsign>dot</multiplicationsign>
+    <sqrtsign>1</sqrtsign>
+    <complexno>i</complexno>
+    <inversetrig>cos-1</inversetrig>
+    <logicsymbol>lang</logicsymbol>
+    <matrixparens>[</matrixparens>
+    <isbroken>0</isbroken>
+    <variantsselectionseed></variantsselectionseed>
+    <input>
+      <name>ans1</name>
+      <type>matrix</type>
+      <tans>ta1</tans>
+      <boxsize>15</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>0</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans2</name>
+      <type>dropdown</type>
+      <tans>ta2</tans>
+      <boxsize>15</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>0</mustverify>
+      <showvalidation>0</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans3</name>
+      <type>matrix</type>
+      <tans>ta3</tans>
+      <boxsize>5</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <prt>
+      <name>prt1</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text>/*node 1: checks for correct answers*/
+/*node 2:Calculating the sum incorrectly*/
+mistake_1:matrix([x-y0],[0]);</text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans1</sans>
+        <tans>ta1</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>1</falsenextnode>
+        <falseanswernote>prt1-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>1</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans1</sans>
+        <tans>mistake_1</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>+</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-2-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p>\(\begin{bmatrix}
+y\\ 
+0
+\end{bmatrix}\)
+</p>]]></text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt1-2-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prt2</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text><![CDATA[/*node 1: checks for correct answers*/
+/*node 2:Choosing the wrong response*/
+mistake_2:random_permutation([["because the second entry is 0", false],["they are vectors", true],["they are scalars", true]]);]]></text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans2</sans>
+        <tans>mcq_correct(ta2)[1]</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt2-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>1</falsenextnode>
+        <falseanswernote>prt2-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>1</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans2</sans>
+        <tans>mistake_2</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>+</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt2-2-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p>Hint;the vectors are real numbers
+
+</p>]]></text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt2-2-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prt3</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text>/*node 1: checks for correct answers*/
+/*node 2:Not multiplying the vector with scalar correctly*/
+mistake_3:matrix([alpha*y],[0]);</text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans3</sans>
+        <tans>ta3</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt3-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>1</falsenextnode>
+        <falseanswernote>prt3-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>1</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans3</sans>
+        <tans>mistake_3</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>+</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt3-2-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p>hint:x
+
+</p>]]></text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt3-2-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+  </question>
+</quiz>

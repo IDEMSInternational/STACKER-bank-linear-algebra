@@ -1,0 +1,682 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<quiz>
+  <question type="stack">
+    <name>
+      <text>Relationship line/plane (extended)</text>
+    </name>
+    <questiontext format="plain_text">
+      <text><![CDATA[<p>[[lang code='it']]Nello spazio affine tridimensionale, sia \(r\) la retta affine passante per i punti {@lP1@} e {@lP2@}, e \(p\) il piano affine per i punti {@pP1@}, {@pP2@} e {@pP3@}.[[/lang]]
+[[lang code='en,other']]In 3-dimensional affine space, consider the affine line \(r\) passing through the points {@lP1@} and {@lP2@}, and the affine plane \(p\) passing through the points {@pP1@}, {@pP2@} and {@pP3@}.[[/lang]]</p>
+
+<p>[[lang code='it']](a) Si determini le equazioni cartesiane di \(r\) e \(p\).[[/lang]]
+[[lang code='en,other']](a) Write down Cartesian equations for \(r\) and \(p\).[[/lang]]</p>
+<p>\(p = \{{@varvec@}\in \mathbb{R}^3 \colon ~\)[[input:ans_plane_eqn]]\(\}\)</p>
+[[validation:ans_plane_eqn]][[feedback:prt_plane_eqn]]
+
+<p>\(r = \{{@varvec@}\in \mathbb{R}^3 \colon ~\)[[input:ans_line_eqn1]], [[input:ans_line_eqn2]]\(\}\)</p>
+[[validation:ans_line_eqn1]] [[validation:ans_line_eqn2]][[feedback:prt_line_eqns]]
+
+<p>[[lang code='it']](b) Si determini la relazione tra il piano \(p\) e la retta \(r\).[[/lang]]
+[[lang code='en,other']](b) Determine the relationship between the plane \(p\) and the line \(r\).[[/lang]]</p>
+<p>[[input:ans_mcqrelation]] [[validation:ans_mcqrelation]]</p>
+[[feedback:prt_mcqrelation]]
+
+<p>[[lang code='it']](c) Esiste una retta \(r'\) contenuta in \(p\) e tale che \(r\) ed \(r'\) siano sghembe? Nel caso affermativo
+si scriva una tale retta \(r'\) in forma parametrica. Puoi utilizzare ad esempio <code>t</code> nella tua risposta come parametro reale.[[/lang]]</p>
+[[lang code='en,other']](c) Is there a line \(r'\) that is contained in \(p\) such that \(r'\) and \(r\) are skew? If so, give a parametric equation of such a line \(r'\) below. You can use e.g. <code>t</code> in your answer as real parameter.[[/lang]]
+<div>\(r' =\) [[input:ans_newline]]</div>
+[[validation:ans_newline]][[feedback:prt_newline]]]]></text>
+    </questiontext>
+    <generalfeedback format="plain_text">
+      <text><![CDATA[<p>[[lang code='it']]Nello spazio affine tridimensionale, sia \(r\) la retta affine passante per i punti {@lP1@} e {@lP2@}, e \(p\) il piano affine per i punti {@pP1@}, {@pP2@} e {@pP3@}.[[/lang]]
+[[lang code='en,other']]In 3-dimensional affine space, consider the affine line \(r\) passing through the points {@lP1@} and {@lP2@}, and the affine plane \(p\) passing through the points {@pP1@}, {@pP2@} and {@pP3@}.[[/lang]]</p>
+
+<p>[[lang code='it']](a) Si determini le equazioni cartesiane di \(r\) e \(p\).[[/lang]]
+[[lang code='en,other']](a) Write down Cartesian equations for \(r\) and \(p\).[[/lang]]</p>
+
+<p>[[lang code='it']]Per prima cosa notiamo che la retta \(r\) passa per il punto \(Q={@line_base@}\) e ha giacitura \(v={@line_vect@}\). Quindi possiamo scrivere la retta \(r\) come[[/lang]]
+[[lang code='en,other']]We first note that the line \(r\) passes through the point \(Q={@line_base@}\) and has direction vector \(v={@line_vect@}\). Therefore we can write the line \(r\) like[[/lang]]</p>
+
+\[
+r = span(v) + Q. 
+\]
+
+<p>From this we get the parametric equations</p>
+\[
+r: 
+\begin{cases}
+x & = {@line[1,1]@} \\
+y & = {@line[2,1]@} \\
+z & = {@line[3,1]@}
+\end{cases}
+\]
+<p>Then, by isolating \(t\) in one equation and substituting it into the other two equations, we get
+\(r = \{{@varvec@}\in \mathbb{R}^3 \colon {@ta_line_eqn1@}, {@ta_line_eqn2@} \}\)</p>
+
+<p>[[lang code='it']]Dall'equazione cartesiana del piano \(p\) possiamo estrarne la giacitura \(\{w_1, w_2\} = \{{@k1@}, {@k2@}\}\) con il punto \(P={@P@}\). Quindi possiamo scrivere il piano \(p\) come [[/lang]]
+[[lang code='en,other']]We note that we can use \(P ={@P@}\) as a base point for the plane \(p\), and \(w_1 = {@k1@}\) and \(w_2 ={@k2@}\) as spanning vectors. Then we can write[[/lang]]</p>
+
+\[
+p = span(w_1, w_2) + P. 
+\]
+
+<p>To get the Cartesian equation, we put \(w_1\), \(w_2\) and \({@varvec@}-P\) as columns into a matrix: {@cart_mat@}.
+We get the Cartesian equation by computing its determinant and equating it to zero. The determinant is {@cart_det@}, and thus we get the Cartesian equation {@plane_eqn@}.</p>
+
+<p>[[lang code='it']](b) Si determini la relazione tra il piano \(p\) e la retta \(r\).[[/lang]]
+[[lang code='en,other']](b) Determine the relationship between the plane \(p\) and the line \(r\).[[/lang]]</p>
+
+<p>[[lang code='it']]Per determinare la relazione tra la retta \(r\) e il piano \(p\), verifichiamo se le giaciture sono o meno linearmente indipendenti.[[/lang]]
+[[lang code='en,other']]To determine the relationship between the line \(r\) and the plane \(p\), we check whether their spanning vectors are linearly independent.[[/lang]]</p>
+
+\[det(v,w_1,w_2) = det({@giacitura_mat@}) = {@determinant(giacitura_mat)@}\]
+
+[[ if test='is(case_n=3)' ]]
+<p>[[lang code='it']]Siccome il determinante è diverso da zero, le giaciture sono linearmente indipendenti. Nello spazio affine tridimensionale questo significa che \(r\) e \(p\) sono si intersecano in un unico punto, che può essere trovato per esempio mettendo a sistema le equazioni cartesiane della retta \(r\) e del piano \(p\).
+[[/lang]]
+[[lang code='en,other']]Since this determinant is different from zero, the spanning vectors are linearly independent. Therefore the line and the plane intersect in a point.[[/lang]]</p>
+[[ else ]]
+<p>[[lang code='it']]Siccome il determinante è zero, le giaciture sono linearmente dipendenti. Questo significa che \(r\) e \(p\) sono paralleli, oppure che \(r\) è completamente contenuto nel piano \(p\). Per verificare quale tra queste è vera, è sufficiente scegliere un punto qualsiasi di \(r\) e testare se appartiene o meno a \(p\). Scegliamo per esempio il punto \(Q = {@line_base@}\). Per testare se il punto \(Q\) appartiene a \(p\) è sufficiente inserire le sue coordinate nell'equazione cartesiana di \(p\):[[/lang]]
+[[lang code='en,other']]Since this determinant is zero, the spanning vectors are linearly dependent. That means that \(r\) and \(p\) are parallel or \(r\) is contained within \(p\). To find out which case applies, we can take a point we know to be in \(r\), for example \(Q = {@line_base@}\), and check whether it is contained in \(p\). To check, we substitute \(Q\) into the Cartesian equation of \(p\):[[/lang]]</p>
+
+\[{@plane_eqn@} \qquad \text{ [[lang code='it']]per[[/lang]][[lang code='en,other']]for[[/lang]] } (x,y,z) = (q_1,q_2,q_3) \qquad \text{ [[lang code='it']]diventa[[/lang]][[lang code='en,other']]gives[[/lang]] } {@Q_in_plane_eqn@} \]
+
+[[ if test='is(case_n=1)' ]]
+<p>[[lang code='it']]che è vera. Quindi un punto di \(r\) appartiene a \(p\), e \(r\) e \(p\) hanno un vettore della giacitura in comune. Ne segue che \(r\) è completamente contenuto in \(p\).[[/lang]]
+[[lang code='en,other']]which is true. So since a point of \(r\) appears within \(p\), and \(r\) and \(p\) have a spanning vector in common, \(r\) is entirely contained within \(p\).[[/lang]]</p>
+[[ elif test='is(case_n=2)' ]]
+<p>[[lang code='it']]che è falsa. Quindi un punto di \(r\) non appartiene a \(p\), e \(r\) e \(p\) hanno un vettore della giacitura in comune. Ne segue che \(r\) è parallelo a \(p\) e che la loro intersezione è vuota.[[/lang]]
+[[lang code='en,other']]which is false. So since there is a point of \(r\) that is not contained in \(p\), but \(r\) and \(p\) have a spanning vector in common, \(r\) and \(p\) have empty intersection and thus are parallel.[[/lang]]</p>
+[[/ if]]
+[[/ if]]
+
+<p>[[lang code='it']](c) Esiste una retta \(r'\) contenuta in \(p\) e tale che \(r\) ed \(r'\) siano sghembe? Nel caso affermativo
+si scriva una tale retta \(r'\) in forma parametrica.[[/lang]]
+[[lang code='en,other']](c) Is there a line \(r'\) that is contained in \(p\) such that \(r'\) and \(r\) are skew? If so, give a parametric equation of such a line \(r'\).[[/lang]]</p>
+
+[[ if test='is(case_n=2)' ]]
+<p>Because \(r\) and \(p\) are parallel, \(r'\) can never intersect \(r\) if it is contained in \(p\) and so we can choose an arbitrary base point of our line, such as \(P\). We need to make sure the direction vectors of \(r'\) and \(r\) are different, which is ensured by choosing e.g. \(w_1\). Thus we get: </p>
+[[ elif test='is(case_n=3)' ]]
+<p>Because \(r\) and \(p\) intersect, any direction vector with \(p\) is different from the direction vector of \(r\), so we can choose e.g. \(w_1\). We need to ensure \(r\) and \(r'\) don't intersect; as \(r\) intersects \(p\) in {@P+k2@}, any other point in \(p\) works as a base point, for example \(P\). Thus we get: </p>
+[[/ if]]
+\[ r' = \left\{{@ta_newline@} \colon t \in \mathbb{R} \right\} \]]]></text>
+    </generalfeedback>
+    <defaultgrade>10.0000000</defaultgrade>
+    <penalty>0.0000000</penalty>
+    <hidden>0</hidden>
+    <idnumber></idnumber>
+    <stackversion>
+      <text>2023060500</text>
+    </stackversion>
+    <questionvariables>
+      <text><![CDATA[stack_include("https://raw.githubusercontent.com/IDEMSInternational/maximaSTACK/main/units/linearalgebra.mac");
+stack_include("https://raw.githubusercontent.com/IDEMSInternational/maximaSTACK/main/units/geometry3d.mac");
+
+ordergreat(x,y,z);
+zerovec: matrix([0], [0], [0]);
+varvec: matrix([x], [y], [z]);
+/* Invertible matrix to get linear indep vectors from */
+M: matrix([1, 0, 0],[rand(7)-3, 1, 0],[rand(7)-3,rand(7)-3, 1]).matrix([1, rand(7)-3, rand(7)-3],[0, 1, rand(7)-3],[0, 0, 1]);
+/* linearly independent vectors */
+k1: col(M, 1);
+k2: col(M, 2);
+k3: col(M, 3);
+/* linear combination of k1 and k2 */
+k_lin: rand_with_prohib(-2, 2, [0])*k1 + rand_with_prohib(-2, 2, [0])*k2;
+P: rand(matrix([4],[4],[4])) - matrix([1],[1],[1]);
+/* our plane is t1*k1 + t2*k2 + P for t1, t2 real numbers */
+plane_parametric: t*k1 + s*k2 + P;
+/* For each case, generate an appropriate line */
+cases: ["contained", "parallel", "intersecting"];
+lines: [
+  [k_lin, P], /* contained */
+  [k_lin, P+k3], /* parallel */
+  [k3, P+k2+k3] /* intersecting */
+];
+/* Pick a case and choose appropriate line */
+case_n: rand([2,3]);
+case: cases[case_n];
+line_pair: lines[case_n];
+line_vect: line_pair[1];
+line_base: line_pair[2];
+line: t*line_vect+line_base;
+/* Initial points */
+lP1: line_base;
+lP2: line_base+line_vect;
+pP1: P;
+pP2: P+k1;
+pP3: P+k2;
+/* Cartesian equations */
+plane_eqn: plane_vec_to_cartesian(P, k1, k2);
+[line_eqn1, line_eqn2]: line_vec_to_cartesian(line_base, line_vect);
+ta_line_eqn1: line_eqn1;
+ta_line_eqn2: line_eqn2;
+ta_plane_eqn: plane_eqn;
+/*The skew line. /*
+/* k1 is a safe direction because in all cases the line direction is different from k1 */
+/* P is a safe base point because in the intersection case, the intersection point is P+k2 */
+ta_newline: P+t*k1;
+ta_mcqrelation:random_permutation([
+  [1, is(case_n=1), castext("[[lang code='it']]La retta \\(r\\) è contenuta nel piano \\(p\\)[[/lang]][[lang code='en,other']]The line \\(r\\) is contained in the plane \\(p\\)[[/lang]]")], 
+  [2, is(case_n=2), castext("[[lang code='it']]La retta \\(r\\) è parallela al e non contenuta nel piano \\(p\\)[[/lang]][[lang code='en,other']]The line \\(r\\) is parallel to and not contained in \\(p\\)[[/lang]]")], 
+  [3, is(case_n=3), castext("[[lang code='it']]La retta \\(r\\) interseca \\(p\\) in un unico punto[[/lang]][[lang code='en,other']]The line \\(r\\) intersects \\(p\\) in a unique point[[/lang]]")]
+]);
+
+/* PRTs*/
+lin_indp(L):=block(
+    mat: apply(addcol, L),
+    is(rank(mat)=length(L))
+);
+subspace_equivp(L1,L2):=block(
+    rank1: rank(apply(addcol, L1)),
+    rank2: rank(apply(addcol, L2)),
+    rank_total: rank(apply(addcol, append(L1,L2))),
+    is(rank1=rank2 and rank2=rank_total)
+);
+
+/* Worked solution */
+cart_mat: addcol(k1, k2, varvec-P);
+cart_det: expand(determinant(cart_mat));
+giacitura_mat: addcol(line_vect, k1, k2);
+Q: line_base;
+Q_in_plane_eqn: subst([x=Q[1,1], y=Q[2,1], z=Q[3,1]], plane_eqn);]]></text>
+    </questionvariables>
+    <specificfeedback format="html">
+      <text></text>
+    </specificfeedback>
+    <questionnote format="moodle_auto_format">
+      <text><![CDATA[Plane: {@plane_eqn@} | {@plane_parametric@}<br>
+Line:  {@line_eqn1@}, {@line_eqn2@} | {@line@}<br>
+{@case@}<br>
+New line: {@ta_newline@}]]></text>
+    </questionnote>
+    <questiondescription format="html">
+      <text></text>
+    </questiondescription>
+    <questionsimplify>1</questionsimplify>
+    <assumepositive>0</assumepositive>
+    <assumereal>0</assumereal>
+    <prtcorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:green;"><i class="fa fa-check"></i></span> Risposta esatta, bene.]]></text>
+    </prtcorrect>
+    <prtpartiallycorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:orange;"><i class="fa fa-adjust"></i></span> Risposta parzialmente corretta.]]></text>
+    </prtpartiallycorrect>
+    <prtincorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:red;"><i class="fa fa-times"></i></span>
+Risposta errata.]]></text>
+    </prtincorrect>
+    <decimals>.</decimals>
+    <scientificnotation>*10</scientificnotation>
+    <multiplicationsign>dot</multiplicationsign>
+    <sqrtsign>1</sqrtsign>
+    <complexno>i</complexno>
+    <inversetrig>cos-1</inversetrig>
+    <logicsymbol>lang</logicsymbol>
+    <matrixparens>[</matrixparens>
+    <isbroken>0</isbroken>
+    <variantsselectionseed></variantsselectionseed>
+    <input>
+      <name>ans_line_eqn1</name>
+      <type>algebraic</type>
+      <tans>ta_line_eqn1</tans>
+      <boxsize>15</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>1</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans_line_eqn2</name>
+      <type>algebraic</type>
+      <tans>ta_line_eqn2</tans>
+      <boxsize>15</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>1</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans_mcqrelation</name>
+      <type>radio</type>
+      <tans>ta_mcqrelation</tans>
+      <boxsize>15</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>0</mustverify>
+      <showvalidation>0</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans_newline</name>
+      <type>matrix</type>
+      <tans>ta_newline</tans>
+      <boxsize>15</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>1</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans_plane_eqn</name>
+      <type>algebraic</type>
+      <tans>ta_plane_eqn</tans>
+      <boxsize>20</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>1</showvalidation>
+      <options></options>
+    </input>
+    <prt>
+      <name>prt_line_eqns</name>
+      <value>2.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text>p1_good: is(satisfies_equation(ans_line_eqn1, lP1) and satisfies_equation(ans_line_eqn2, lP1));
+p2_good: is(satisfies_equation(ans_line_eqn1, lP2) and satisfies_equation(ans_line_eqn2, lP2));
+all_good: p1_good and p2_good;</text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>p1_good</sans>
+        <tans>true</tans>
+        <testoptions></testoptions>
+        <quiet>1</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>1</truenextnode>
+        <trueanswernote>prt_line_eqns-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>1</falsenextnode>
+        <falseanswernote>prt_line_eqns-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text>The point {@lP1@} does not satisfy your line equations!</text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>1</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>p2_good</sans>
+        <tans>true</tans>
+        <testoptions></testoptions>
+        <quiet>1</quiet>
+        <truescoremode>+</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>2</truenextnode>
+        <trueanswernote>prt_line_eqns-2-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>2</falsenextnode>
+        <falseanswernote>prt_line_eqns-2-F</falseanswernote>
+        <falsefeedback format="html">
+          <text>The point {@lP2@} does not satisfy your line equations!</text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>2</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>all_good</sans>
+        <tans>true</tans>
+        <testoptions></testoptions>
+        <quiet>1</quiet>
+        <truescoremode>+</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt_line_eqns-3-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt_line_eqns-3-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prt_mcqrelation</name>
+      <value>2.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text></text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans_mcqrelation</sans>
+        <tans>mcq_correct(ta_mcqrelation)[1]</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt1-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prt_newline</name>
+      <value>4.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text>[baseP, spanPs, vars]: vectors_from_parametric(ans_newline);
+correct_number_params: is(length(spanPs)=1);
+spanmat: cols_to_matrix(append(spanPs, [k1, k2]));
+is_parallel_to_p: is(rank(spanmat)=2);
+is_contained_in_p: satisfies_equation(plane_eqn, baseP);
+spanmat: cols_to_matrix(append(spanPs, [line_vect]));
+is_nonparallel_to_r: is(not rank(spanmat)=1);
+spanmat: cols_to_matrix(append(spanPs, [line_vect, baseP-line_base]));
+is_nonintersecting_to_r: is(rank(spanmat)=3);</text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>correct_number_params</sans>
+        <tans>true</tans>
+        <testoptions></testoptions>
+        <quiet>1</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>1</truenextnode>
+        <trueanswernote>prt_newline-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt_newline-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text>The equation you gave does not define a line.</text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>1</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>is_parallel_to_p</sans>
+        <tans>true</tans>
+        <testoptions></testoptions>
+        <quiet>1</quiet>
+        <truescoremode>+</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>2</truenextnode>
+        <trueanswernote>prt_newline-2-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt_newline-2-F</falseanswernote>
+        <falsefeedback format="html">
+          <text>Your line is not parallel to \(p\) and thus also not contained in \(p\).</text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>2</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>is_contained_in_p</sans>
+        <tans>true</tans>
+        <testoptions></testoptions>
+        <quiet>1</quiet>
+        <truescoremode>+</truescoremode>
+        <truescore>0.6</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>3</truenextnode>
+        <trueanswernote>prt_newline-3-T</trueanswernote>
+        <truefeedback format="html">
+          <text>Your line is contained in \(p\).</text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt_newline-3-F</falseanswernote>
+        <falsefeedback format="html">
+          <text>Your line is parallel to \(p\) but not contained in \(p\).</text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>3</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>is_nonparallel_to_r</sans>
+        <tans>true</tans>
+        <testoptions></testoptions>
+        <quiet>1</quiet>
+        <truescoremode>+</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>4</truenextnode>
+        <trueanswernote>prt_newline-4-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt_newline-4-F</falseanswernote>
+        <falsefeedback format="html">
+          <text>Your line is parallel to \(r\) and thus cannot be skew.</text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>4</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>is_nonintersecting_to_r</sans>
+        <tans>true</tans>
+        <testoptions></testoptions>
+        <quiet>1</quiet>
+        <truescoremode>+</truescoremode>
+        <truescore>0.4</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt_newline-5-T</trueanswernote>
+        <truefeedback format="html">
+          <text>Your line and \(r\) are skew.</text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt_newline-5-F</falseanswernote>
+        <falsefeedback format="html">
+          <text>Your line intersects \(r\)!</text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prt_plane_eqn</name>
+      <value>2.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text></text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans_plane_eqn</sans>
+        <tans>ta_plane_eqn</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt_plane_eqn-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt_plane_eqn-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <deployedseed>1992613937</deployedseed>
+    <deployedseed>1374457832</deployedseed>
+    <deployedseed>1038472914</deployedseed>
+    <deployedseed>1343761292</deployedseed>
+    <deployedseed>146948682</deployedseed>
+    <deployedseed>303005735</deployedseed>
+    <deployedseed>392498543</deployedseed>
+    <deployedseed>62578714</deployedseed>
+    <deployedseed>2085528205</deployedseed>
+    <deployedseed>1749491560</deployedseed>
+    <deployedseed>1065018359</deployedseed>
+    <deployedseed>583502806</deployedseed>
+    <deployedseed>985420000</deployedseed>
+    <deployedseed>140165588</deployedseed>
+    <deployedseed>88816445</deployedseed>
+    <deployedseed>1900461336</deployedseed>
+    <deployedseed>541490</deployedseed>
+    <deployedseed>1416344308</deployedseed>
+    <deployedseed>1587421847</deployedseed>
+    <deployedseed>820974360</deployedseed>
+    <deployedseed>2027038998</deployedseed>
+    <deployedseed>151671366</deployedseed>
+    <deployedseed>980821864</deployedseed>
+    <deployedseed>245649518</deployedseed>
+    <qtest>
+      <testcase>1</testcase>
+      <description>Test case assuming the teacher's input gets full marks.</description>
+      <testinput>
+        <name>ans_line_eqn1</name>
+        <value>ta_line_eqn1</value>
+      </testinput>
+      <testinput>
+        <name>ans_line_eqn2</name>
+        <value>ta_line_eqn2</value>
+      </testinput>
+      <testinput>
+        <name>ans_mcqrelation</name>
+        <value>first(mcq_correct(ta_mcqrelation))</value>
+      </testinput>
+      <testinput>
+        <name>ans_newline</name>
+        <value>ta_newline</value>
+      </testinput>
+      <testinput>
+        <name>ans_plane_eqn</name>
+        <value>ta_plane_eqn</value>
+      </testinput>
+      <expected>
+        <name>prt_line_eqns</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt_line_eqns-3-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt_mcqrelation</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt1-1-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt_newline</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt_newline-5-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt_plane_eqn</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt_plane_eqn-1-T</expectedanswernote>
+      </expected>
+    </qtest>
+    <tags>
+      <tag><text>units</text>
+</tag>
+    </tags>
+  </question>
+</quiz>

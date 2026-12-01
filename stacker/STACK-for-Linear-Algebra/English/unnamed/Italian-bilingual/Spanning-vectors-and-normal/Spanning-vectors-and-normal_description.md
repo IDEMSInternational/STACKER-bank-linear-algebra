@@ -1,0 +1,9 @@
+GOAL: The student checks that three points are not collinear, gives the plane through them, builds an orthonormal basis of its direction space and extends it to R^3 (English and Italian).
+DESCRIPTION: Points A, B and C are given. (a) A radio for why they are not collinear (OA, OB independent / OA, OB, OC independent / AB, AC independent / AB, BC, CA not independent), then the Cartesian equation of p (algebraic box). (b) An orthonormal basis b1, b2 of p's direction space (two 3x1 boxes) and b3 completing it to an orthonormal basis of R^3 (3x1 box), with sqrt allowed.
+STRUCTURE: Everything is shown at once. b3 is checked against the student's b1 and b2.
+RANDOMIZATION: `M` is a product of unit triangular matrices with entries -2..2 and ±1, and `A` has entries -1..2. B = A + k1 and C = A + k2. The radio options are shuffled.
+ANSWER TESTS: Radio: "AB and AC are linearly independent". Plane: algebraically equivalent to `plane_eqn`. b1, b2: independent, then +0.5 for spanning the plane's direction, +0.3 for orthogonal, +0.2 for normalized. b3: 0.7 if orthogonal to the student's b1 and b2, +0.3 if a unit vector.
+FEEDBACK: "not linearly independent", "do not span the plane", "not orthogonal", "not normalized", and for b3 "not orthogonal to b1 and b2" or "not normalized". Penalty 0. The worked solution computes AB and AC, the determinant equation, Gram–Schmidt and the cross product.
+KEYWORDS: collinearity through linear independence of difference vectors; Cartesian plane equation; Gram-Schmidt; normalising vectors; cross product; orthonormal basis of R^3, orthonormal basis, Gram-Schmidt, cross product, non-collinear points, plane through three points, normal vector, extend a basis, R3
+
+<!-- written from the question by Claude Opus, 2026-11-29; edit it and the build keeps your text -->

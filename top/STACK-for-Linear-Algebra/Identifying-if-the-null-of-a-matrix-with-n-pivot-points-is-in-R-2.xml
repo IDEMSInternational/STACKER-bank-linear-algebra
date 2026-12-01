@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<quiz>
+  <question type="truefalse">
+    <name>
+      <text>Identifying if the null of a matrix with n pivot points is in R^2</text>
+    </name>
+    <questiontext format="html">
+      <text>A given  \(3 \times 5\) matrix \(A\) has three pivot columns. Then \(\mbox{null}(A)= \mathbb{R}^2\).</text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text><![CDATA[<h3>Worked solution</h3>
+Note that  \(\mbox{null}(A) \subset \mathbb{R}^5\). 
+
+It is true that since the homogenous linear system \(Ax=0\) has two free variables, \(\mbox{null}(A)\) is a two dimensional vector subspace of \(\mathbb{R}^5\). This does not mean that \(\mbox{null}(A)= \mathbb{R}^2\). 
+
+Note that  \(\mathbb{R}^2\) is not a "subspace" of  \(\mathbb{R}^5\).<p>This is a very important (if subtle) distinction: a two dimensional subspace of \(\mathbb{R}^n\) does not *equal*&nbsp;\(\mathbb{R}^2\).&nbsp;</p>]]></text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>1.0000000</penalty>
+    <hidden>0</hidden>
+    <idnumber></idnumber>
+    <answer fraction="0" format="moodle_auto_format">
+      <text>true</text>
+      <feedback format="html">
+        <text></text>
+      </feedback>
+    </answer>
+    <answer fraction="100" format="moodle_auto_format">
+      <text>false</text>
+      <feedback format="html">
+        <text></text>
+      </feedback>
+    </answer>
+  </question>
+</quiz>

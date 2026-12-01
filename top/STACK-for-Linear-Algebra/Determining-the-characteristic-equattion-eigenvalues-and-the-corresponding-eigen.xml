@@ -1,0 +1,909 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<quiz>
+  <question type="stack">
+    <name>
+      <text>Determining the characteristic equattion, eigenvalues and the corresponding eigenvectors of a given matrix</text>
+    </name>
+    <questiontext format="moodle_auto_format">
+      <text><![CDATA[<br>Consider the following matrix
+<br>\( \qquad \qquad A={@A@}\)
+<br>a) Find the characteristic equation of \(A\) in terms of \(\lambda\) (which can be typed as lambda).
+<br>\( \quad \quad\) [[input:ans1s]] [[validation:ans1s]] 
+[[feedback:prt1s]] 
+<br>b) Determine the eigenvalues of \(A\) and their corresponding eigenvectors.
+<br>Let  \(\lambda_1, \, \lambda_2 \, \lambda_3\) be the eigenvalues of \(A\) such that  \(  \LARGE{\lambda_3>\lambda_2>\lambda_1}\), and let \(v_1, \,  v_2\) and \(v_3\) be their eigenvectors respectively.
+<br> \( \quad \quad\) So,
+<br> \( \quad \quad\) For  \(\lambda_1=\) [[input:ans1]] [[validation:ans1]], we have  \(v_1=\) [[input:ans2]] [[validation:ans2]] 
+[[feedback:prt1]]<br>[[feedback:prt2]]
+<br> \( \quad \quad\) For  \(\lambda_2=\) [[input:ans3]] [[validation:ans3]], we have  \(v_2=\) [[input:ans4]] [[validation:ans4]]  
+[[feedback:prt3]]<br>[[feedback:prt4]]
+<br> \( \quad \quad\) For  \(\lambda_3=\) [[input:ans3s]] [[validation:ans3s]], we have  \(v_3=\) [[input:ans4s]] [[validation:ans4s]] 
+[[feedback:prt3s]]<br>[[feedback:prt4s]]]]></text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text><![CDATA[<p><b>Worked Solution</b></p>
+
+<p><br>\( \qquad \qquad A={@A@}\)</p>
+
+<p><br>a) The characteristics equation of \(A\).</p>
+
+<p<br>We expand and simplify \(\text{det}(A − \lambda I_3) = 0\).</p>
+<p>\(\text{det}(A-\lambda I_3) = \text{det}{@A_lambda@}\) = {@lhs(determinant)@}</p>
+<p>So, the characteristic equation is {@determinant@}</p>
+
+<p><br>b) Determine the eigenvalues of \(A\) and their corresponding eigenvectors.</p>
+
+<p><br>Let us compute the eigenvalues by solving the characteristic equation.</p> 
+<p>From \({@determinant@}\), we have roots \(\lambda_1={@lambda_1@},  \lambda_2={@lambda_2@}\) and \( \lambda_3={@lambda_3@}\) which are the eigenvalues of \(A\).</p>
+
+<p><br>Next, we  find the eigenvectors.</p>
+
+<p><br>For \(\lambda={@lambda_1@}\),</p>
+<p>\({@A_lambda@}={@A_lambda_1@}\)</p>
+
+<p><br>We find the null space of \({@A_lambda_1@}\)</p>
+<p>The row reduced echelon form of the matrix is \({@rref_lambda_1@}\)</p>
+<p>Then, to find the null space, we solve the matrix equation \({@rref_lambda_1@} \cdot {@soln_x@}={@soln_0@}\)</p>
+
+<p>This gives, \({@rref_lambda_1.soln_x@}={@soln_0@} \Rightarrow {@expr1a@}, {@expr2a@}\)</p>
+<p>So, \({@soln_x@} = x_3{@ta2@}\).</p>
+<p>Hence, we have an eigenvalue \({@ta2@}\) with eigenvector \(\lambda={@lambda_1@}\).</p>
+
+<p><br>For \(\lambda={@lambda_2@}\),</p>
+<p>\({@A_lambda@}={@A_lambda_2@}\)</p>
+<p>This matrix has row reduced echelon \({@rref_lambda_2@}\)</p>
+<p>So we solve, \({@rref_lambda_2@} \cdot {@soln_x@}={@soln_0@}\)</p>
+<p>This gives, \({@rref_lambda_2.soln_x@}={@soln_0@} \Rightarrow {@expr1b@}, {@expr2b@}\)</p>
+<p>\({@soln_x@} = x_3 {@ta4@}\)</p>
+<p>Hence, we have an eigenvalue \({@ta4@}\) with eigenvector \(\lambda={@lambda_2@}\).</p>
+
+<p><br>For \(\lambda={@lambda_3@}\),</p>
+<p>\({@A_lambda@}={@A_lambda_3@}\)</p>
+<p>This matrix has row reduced echelon \({@rref_lambda_3@}\)</p>
+<p>So we solve, \({@rref_lambda_3@} \cdot {@soln_x@}={@soln_0@}\)</p>
+<p>This gives, \({@rref_lambda_3.soln_x@}={@soln_0@} \Rightarrow {@expr1c@}, {@expr2c@}\)</p>
+<p>\({@soln_x@} = x_3 {@ta4s@}\)</p>
+<p>Hence, we have an eigenvalue \({@ta4s@}\) with eigenvector \(\lambda={@lambda_3@}\).</p>
+
+<p><br>Hence, the eigenvectors are \(\begin{Bmatrix} {@ta2@}, {@ta4@}, {@ta4s@} \end{Bmatrix}\)</p>]]></text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.1000000</penalty>
+    <hidden>0</hidden>
+    <idnumber></idnumber>
+    <stackversion>
+      <text>2023060500</text>
+    </stackversion>
+    <questionvariables>
+      <text><![CDATA[/* 3 distinct eigenvalues l1 < l2 < l3 */
+lambda_1:rand(3)-4;
+lambda_2:lambda_1+rand(3)+1;
+lambda_3:lambda_2+rand(3)+1;
+D: matrix([lambda_1,0,0],[0,lambda_2,0],[0,0,lambda_3]); /*diagonal matrix D that is similar to A*/
+C: matrix([1,0,0],[rand(3)+1, 1, 0], [rand(4)-2, rand([-1,1])+1, 1]).matrix([1, rand(3)-2, rand([-1,1])],[0, 1, rand([-1,1])], [0, 0, 1]);
+v_1: col(C, 1); v_2: col(C, 2); v_3: col(C, 3); 
+A: C.D.invert(C);
+
+/*Worked solution*/
+/*i1:row(A,1)[1][1]; i2:row(A,1)[1][2]; j1:row(A,2)[1][1]; j2:row(A,2)[1][2];*/
+i1:A[1,1]; i2:A[1,2]; i3:A[1,3]; 
+j1:A[2,1]; j2:A[2,2]; j3:A[2,3]; 
+k1:A[3,1]; k2:A[3,2]; k3:A[3,3]; 
+A_lambda:matrix([i1-lambda,i2,i3],[j1,j2-lambda,j3],[k1,k2,k3-lambda] );
+determinant:expand(determinant(A_lambda))=0;
+det_soln:solve(determinant);
+
+A_lambda_1:matrix([i1-lambda_1,i2,i3],[j1,j2-lambda_1, j3],[k1,k2,k3-lambda_1]);/*for lambda 1*/
+rref_lambda_1:rref(A_lambda_1);
+soln_x:matrix([x_1],[x_2],[x_3]);
+soln_0:matrix([0],[0],[0]);
+rref_lambda_1_soln:rref_lambda_1.soln_x;
+expr1a:solve(row(rref_lambda_1_soln,1)[1][1],x_1)[1];
+expr2a:solve(row(rref_lambda_1_soln,2)[1][1],x_2)[1];
+x_1a:-row(rref_lambda_1,1)[1][2];
+A_lambda_2:matrix([i1-lambda_2,i2,i3],[j1,j2-lambda_2, j3],[k1,k2,k3-lambda_2]);/*for lambda 2*/
+rref_lambda_2:rref(A_lambda_2);
+rref_lambda_2_soln:rref_lambda_2.soln_x;
+expr1b:solve(row(rref_lambda_2_soln,1)[1][1],x_1)[1];
+expr2b:solve(row(rref_lambda_2_soln,2)[1][1],x_2)[1];
+x_1b:-row(rref_lambda_2,1)[1][2];
+A_lambda_3:matrix([i1-lambda_3,i2,i3],[j1,j2-lambda_3, j3],[k1,k2,k3-lambda_3]); /*for lambda 3*/
+rref_lambda_3:rref(A_lambda_3);
+rref_lambda_3_soln:rref_lambda_3.soln_x;
+expr1c:solve(row(rref_lambda_3_soln,1)[1][1],x_1)[1];
+expr2c:solve(row(rref_lambda_3_soln,2)[1][1],x_2)[1];
+x_1c:-row(rref_lambda_3,1)[1][2];
+
+/*Model answers*/
+ta1:lambda_1; ta2:v_1;
+ta3:lambda_2; ta4:v_2;
+ta3s:lambda_3; ta4s:v_3;]]></text>
+    </questionvariables>
+    <specificfeedback format="html">
+      <text></text>
+    </specificfeedback>
+    <questionnote format="moodle_auto_format">
+      <text><![CDATA[<br>\( \qquad \qquad A={@A@}\)
+<p>The characteristics equation of \(A\) is \({@determinant@}\)</p>
+<p> For \(λ={@lambda_1@}\),  we have  \(v_1={@ta2@}\),  for \(λ={@lambda_2@}\),  we have  \(v_2={@ta2@}\) and  for \(λ={@lambda_3@}\),  we have  \(v_3={@ta4s@}\) </p>]]></text>
+    </questionnote>
+    <questiondescription format="moodle_auto_format">
+      <text></text>
+    </questiondescription>
+    <questionsimplify>1</questionsimplify>
+    <assumepositive>0</assumepositive>
+    <assumereal>0</assumereal>
+    <prtcorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:green;"><i class="fa fa-check"></i></span> Correct answer, well done.]]></text>
+    </prtcorrect>
+    <prtpartiallycorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:orange;"><i class="fa fa-adjust"></i></span> Your answer is partially correct.]]></text>
+    </prtpartiallycorrect>
+    <prtincorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:red;"><i class="fa fa-times"></i></span> Incorrect answer.]]></text>
+    </prtincorrect>
+    <decimals>.</decimals>
+    <scientificnotation>*10</scientificnotation>
+    <multiplicationsign>dot</multiplicationsign>
+    <sqrtsign>1</sqrtsign>
+    <complexno>i</complexno>
+    <inversetrig>cos-1</inversetrig>
+    <logicsymbol>lang</logicsymbol>
+    <matrixparens>[</matrixparens>
+    <isbroken>0</isbroken>
+    <variantsselectionseed></variantsselectionseed>
+    <input>
+      <name>ans1</name>
+      <type>algebraic</type>
+      <tans>ta1</tans>
+      <boxsize>3</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans1s</name>
+      <type>algebraic</type>
+      <tans>determinant</tans>
+      <boxsize>15</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans2</name>
+      <type>matrix</type>
+      <tans>ta2</tans>
+      <boxsize>5</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans3</name>
+      <type>algebraic</type>
+      <tans>ta3</tans>
+      <boxsize>3</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans3s</name>
+      <type>algebraic</type>
+      <tans>ta3s</tans>
+      <boxsize>3</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans4</name>
+      <type>matrix</type>
+      <tans>ta4</tans>
+      <boxsize>5</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans4s</name>
+      <type>matrix</type>
+      <tans>ta4s</tans>
+      <boxsize>5</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <prt>
+      <name>prt1</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text>/*Node 1 checks for correct answer input 1*/
+/*Node 2 mistake: interchanging the value of lambda 2 for lambda 1*/
+mistake_2:lambda_2;</text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans1</sans>
+        <tans>ta1</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>1</falsenextnode>
+        <falseanswernote>prt1-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>1</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans1</sans>
+        <tans>mistake_2</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>+</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-2-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p>You seem to have interchanged the values of  \(\lambda_2\) for \(\lambda_1\) when inputting your answers be careful not to interchange them.</p>]]></text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt1-2-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prt1s</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text></text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans1s</sans>
+        <tans>determinant</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1s-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt1s-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prt2</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text>/*Node 1 checks for correct answer input 2*/
+m: addcol(v_1, ans2);
+rnk: rank(m);
+
+/*Node 2 mistake: interchanging the value of v2 for v1*/
+mistake_2:ta4;
+mistake_3:ta4s;
+
+node_mistake:matrix([0],[0],[0]);</text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans2</sans>
+        <tans>node_mistake</tans>
+        <testoptions></testoptions>
+        <quiet>1</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt2-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text>The eigenvector should be non zero.</text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>1</falsenextnode>
+        <falseanswernote>prt2-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>1</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>rnk</sans>
+        <tans>1</tans>
+        <testoptions></testoptions>
+        <quiet>1</quiet>
+        <truescoremode>+</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt2-2-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>2</falsenextnode>
+        <falseanswernote>prt2-2-F</falseanswernote>
+        <falsefeedback format="html">
+          <text>You have not given an eigenvector for the eigenvalue \(\lambda_1 = {@ta1@}\)</text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>2</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans2</sans>
+        <tans>mistake_2</tans>
+        <testoptions></testoptions>
+        <quiet>1</quiet>
+        <truescoremode>+</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt2-3-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p>You seem to have interchanged the eigenvector of  \(\lambda_1\) for an eigenvector of \(\lambda_2\) when inputting your answers. Be careful not to interchange them.</p>]]></text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>3</falsenextnode>
+        <falseanswernote>prt2-3-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>3</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans2</sans>
+        <tans>mistake_3</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>+</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt2-4-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p>You seem to have interchanged the eigenvector of  \(\lambda_1\) for an eigenvector of \(\lambda_3\) when inputting your answers. Be careful not to interchange them.</p>]]></text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt2-4-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prt3</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text>/*Node 1 checks for correct answer input 3*/
+/*Node 2 mistake: interchanging the value of lambda 1 for lambda 2*/
+mistake_2:lambda_1;</text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans3</sans>
+        <tans>ta3</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt3-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>1</falsenextnode>
+        <falseanswernote>prt3-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>1</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans3</sans>
+        <tans>mistake_2</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>+</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt3-2-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p><p>You seem to have interchanged the values of  \(\lambda_1\) for \(\lambda_2\) when inputting your answers be careful not to interchange them.</p></p>]]></text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt3-2-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prt3s</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text></text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans3s</sans>
+        <tans>ta3s</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt3s-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt3s-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prt4</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text>/*Node 1 checks for correct answer input 4*/
+m: addcol(v_2, ans4);
+rnk: rank(m);
+
+/*Node 2 mistake: interchanging the value of v1 for v2*/
+mistake_2:ta2;
+mistake_3:ta4s
+
+node_mistake:matrix([0],[0],[0]);</text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans4</sans>
+        <tans>node_mistake</tans>
+        <testoptions></testoptions>
+        <quiet>1</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt4-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text>The eigenvector should be non zero.</text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>1</falsenextnode>
+        <falseanswernote>prt4-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>1</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>rnk</sans>
+        <tans>1</tans>
+        <testoptions></testoptions>
+        <quiet>1</quiet>
+        <truescoremode>+</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt4-2-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>2</falsenextnode>
+        <falseanswernote>prt4-2-F</falseanswernote>
+        <falsefeedback format="html">
+          <text>You have not given an eigenvector for the eigenvalue \(\lambda_2 = {@ta3@}\)</text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>2</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans4</sans>
+        <tans>mistake_2</tans>
+        <testoptions></testoptions>
+        <quiet>1</quiet>
+        <truescoremode>+</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt4-3-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p>You seem to have interchanged the eigenvector of  \(\lambda_2\) for an eigenvector of \(\lambda_1\) when inputting your answers. Be careful not to interchange them.</p>]]></text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>3</falsenextnode>
+        <falseanswernote>prt4-3-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>3</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans4</sans>
+        <tans>mistake_3</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>+</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt4-4-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p>You seem to have interchanged the eigenvector of  \(\lambda_2\) for an eigenvector of \(\lambda_3\) when inputting your answers. Be careful not to interchange them.</p>]]></text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt4-4-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prt4s</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text>/*Node 1 checks for correct answer input 4*/
+m: addcol(v_3, ans4s);
+rnk: rank(m);
+
+/*Node 2 mistake: interchanging the value of v2 for v3*/
+mistake_2:ta2;
+mistake_3:ta4;
+
+node_mistake:matrix([0],[0],[0]);</text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans4s</sans>
+        <tans>node_mistake</tans>
+        <testoptions></testoptions>
+        <quiet>1</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt4s-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text>The eigenvector should be non zero.</text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>1</falsenextnode>
+        <falseanswernote>prt4s-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>1</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>rnk</sans>
+        <tans>1</tans>
+        <testoptions></testoptions>
+        <quiet>1</quiet>
+        <truescoremode>+</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt4s-2-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>2</falsenextnode>
+        <falseanswernote>prt4s-2-F</falseanswernote>
+        <falsefeedback format="html">
+          <text>You have not given an eigenvector for the eigenvalue \(\lambda_3 = {@ta3s@}\)</text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>2</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans4s</sans>
+        <tans>mistake_2</tans>
+        <testoptions></testoptions>
+        <quiet>1</quiet>
+        <truescoremode>+</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt4s-3-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p>You seem to have interchanged the eigenvector of  \(\lambda_3\) for an eigenvector of \(\lambda_1\) when inputting your answers. Be careful not to interchange them.</p>]]></text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>3</falsenextnode>
+        <falseanswernote>prt4s-3-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>3</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans4s</sans>
+        <tans>mistake_3</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>+</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt4s-4-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p>You seem to have interchanged the eigenvector of  \(\lambda_3\) for an eigenvector of \(\lambda_2\) when inputting your answers. Be careful not to interchange them.</p>]]></text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt4s-4-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <deployedseed>1024224100</deployedseed>
+    <deployedseed>1660553887</deployedseed>
+    <deployedseed>1466823664</deployedseed>
+    <deployedseed>1482810932</deployedseed>
+    <deployedseed>1310141423</deployedseed>
+    <deployedseed>554520715</deployedseed>
+    <deployedseed>2078193853</deployedseed>
+    <deployedseed>7246994</deployedseed>
+    <deployedseed>1221910158</deployedseed>
+    <deployedseed>718933141</deployedseed>
+    <deployedseed>1020355898</deployedseed>
+    <deployedseed>2003711867</deployedseed>
+    <qtest>
+      <testcase>1</testcase>
+      <description></description>
+      <testinput>
+        <name>ans1</name>
+        <value>ta1</value>
+      </testinput>
+      <testinput>
+        <name>ans1s</name>
+        <value>determinant</value>
+      </testinput>
+      <testinput>
+        <name>ans2</name>
+        <value>ta2</value>
+      </testinput>
+      <testinput>
+        <name>ans3</name>
+        <value>ta3</value>
+      </testinput>
+      <testinput>
+        <name>ans3s</name>
+        <value>ta3s</value>
+      </testinput>
+      <testinput>
+        <name>ans4</name>
+        <value>ta4</value>
+      </testinput>
+      <testinput>
+        <name>ans4s</name>
+        <value>ta4s</value>
+      </testinput>
+      <expected>
+        <name>prt1</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt1-1-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt1s</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt1s-1-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt2</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt2-2-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt3</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt3-1-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt3s</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt3s-1-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt4</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt4-2-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt4s</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt4s-2-T</expectedanswernote>
+      </expected>
+    </qtest>
+  </question>
+</quiz>

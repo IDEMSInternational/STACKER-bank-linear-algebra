@@ -1,0 +1,530 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<quiz>
+  <question type="stack">
+    <name>
+      <text>Spanning vectors and normal</text>
+    </name>
+    <questiontext format="plain_text">
+      <text><![CDATA[<p>[[lang code='it']]Si considerino in \(\mathbb{R}^3\) i punti \[A={@A@},\qquad B={@B@}, \qquad C={@C@}.\][[/lang]]
+[[lang code='en,other']]Consider in \(\mathbb{R}^3\) the points \[A={@A@},\qquad B={@B@}, \qquad C={@C@}.\][[/lang]]</p>
+
+<p>[[lang code='it']](a) Dopo aver verificato che \(A, B, C\) non sono allineati, determinare in forma cartesiana il piano \(p\) passante per questi punti.[[/lang]]
+[[lang code='en,other']](a) Verify that \(A, B, C\) are not collinear, and write down the Cartesian equation for the plane \(p\) passing through these points.[[/lang]]</p>
+
+<p>[[lang code='it']]I punti non sono allineari perché[[/lang]]
+[[lang code='en,other']]The points are not collinear because[[/lang]]</p>
+[[input:ans_mcqcollinear]][[validation:ans_mcqcollinear]][[feedback:prt_mcqcollinear]]
+
+<p>\(p = \{{@varvec@}\in \mathbb{R}^3 \colon ~\)[[input:ans_plane_eqn]]\(\}\)</p>
+[[validation:ans_plane_eqn]][[feedback:prt_plane_eqn]]
+
+<p>[[lang code='it']](b) Determinare una base ortonormale \(\mathcal{B_p} = \{b_1, b_2\}\) per la giacitura di \(p\) e completarla ad una base ortonormale \(\mathcal{B} = \{b_1, b_2, b_3\}\) per \(\mathbb{R}^3\).<br>Nota: puoi digitare \(\sqrt{x}\) come <code>sqrt(x)</code>.[[/lang]]
+[[lang code='en,other']](b) Give an orthonormal basis \(\mathcal{B_p} = \{b_1, b_2\}\) for the span of the plane \(p\), and extend it to an orthonormal basis \(\mathcal{B} = \{b_1, b_2, b_3\}\) of \(\mathbb{R}^3\).<br>Note: You can type \(\sqrt{x}\) as <code>sqrt(x)</code>.[[/lang]]</p>
+<p><div>\(b_1 = \) [[input:ans_b1]]</div><div>\(b_2 = \) [[input:ans_b2]]</div></p>
+[[validation:ans_b1]][[validation:ans_b2]][[feedback:prt_b12]]
+<p><div>\(b_3 = \) [[input:ans_b3]]</div></p>
+[[validation:ans_b3]][[feedback:prt_b123]]]]></text>
+    </questiontext>
+    <generalfeedback format="plain_text">
+      <text><![CDATA[<p>[[lang code='it']]Si considerino in \(\mathbb{R}^3\) i punti \[A={@A@},\qquad B={@B@}, \qquad C={@C@}.\][[/lang]]
+[[lang code='en,other']]Consider in \(\mathbb{R}^3\) the points \[A={@A@},\qquad B={@B@}, \qquad C={@C@}.\][[/lang]]</p>
+
+<p>[[lang code='it']](a) Dopo aver verificato che \(A, B, C\) non sono allineati, determinare in forma cartesiana il piano \(p\) passante per questi punti.[[/lang]]
+[[lang code='en,other']](a) Verify that \(A, B, C\) are not collinear, and write down the Cartesian equation for the plane \(p\) passing through these points.[[/lang]]</p>
+
+<p>We compute \(\vec{AB} = {@k1@}\) and \(\vec{AC} ={@k2@}\) and because they are linearly independent, the points \(A, B, C\) are not collinear.</p>
+
+<p>We note that we can use \(A ={@A@}\) as a base point for the plane, and \(\vec{AB}\) and \(\vec{AC}\) as spanning vectors. To get the Cartesian equation, we put \(\vec{AB}\), \(\vec{AC}\) and \({@varvec@}-A\) as columns into a matrix: {@cart_mat@}.
+We get the Cartesian equation by computing its determinant and equating it to zero. The determinant is {@cart_det@}, and thus we get the Cartesian equation {@plane_eqn@}.</p>
+
+<p>[[lang code='en,other']](b) Give an orthonormal basis \(\mathcal{B_p} = \{b_1, b_2\}\) for the span of the plane \(p\), and extend it to an orthonormal basis \(\mathcal{B} = \{b_1, b_2, b_3\}\) of \(\mathbb{R}^3\).[[/lang]]
+[[lang code='it']](b) Determinare una base ortonormale \(\mathcal{B_p} = \{b_1, b_2\}\) per la giacitura di \(p\) e completarla ad una base ortonormale \(\mathcal{B} = \{b_1, b_2, b_3\}\) per \(\mathbb{R}^3\).[[/lang]]</p>
+
+<p>To get an orthogonal basis, we can use \(b_1' = \vec{AB}\) and use the Gram-Schmidt method on \(\vec{AC}\) to get a vector \(b_2' = {@b2u@}\). We normalize these vectors to get \(b_1 = {@ta_b1@}\) and \(b_2 = {@ta_b2@}\)</p>
+
+<p>We get \(b_3\) by computing the cross product \(\vec{AB} \times \vec{AC} = {@ta_b3_pre@}\) and normalizing the result: \(b_3 = {@ta_b3@}\).</p>]]></text>
+    </generalfeedback>
+    <defaultgrade>8.0000000</defaultgrade>
+    <penalty>0.0000000</penalty>
+    <hidden>0</hidden>
+    <idnumber></idnumber>
+    <stackversion>
+      <text>2023060500</text>
+    </stackversion>
+    <questionvariables>
+      <text><![CDATA[stack_include("https://raw.githubusercontent.com/IDEMSInternational/maximaSTACK/main/units/linearalgebra.mac");
+stack_include("https://raw.githubusercontent.com/IDEMSInternational/maximaSTACK/main/units/geometry3d.mac");
+
+ordergreat(x,y,z);
+zerovec: matrix([0], [0], [0]);
+varvec: matrix([x], [y], [z]);
+/* Invertible matrix to get linear indep vectors from */
+M: matrix([1, 0, 0],[rand(5)-2, 1, 0],[rand(5)-2,rand([-1,1]), 1]).matrix([1, rand(5)-2, rand([-1,1])],[0, 1, rand([-1,1])],[0, 0, 1]);
+/* linearly independent vectors */
+k1: col(M, 1);
+k2: col(M, 2);
+k3: col(M, 3);
+A: rand(matrix([4],[4],[4])) - matrix([1],[1],[1]);
+B: A+k1;
+C: A+k2;
+/* our plane is t1*k1 + t2*k2 + A for t1, t2 real numbers */
+/* Cartesian equation */
+plane_eqn: plane_vec_to_cartesian(A, k1, k2);
+
+[b1u, b2u]: orthogonalize([k1, k2]);
+[ta_b1, ta_b2]: normalize([b1u, b2u]);
+ta_b3_pre: normal_vec(k1, k2);
+ta_b3: normalize(ta_b3_pre);
+ta_b12: cols_to_matrix([ta_b1, ta_b2]);
+ta_b123: cols_to_matrix([ta_b1, ta_b2, ta_b3]);
+ta_plane_eqn: plane_eqn;
+ta_mcqcollinear:random_permutation([
+  [1, false, castext("[[lang code='it']]\\(\\vec{OA}\\) e \\(\\vec{OB}\\) sono linearmente indipendenti[[/lang]][[lang code='en,other']]\\(\\vec{OA}\\) and \\(\\vec{OB}\\) are linearly independent[[/lang]]")], 
+  [2, false, castext("[[lang code='it']]\\(\\vec{OA}\\), \\(\\vec{OB}\\) e \\(\\vec{OC}\\) sono linearmente indipendenti[[/lang]][[lang code='en,other']]\\(\\vec{OA}\\), \\(\\vec{OB}\\) and \\(\\vec{OC}\\) are linearly independent[[/lang]]")], 
+  [3, true, castext("[[lang code='it']]\\(\\vec{AB}\\) e \\(\\vec{AC}\\) sono linearmente indipendenti[[/lang]][[lang code='en,other']]\\(\\vec{AB}\\) and  \\(\\vec{AC}\\) are linearly independent[[/lang]]")],
+  [4, false, castext("[[lang code='it']]\\(\\vec{AB}\\), \\(\\vec{BC}\\) e \\(\\vec{CA}\\) <b>non</b> sono linearmente indipendenti[[/lang]][[lang code='en,other']]\\(\\vec{AB}\\), \\(\\vec{BC}\\) and \\(\\vec{CA}\\) are <b>not</b> linearly independent[[/lang]]")]
+]);
+
+/* Worked solution */
+cart_mat: addcol(k1, k2, varvec-A);
+cart_det: expand(determinant(cart_mat));
+]]></text>
+    </questionvariables>
+    <specificfeedback format="html">
+      <text></text>
+    </specificfeedback>
+    <questionnote format="moodle_auto_format">
+      <text><![CDATA[\(A={@A@},\qquad B={@B@}, \qquad C={@C@}\)<br>
+Plane: {@plane_eqn@}<br>
+Basis: {@ta_b1@}, {@ta_b2@}, {@ta_b3@}]]></text>
+    </questionnote>
+    <questiondescription format="html">
+      <text></text>
+    </questiondescription>
+    <questionsimplify>1</questionsimplify>
+    <assumepositive>0</assumepositive>
+    <assumereal>0</assumereal>
+    <prtcorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:green;"><i class="fa fa-check"></i></span> Risposta esatta, bene.]]></text>
+    </prtcorrect>
+    <prtpartiallycorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:orange;"><i class="fa fa-adjust"></i></span> Risposta parzialmente corretta.]]></text>
+    </prtpartiallycorrect>
+    <prtincorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:red;"><i class="fa fa-times"></i></span>
+Risposta errata.]]></text>
+    </prtincorrect>
+    <decimals>.</decimals>
+    <scientificnotation>*10</scientificnotation>
+    <multiplicationsign>dot</multiplicationsign>
+    <sqrtsign>1</sqrtsign>
+    <complexno>i</complexno>
+    <inversetrig>cos-1</inversetrig>
+    <logicsymbol>lang</logicsymbol>
+    <matrixparens>[</matrixparens>
+    <isbroken>0</isbroken>
+    <variantsselectionseed></variantsselectionseed>
+    <input>
+      <name>ans_b1</name>
+      <type>matrix</type>
+      <tans>ta_b1</tans>
+      <boxsize>5</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans_b2</name>
+      <type>matrix</type>
+      <tans>ta_b2</tans>
+      <boxsize>5</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans_b3</name>
+      <type>matrix</type>
+      <tans>ta_b3</tans>
+      <boxsize>5</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans_mcqcollinear</name>
+      <type>radio</type>
+      <tans>ta_mcqcollinear</tans>
+      <boxsize>15</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>0</mustverify>
+      <showvalidation>0</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans_plane_eqn</name>
+      <type>algebraic</type>
+      <tans>ta_plane_eqn</tans>
+      <boxsize>20</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>1</showvalidation>
+      <options></options>
+    </input>
+    <prt>
+      <name>prt_b12</name>
+      <value>3.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text>ans_b12: cols_to_matrix([ans_b1, ans_b2]);
+is_linindep: lin_indp(ans_b12);
+is_samesubspace: subspace_equivp(ans_b12, ta_b12);
+is_orthogonal: orthogonal_columnsp(ans_b12);
+is_orthonormal: orthonormal_columnsp(ans_b12);</text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>is_linindep</sans>
+        <tans>true</tans>
+        <testoptions></testoptions>
+        <quiet>1</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>1</truenextnode>
+        <trueanswernote>prt_b12-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt_b12-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text>Your vectors are not linearly independent and thus do not form a basis.</text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>1</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>is_samesubspace</sans>
+        <tans>true</tans>
+        <testoptions></testoptions>
+        <quiet>1</quiet>
+        <truescoremode>+</truescoremode>
+        <truescore>0.5</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>2</truenextnode>
+        <trueanswernote>prt_b12-2-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt_b12-2-F</falseanswernote>
+        <falsefeedback format="html">
+          <text>Your vectors do not span the plane \(p\).</text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>2</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>is_orthogonal</sans>
+        <tans>true</tans>
+        <testoptions></testoptions>
+        <quiet>1</quiet>
+        <truescoremode>+</truescoremode>
+        <truescore>0.3</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>3</truenextnode>
+        <trueanswernote>prt_b12-3-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt_b12-3-F</falseanswernote>
+        <falsefeedback format="html">
+          <text>Your vectors are not orthogonal.</text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>3</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>is_orthonormal</sans>
+        <tans>true</tans>
+        <testoptions></testoptions>
+        <quiet>1</quiet>
+        <truescoremode>+</truescoremode>
+        <truescore>0.2</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt_b12-4-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt_b12-4-F</falseanswernote>
+        <falsefeedback format="html">
+          <text>Your vectors are not normalized.</text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prt_b123</name>
+      <value>2.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text>is_orthogonal: is(ratsimp(ans_b1.ans_b3) = 0 and ratsimp(ans_b2.ans_b3) = 0);
+is_normalized: is(ratsimp(ans_b3.ans_b3) = 1);</text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>is_orthogonal</sans>
+        <tans>true</tans>
+        <testoptions></testoptions>
+        <quiet>1</quiet>
+        <truescoremode>+</truescoremode>
+        <truescore>0.7</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>1</truenextnode>
+        <trueanswernote>prt_b123-2-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt_b123-2-F</falseanswernote>
+        <falsefeedback format="html">
+          <text>Your vector \(b_3\) is not orthogonal to \(b_1\) and \(b_2\).</text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>1</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>is_normalized</sans>
+        <tans>true</tans>
+        <testoptions></testoptions>
+        <quiet>1</quiet>
+        <truescoremode>+</truescoremode>
+        <truescore>0.3</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt_b123-3-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt_b123-3-F</falseanswernote>
+        <falsefeedback format="html">
+          <text>Your vector \(b_3\) is not normalized.</text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prt_mcqcollinear</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text></text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans_mcqcollinear</sans>
+        <tans>mcq_correct(ta_mcqcollinear)[1]</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt1-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prt_plane_eqn</name>
+      <value>2.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text></text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans_plane_eqn</sans>
+        <tans>ta_plane_eqn</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt_plane_eqn-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt_plane_eqn-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <deployedseed>771383563</deployedseed>
+    <deployedseed>707342888</deployedseed>
+    <deployedseed>112023775</deployedseed>
+    <deployedseed>914624976</deployedseed>
+    <deployedseed>627179747</deployedseed>
+    <deployedseed>995452419</deployedseed>
+    <deployedseed>1655344778</deployedseed>
+    <deployedseed>2136912437</deployedseed>
+    <deployedseed>1691113770</deployedseed>
+    <deployedseed>1812550808</deployedseed>
+    <deployedseed>1472844798</deployedseed>
+    <deployedseed>804444029</deployedseed>
+    <deployedseed>1845053407</deployedseed>
+    <deployedseed>320504030</deployedseed>
+    <deployedseed>1130150720</deployedseed>
+    <deployedseed>1398301874</deployedseed>
+    <deployedseed>552666207</deployedseed>
+    <deployedseed>1652160844</deployedseed>
+    <deployedseed>378297074</deployedseed>
+    <qtest>
+      <testcase>1</testcase>
+      <description>Test case assuming the teacher's input gets full marks.</description>
+      <testinput>
+        <name>ans_b1</name>
+        <value>ta_b1</value>
+      </testinput>
+      <testinput>
+        <name>ans_b2</name>
+        <value>ta_b2</value>
+      </testinput>
+      <testinput>
+        <name>ans_b3</name>
+        <value>ta_b3</value>
+      </testinput>
+      <testinput>
+        <name>ans_mcqcollinear</name>
+        <value>first(mcq_correct(ta_mcqcollinear))</value>
+      </testinput>
+      <testinput>
+        <name>ans_plane_eqn</name>
+        <value>ta_plane_eqn</value>
+      </testinput>
+      <expected>
+        <name>prt_b12</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty></expectedpenalty>
+        <expectedanswernote>prt_b12-4-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt_b123</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty></expectedpenalty>
+        <expectedanswernote>prt_b123-3-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt_mcqcollinear</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty></expectedpenalty>
+        <expectedanswernote>prt1-1-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt_plane_eqn</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty></expectedpenalty>
+        <expectedanswernote>prt_plane_eqn-1-T</expectedanswernote>
+      </expected>
+    </qtest>
+    <tags>
+      <tag><text>units</text>
+</tag>
+    </tags>
+  </question>
+</quiz>

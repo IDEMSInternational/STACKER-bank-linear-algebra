@@ -1,0 +1,479 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<quiz>
+  <question type="stack">
+    <name>
+      <text>Solving a system by determinant method</text>
+    </name>
+    <questiontext format="moodle_auto_format">
+      <text><![CDATA[<p>Solve by determinant the system</p>
+<p>\({@expr1@}\)</p>
+<p>\({@expr2@}\)</p>
+<p><b>Step \(1:\)</b> First, find the determinant of \(D\) of the matrix \(M\) of coefficients</p>
+<p>\(D=\text{det}{@D@}=\)[[input:ans1]] [[validation:ans1]] [[feedback:prt1]] </p>
+<p>This implies that the system has a unique solution.</p>
+<p>Now to obtain \(x\) and \(y\), let \(N_x\) be the matrix \(M\) with the first column replaced by the coefficients on the RHS, and similarly \(N_y:\)</p>
+<p><p><b>Step \(2:\)</b> Find the value of \(x\)</p>
+<p>\(x=\frac{\text{det} N_x}{D}=\frac{\text{det}{@Nx@}}{@matrix_determinant@}=\) [[input:ans2]] [[validation:ans2]] [[feedback:prt2]] </p>
+<p><b>Step \(3:\)</b> Find the value of \(y\)</p>
+<br>\(N_y=\)[[input:ans3]] [[validation:ans3]] [[feedback:prt3]]
+<p>\(y=\frac{\text{det} N_y}{D}=\) [[input:ans4]] [[validation:ans4]] [[feedback:prt4]] </p>
+<p></p>
+<p></p>]]></text>
+    </questiontext>
+    <generalfeedback format="moodle_auto_format">
+      <text><![CDATA[<p><h3>worked solution</h3></p>
+<p><b>Step \(1:\)</b> First, find the determinant of \(D\) of the matrix \(M\) of coefficients</p>
+<p>\(D=\text{det}{@D@}={@matrix_determinant@}\)</p>
+<p>This implies that the system has a unique solution.</p>
+<p>Now to obtain \(x\) and \(y\), let \(N_x\) be the matrix \(M\) with the first column replaced by the coefficients on the RHS, and similarly \(N_y:\)</p>
+<p><p><b>Step \(2:\)</b> Find the value of \(x\)</p>
+<p>\(x=\frac{\text{det} N_x}{D}=\frac{\text{det}{@Nx@}}{@matrix_determinant@}={@value_x@}\)</p>
+<p><b>Step \(3:\)</b> Find the value of \(y\)</p>
+<br>\(N_y={@Ny@}\) 
+<p>\(y=\frac{\text{det} N_y}{D}={@ta4@}\)</p>]]></text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.1000000</penalty>
+    <hidden>0</hidden>
+    <idnumber></idnumber>
+    <stackversion>
+      <text>2023060500</text>
+    </stackversion>
+    <questionvariables>
+      <text>/*invertible matrix*/
+D: rand(matrix([3,2],[3,4]));
+while determinant(D) = 0 do D: rand(matrix([3,2],[3,4]));
+D;
+a:D[1,1]; /*first entry in the first row*/
+b:D[1,2]; /*second  entry in the in the first row*/ 
+c:D[2,1]; /*first entry in the second row*/
+d:D[2,2]; /*second  entry in the second row*/
+value_x:rand(4)+2;
+value_y:rand(4)+3;
+Coef_e:(a*value_x)+(b*value_y); /*value of -3 in the equation 1*/
+Coef_f:(c*value_x)+(d*value_y); /*value of 9 in the equation 2*/
+expr1:a*x+b*y=Coef_e;
+expr2:c*x+d*y=Coef_f;
+matrix_determinant:(a*d)-(b*c); /*determinant of the matrix formed*/
+Nx:matrix([Coef_e,b],[Coef_f,d]); /*matrix Nx*/
+determinant_Nx:(Coef_e*d)-(b*Coef_f); /*determinant of Nx*/
+/*value of y variables*/
+Ny:matrix([a,Coef_e],[c,Coef_f]); /*matrix Ny*/
+determinant_Ny:(a*Coef_f)-(Coef_e*c); /*determinant of y*/
+/*worked solution variables*/
+ta3:Ny;
+ta4:value_y;
+
+
+/*possible mistakes*/
+mistake_1:(b*c)-(a*d);
+mistake_2:(b*Coef_f)-(Coef_e*d);
+mistake_3:(Coef_e*c)-(a*Coef_f);</text>
+    </questionvariables>
+    <specificfeedback format="html">
+      <text></text>
+    </specificfeedback>
+    <questionnote format="moodle_auto_format">
+      <text><![CDATA[<p>Solve by determinant the system</p>
+<p>\({@expr1@}\)</p>
+<p>\({@expr2@}\)</p>]]></text>
+    </questionnote>
+    <questiondescription format="moodle_auto_format">
+      <text><![CDATA[<p id="author">Emmaculate Odhiambo</p>
+<p id="concept">N/A</p>
+<p id="reviewer"></p>
+<p id="reviewer"></p>
+<p id="description"> This question focuses on solving a system of equations using determinants. The given system consists of two equations, and the goal is to find the values of the variables (x and y) that satisfy the system. By following a step-by-step process, which involves calculating determinants and substituting values, we aim to find the unique solution for the system.</p>]]></text>
+    </questiondescription>
+    <questionsimplify>1</questionsimplify>
+    <assumepositive>0</assumepositive>
+    <assumereal>0</assumereal>
+    <prtcorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:green;"><i class="fa fa-check"></i></span> Correct answer, well done.]]></text>
+    </prtcorrect>
+    <prtpartiallycorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:orange;"><i class="fa fa-adjust"></i></span> Your answer is partially correct.]]></text>
+    </prtpartiallycorrect>
+    <prtincorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:red;"><i class="fa fa-times"></i></span> Incorrect answer.]]></text>
+    </prtincorrect>
+    <decimals>.</decimals>
+    <scientificnotation>*10</scientificnotation>
+    <multiplicationsign>dot</multiplicationsign>
+    <sqrtsign>1</sqrtsign>
+    <complexno>i</complexno>
+    <inversetrig>cos-1</inversetrig>
+    <logicsymbol>lang</logicsymbol>
+    <matrixparens>[</matrixparens>
+    <isbroken>0</isbroken>
+    <variantsselectionseed></variantsselectionseed>
+    <input>
+      <name>ans1</name>
+      <type>algebraic</type>
+      <tans>matrix_determinant</tans>
+      <boxsize>15</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans2</name>
+      <type>algebraic</type>
+      <tans>value_x</tans>
+      <boxsize>15</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans3</name>
+      <type>matrix</type>
+      <tans>ta3</tans>
+      <boxsize>15</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans4</name>
+      <type>algebraic</type>
+      <tans>ta4</tans>
+      <boxsize>15</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <prt>
+      <name>prt1</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text>/*node 1:checks for the correct answer*/
+/*node 2:Finding the determinant by subtracting the product of the right diagonal from the left diagonal*/
+mistake_1:(b*c)-(a*d);</text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans1</sans>
+        <tans>matrix_determinant</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>1</falsenextnode>
+        <falseanswernote>prt1-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>1</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans1</sans>
+        <tans>mistake_1</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>+</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-2-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p>When finding determinant of matrix you should subtract the left diagonal from the right diagonal
+
+</p>]]></text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt1-2-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prt2</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text>/*node 1:checks for the correct answer*/
+/*node 2:Finding the determinant by subtracting the product of the right diagonal from the left diagonal*/
+mistake_2:(b*Coef_f)-(Coef_e*d);</text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans2</sans>
+        <tans>value_x</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt2-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>1</falsenextnode>
+        <falseanswernote>prt2-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>1</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans2</sans>
+        <tans>mistake_2</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>+</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt2-2-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p>When finding determinant of matrix you should subtract the left diagonal from the right diagonal</p>]]></text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt2-2-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prt3</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text>/*node 1:checks for the correct answer*/
+/*node 2:Forming matrix Ny with the first column replaced by the coefficients on the LHS, and similarly :*/
+mistake_3:(Coef_e*c)-(a*Coef_f);</text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans3</sans>
+        <tans>ta3</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt3-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>1</falsenextnode>
+        <falseanswernote>prt3-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>1</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans3</sans>
+        <tans>mistake_3</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>+</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt3-2-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p>When finding determinant of matrix you should subtract the left diagonal from the right diagonal</p>]]></text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt3-2-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prt4</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text></text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans4</sans>
+        <tans>ta4</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt4-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt4-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <deployedseed>721883359</deployedseed>
+    <deployedseed>1071097477</deployedseed>
+    <deployedseed>1175526947</deployedseed>
+    <deployedseed>2127819349</deployedseed>
+    <deployedseed>1866352138</deployedseed>
+    <deployedseed>2139625585</deployedseed>
+    <deployedseed>812900013</deployedseed>
+    <deployedseed>564011927</deployedseed>
+    <deployedseed>2060380356</deployedseed>
+    <deployedseed>110180323</deployedseed>
+    <deployedseed>312778212</deployedseed>
+    <deployedseed>812491186</deployedseed>
+    <deployedseed>1049650581</deployedseed>
+    <deployedseed>355580124</deployedseed>
+    <deployedseed>1754636388</deployedseed>
+    <deployedseed>938646861</deployedseed>
+    <deployedseed>2107200971</deployedseed>
+    <deployedseed>738159849</deployedseed>
+    <deployedseed>487072621</deployedseed>
+    <deployedseed>2003583683</deployedseed>
+    <deployedseed>572770347</deployedseed>
+    <deployedseed>279804655</deployedseed>
+    <deployedseed>1356885706</deployedseed>
+    <deployedseed>1487067074</deployedseed>
+    <deployedseed>437703780</deployedseed>
+    <deployedseed>826804670</deployedseed>
+    <deployedseed>1985778687</deployedseed>
+    <deployedseed>1656789788</deployedseed>
+    <deployedseed>1564620661</deployedseed>
+    <deployedseed>1531734599</deployedseed>
+    <deployedseed>731381944</deployedseed>
+    <deployedseed>740639370</deployedseed>
+    <deployedseed>535683623</deployedseed>
+    <qtest>
+      <testcase>1</testcase>
+      <description></description>
+      <testinput>
+        <name>ans1</name>
+        <value>matrix_determinant</value>
+      </testinput>
+      <testinput>
+        <name>ans2</name>
+        <value>value_x</value>
+      </testinput>
+      <testinput>
+        <name>ans3</name>
+        <value>ta3</value>
+      </testinput>
+      <testinput>
+        <name>ans4</name>
+        <value>ta4</value>
+      </testinput>
+      <expected>
+        <name>prt1</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt1-1-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt2</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt2-1-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt3</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt3-1-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt4</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt4-1-T</expectedanswernote>
+      </expected>
+    </qtest>
+  </question>
+</quiz>

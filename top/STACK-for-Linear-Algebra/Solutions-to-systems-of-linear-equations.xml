@@ -1,0 +1,390 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<quiz>
+  <question type="stack">
+    <name>
+      <text>Solutions to systems of linear equations</text>
+    </name>
+    <questiontext format="html">
+      <text><![CDATA[<p>Given that \(
+\left\{ \begin{array}{r}
+{@a1*x_1+b1*x_2+c1*x_3@} & = {@d1@} \\
+{@b2*x_2+c2*x_3@} &= {@d2@} \\
+{@x_3@} & = {@tax3@}
+\end{array}\right.
+\)</p>
+<p>find&nbsp;\(x_{1}\) and&nbsp;\(x_{2}\) using Inverse method.<br></p>
+<p>\(x_{1} = \) [[input:ans1]] [[validation:ans1]]</p>
+<p>\(x_{2} = \) [[input:ans2]] [[validation:ans2]]</p>
+<p>[[feedback:prt1]]</p>]]></text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text><![CDATA[<h3>Worked Solution</h3>
+<p>Given the system of equations:</p>
+<p>\(
+\left\{ \begin{array}{r}
+{@a1*x_1+b1*x_2+c1*x_3@} & = {@d1@} \\
+{@b2*x_2+c2*x_3@} &= {@d2@} \\
+{@x_3@} & = {@tax3@}
+\end{array}\right.
+\)</p>
+
+<p>We can represent this system of equations in matrix form as:</p>
+<p>\(
+\begin{bmatrix}
+{@a1@} & {@b1@} & {@c1@} \\
+0 & {@b2@} & {@c2@} \\
+0 & 0 & 1
+\end{bmatrix}
+\begin{bmatrix}
+x_1 \\
+x_2 \\
+x_3
+\end{bmatrix}
+=
+\begin{bmatrix}
+{@d1@} \\
+{@d2@} \\
+{@tax3@}
+\end{bmatrix}
+\)</p>
+
+<p>To solve for \(x_1\) and \(x_2\), we'll use the inverse matrix method. First, let's find the inverse of the coefficient matrix:</p>
+<p>\(
+\begin{bmatrix}
+{@a1@} & {@b1@} & {@c1@} \\
+0 & {@b2@} & {@c2@} \\
+0 & 0 & 1
+\end{bmatrix}^{-1}
+=
+\begin{bmatrix}
+\frac{1}{{@a1@}} & -\frac{{@b1@}}{{{@a1@} \times {@b2@}}} & \frac{({@b1@} \times {@c2@})-({@b2@} \times {@c1@})}{{{@a1@} \times {@b2@}}} \\
+0 & \frac{1}{{@b2@}} & -\frac{{@c2@}}{{{@b2@}}} \\
+0 & 0 & 1
+\end{bmatrix}
+\)</p>
+
+<p>Now, we can multiply both sides of the matrix equation by the inverse of the coefficient matrix:</p>
+<p>\(
+\begin{bmatrix}
+x_1 \\
+x_2 \\
+x_3
+\end{bmatrix}
+=
+\begin{bmatrix}
+{@1/a1@} & {@-(b1/(a1*b2))@} & {@((b1*c2)-(b2*c1))/(a1*b2)@} \\
+0 & {@1/b2@} & {@-(c2/b2)@} \\
+0 & 0 & 1
+\end{bmatrix}
+\begin{bmatrix}
+{@d1@} \\
+{@d2@} \\
+{@tax3@}
+\end{bmatrix}
+\)</p>
+
+<p>Simplifying the matrix multiplication gives us:</p>
+<p>\(
+\begin{bmatrix}
+x_1 \\
+x_2 \\
+x_3
+\end{bmatrix}
+=
+\begin{bmatrix}
+{@(1/a1)*d1@} + {@-(b1/(a1*b2))*d2@} + {@(((b1*c2)-(b2*c1))/(a1*b2))*tax3@} \\
+0 + {@(1/b2)*d2@} + {@-(c2/b2)*tax3@} \\
+0 + 0 + {@1*tax3@}
+\end{bmatrix}=
+\begin{bmatrix}
+{@(1/a1)*d1+(-(b1/(a1*b2))*d2)+(((b1*c2)-(b2*c1))/(a1*b2))*tax3@} \\
+ {@(1/b2)*d2+(-(c2/b2)*tax3)@} \\
+ {@1*tax3@}
+\end{bmatrix}
+\)</p>
+
+<p>So, the solution for \(x_1\) and \(x_2\) in terms of the given variables is:</p>
+<p>\(x_1 = {@(1/a1)*d1+(-(b1/(a1*b2))*d2)+(((b1*c2)-(b2*c1))/(a1*b2))*tax3@}\)</p>
+<p>\(x_2 ={@(d2/b2) - (c2*tax3)/b2@}\)</p>]]></text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.1000000</penalty>
+    <hidden>0</hidden>
+    <idnumber></idnumber>
+    <stackversion>
+      <text>2023060500</text>
+    </stackversion>
+    <questionvariables>
+      <text>ordergreat(x_1,x_2,x_3);
+tax1: rand_with_step(-5,5,1);
+tax2: rand_with_step(-5,5,1);
+tax3: rand_with_prohib(-5,5,[0]);
+a1: rand_with_prohib(-5,5,[0]);
+b1: rand([-1,1])*2
+c1: rand_with_prohib(-5,5,[0]);
+b2: rand([-1,1])*3;
+c2: rand_with_prohib(-5,5,[0]);
+d1: a1*tax1+b1*tax2+c1*tax3;
+d2: b2*tax2+c2*tax3;
+eq1: a1*x_1+b1*x_2+c1*x_3 = d1;
+eq2: b2*x_2+c2*x_3 = d2;
+eq3: x_3 = tax3;</text>
+    </questionvariables>
+    <specificfeedback format="html">
+      <text></text>
+    </specificfeedback>
+    <questionnote format="moodle_auto_format">
+      <text><![CDATA[<p>Given that \(
+\left\{ \begin{array}{r}
+{@a1*x_1+b1*x_2+c1*x_3@} & = {@d1@} \\
+{@b2*x_2+c2*x_3@} &= {@d2@} \\
+{@x_3@} & = {@tax3@}
+\end{array}\right.
+\)</p>
+<p> \(x_{1} ={@tax1@} \), \(x_{2} ={@tax2@} \) </p>]]></text>
+    </questionnote>
+    <questiondescription format="moodle_auto_format">
+      <text><![CDATA[<p id="author">Emmaculate Odhiambo </p>
+<p id="concept"> N/A </p>
+<p id="reviewer">Nixson Kiplagat</p>
+<p id="reviewer">Juma Zevick</p>
+<p id="description"> Given systems of linear equations, need to find the values of x_1 and x_2 using inverse method </p>]]></text>
+    </questiondescription>
+    <questionsimplify>1</questionsimplify>
+    <assumepositive>0</assumepositive>
+    <assumereal>0</assumereal>
+    <prtcorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:green;"><i class="fa fa-check"></i></span> Correct answer, well done.]]></text>
+    </prtcorrect>
+    <prtpartiallycorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:orange;"><i class="fa fa-adjust"></i></span> Your answer is partially correct.]]></text>
+    </prtpartiallycorrect>
+    <prtincorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:red;"><i class="fa fa-times"></i></span> Incorrect answer.]]></text>
+    </prtincorrect>
+    <decimals>.</decimals>
+    <scientificnotation>*10</scientificnotation>
+    <multiplicationsign>dot</multiplicationsign>
+    <sqrtsign>1</sqrtsign>
+    <complexno>i</complexno>
+    <inversetrig>cos-1</inversetrig>
+    <logicsymbol>lang</logicsymbol>
+    <matrixparens>[</matrixparens>
+    <isbroken>0</isbroken>
+    <variantsselectionseed></variantsselectionseed>
+    <input>
+      <name>ans1</name>
+      <type>algebraic</type>
+      <tans>tax1</tans>
+      <boxsize>5</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans2</name>
+      <type>algebraic</type>
+      <tans>tax2</tans>
+      <boxsize>5</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <prt>
+      <name>prt1</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text>/*Node 1: Checks for the correct answer of x1 */
+/*Node 1: Checks for the correct answer of x2 */</text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>Checks for the correct answer of x1 </description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans1</sans>
+        <tans>tax1</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>+</truescoremode>
+        <truescore>0.5</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>1</truenextnode>
+        <trueanswernote>prt1-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>+</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>1</falsenextnode>
+        <falseanswernote>prt1-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>1</name>
+        <description>Checks for the correct answer of x2</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans2</sans>
+        <tans>tax2</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>+</truescoremode>
+        <truescore>0.5</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-2-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt1-2-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <deployedseed>1450520379</deployedseed>
+    <deployedseed>1315571543</deployedseed>
+    <deployedseed>635765946</deployedseed>
+    <deployedseed>1036727585</deployedseed>
+    <deployedseed>1605754156</deployedseed>
+    <deployedseed>484712357</deployedseed>
+    <deployedseed>1401449961</deployedseed>
+    <deployedseed>491342972</deployedseed>
+    <deployedseed>173106754</deployedseed>
+    <deployedseed>367287079</deployedseed>
+    <deployedseed>41293355</deployedseed>
+    <deployedseed>1177833069</deployedseed>
+    <deployedseed>649826375</deployedseed>
+    <deployedseed>404729481</deployedseed>
+    <deployedseed>1948728521</deployedseed>
+    <deployedseed>1453094889</deployedseed>
+    <deployedseed>1854827364</deployedseed>
+    <deployedseed>1072803243</deployedseed>
+    <deployedseed>25766917</deployedseed>
+    <deployedseed>2096101716</deployedseed>
+    <deployedseed>1198174794</deployedseed>
+    <deployedseed>1233314827</deployedseed>
+    <deployedseed>402812373</deployedseed>
+    <deployedseed>264236122</deployedseed>
+    <deployedseed>1223035669</deployedseed>
+    <deployedseed>573653034</deployedseed>
+    <deployedseed>1743316302</deployedseed>
+    <deployedseed>789561788</deployedseed>
+    <deployedseed>1267866422</deployedseed>
+    <deployedseed>1430120514</deployedseed>
+    <deployedseed>466276174</deployedseed>
+    <deployedseed>1252000098</deployedseed>
+    <deployedseed>836953584</deployedseed>
+    <deployedseed>2031361398</deployedseed>
+    <deployedseed>526794969</deployedseed>
+    <deployedseed>1423117671</deployedseed>
+    <deployedseed>1857159226</deployedseed>
+    <deployedseed>2099311271</deployedseed>
+    <deployedseed>225107373</deployedseed>
+    <deployedseed>418455206</deployedseed>
+    <deployedseed>225978405</deployedseed>
+    <deployedseed>703426958</deployedseed>
+    <deployedseed>927872110</deployedseed>
+    <deployedseed>1296949242</deployedseed>
+    <deployedseed>127384810</deployedseed>
+    <deployedseed>1978357975</deployedseed>
+    <deployedseed>158276569</deployedseed>
+    <deployedseed>1417905786</deployedseed>
+    <deployedseed>2016441975</deployedseed>
+    <deployedseed>88108089</deployedseed>
+    <deployedseed>517141750</deployedseed>
+    <deployedseed>297953753</deployedseed>
+    <deployedseed>634573294</deployedseed>
+    <deployedseed>1942163696</deployedseed>
+    <deployedseed>1828902851</deployedseed>
+    <deployedseed>537736635</deployedseed>
+    <deployedseed>514360981</deployedseed>
+    <deployedseed>1533359797</deployedseed>
+    <deployedseed>611313251</deployedseed>
+    <deployedseed>1200108766</deployedseed>
+    <deployedseed>160470492</deployedseed>
+    <deployedseed>2087247774</deployedseed>
+    <deployedseed>470646065</deployedseed>
+    <deployedseed>215904663</deployedseed>
+    <deployedseed>1263973900</deployedseed>
+    <deployedseed>702455048</deployedseed>
+    <deployedseed>778225198</deployedseed>
+    <deployedseed>241404099</deployedseed>
+    <deployedseed>2048112296</deployedseed>
+    <deployedseed>276678002</deployedseed>
+    <deployedseed>35986870</deployedseed>
+    <deployedseed>112718489</deployedseed>
+    <deployedseed>516082245</deployedseed>
+    <deployedseed>246854297</deployedseed>
+    <deployedseed>1923725369</deployedseed>
+    <deployedseed>439740330</deployedseed>
+    <deployedseed>19103398</deployedseed>
+    <deployedseed>1963828286</deployedseed>
+    <deployedseed>704097589</deployedseed>
+    <deployedseed>1285159103</deployedseed>
+    <deployedseed>155457800</deployedseed>
+    <deployedseed>1482960750</deployedseed>
+    <deployedseed>1556241641</deployedseed>
+    <deployedseed>1290460698</deployedseed>
+    <deployedseed>250488597</deployedseed>
+    <deployedseed>1853667558</deployedseed>
+    <deployedseed>1140544489</deployedseed>
+    <deployedseed>1528959317</deployedseed>
+    <deployedseed>875495390</deployedseed>
+    <deployedseed>1310114895</deployedseed>
+    <deployedseed>996501472</deployedseed>
+    <deployedseed>902467258</deployedseed>
+    <deployedseed>145267421</deployedseed>
+    <deployedseed>341325663</deployedseed>
+    <deployedseed>1001165556</deployedseed>
+    <deployedseed>1208058891</deployedseed>
+    <deployedseed>1667390341</deployedseed>
+    <deployedseed>342028789</deployedseed>
+    <deployedseed>234061992</deployedseed>
+    <deployedseed>2008112015</deployedseed>
+    <qtest>
+      <testcase>1</testcase>
+      <description></description>
+      <testinput>
+        <name>ans1</name>
+        <value>tax1</value>
+      </testinput>
+      <testinput>
+        <name>ans2</name>
+        <value>tax2</value>
+      </testinput>
+      <expected>
+        <name>prt1</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt1-2-T</expectedanswernote>
+      </expected>
+    </qtest>
+  </question>
+</quiz>

@@ -1,0 +1,9 @@
+GOAL: The student completes a guided proof that a 2x2 matrix with a single repeated eigenvalue and a one-dimensional eigenspace is not diagonalizable.
+DESCRIPTION: The student is shown a 2x2 integer matrix A and the matrix A - λI. Then they: type the characteristic polynomial det(A - λI), with λ typed as lambda; give the repeated eigenvalue; enter the 2x2 matrix A - λI with that eigenvalue substituted (a matrix box); pick "one-dimensional", "two-dimensional" or "three-dimensional" for the eigenspace; and pick "linearly independent" or "linearly dependent" to finish the sentence "A does not have two ___ eigenvectors". The text also shows an eigenvector (x_1, x_2).
+STRUCTURE: Five boxes shown together, one tree each (`prt1` to `prt5`), each marked on its own with no follow-through.
+RANDOMIZATION: `beta` is 1 to 6 and J is the Jordan block [[beta,1],[0,beta]]. `M` is a 2x2 matrix with entries -2 to 2, redrawn until its determinant is ±1, and A = M·J·M^(-1), so A is an integer matrix with the single eigenvalue `beta`. The order of the dropdown options is shuffled.
+ANSWER TESTS: `ans1` must be algebraically equivalent to (a11-λ)(a22-λ) - a21·a12, so any expanded or factored form counts. `ans2` must equal `beta`. `ans3` must equal A - beta·I entry by entry, any equivalent form. `ans4` must be "one-dimensional" and `ans5` "linearly independent".
+FEEDBACK: Right or wrong only. The worked solution expands the characteristic equation to (λ - beta)^2 = 0, writes the eigenvector equations, gives the eigenvector (the first column of `M`), and states the conclusion.
+KEYWORDS: characteristic polynomial, repeated eigenvalues, eigenspaces, linear independence, diagonalizability, not diagonalizable, repeated eigenvalue, eigenspace, eigenvector, characteristic polynomial, defective matrix
+
+<!-- written from the question by Claude Opus, 2026-11-29; edit it and the build keeps your text -->

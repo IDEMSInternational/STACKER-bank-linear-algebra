@@ -1,0 +1,269 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<quiz>
+  <question type="stack">
+    <name>
+      <text>Change of basis matrix polynomials</text>
+    </name>
+    <questiontext format="html">
+      <text><![CDATA[<p>Let \(U = \{{@u1@}, {@u2@}, {@u3@}, {@u4@}\}\) and \(V = \{{@v1@}, {@v2@}, {@v3@}, {@v4@}\}\)</p>
+<p>\(U\) and \(V\) are bases for \(P_3\), the vector space of all polynomials of degree less than or equal to \(3\).</p>
+<p>Find the change of basis matrix from \(V\) to \(U\).</p>
+<p>[[input:ans1]] [[validation:ans1]][[feedback:prt1]]</p>]]></text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text><![CDATA[<h3>Worked Solution</h3>
+<p>\(U= \{{@u1@}, {@u2@}, {@u3@}, {@u4@}\}\) and \(V = \{{@v1@}, {@v2@}, {@v3@}, {@v4@}\}\)</p>
+<p>To get the change of basis matrix, we write vectors of \(V\) as a linear combination of vectors of \(U\).</p>
+<p>Let \(u_1={@u1@}, \, u_2={@u2@}, \, u_3={@u3@}, \, u_4={@u4@}\)</p>
+<p>and \(v_1={@v1@}, \, v_2={@v2@}, \, v_3={@v3@}, \, v_4={@v4@}\)</p>
+<p>We notice that from \(U\), we can write the standard basis vectors of \(P_3\) as follows:</p>
+<p>\(e_1 = 1={@e1_from_U@}\)</p>
+<p>\(e_2 = x={@e2_from_U@}\)</p>
+<p>\(e_3 = x^2={@e3_from_U@}\)</p>
+<p>\(e_4 = x^3={@e4_from_U@}\)</p>
+<p>Using these, we can also write the basis vectors of \(V\) in terms of the vectors of \(U\):</p>
+<p>\(v_1 = {@v1@}={@v1_from_U@}\)</p>
+<p>\(v_2 = {@v2@}={@v2_from_U@}\)</p>
+<p>\(v_3 = {@v3@}={@v3_from_U@}\)</p>
+<p>\(v_4 = {@v4@}={@v4_from_U@}\)</p>
+<p>By looking at the coefficients above, we see that</p>
+<p>\([v_1]_U={@chVU1@}\), \([v_2]_U={@chVU2@}\), \([v_3 ]_U={@chVU3@}\), \([v_4 ]_U={@chVU4@}\)</p>
+<p>Putting the above coefficient vectors into a matrix gives the basis change matrix:</p>
+<p> \(A_{V \to U}={@ta@} \)</p>
+<p>You can check the correctness by verifying that \((A_{V \to U})v_i = u_i\) for \(i=1,2,3,4\).</p>]]></text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.1000000</penalty>
+    <hidden>0</hidden>
+    <idnumber></idnumber>
+    <stackversion>
+      <text>2023060500</text>
+    </stackversion>
+    <questionvariables>
+      <text><![CDATA[/* V: basis change matrix from V -> E (std basis) */
+L1: matrix([1, 0, 0, 0],[rand([-1,1]), 1, 0, 0],[0,rand([-1,1]), 1, 0], [0, 0,rand([-2,-1,1,2]), 1]);
+V: L1.transpose(L1);
+/* U: basis change matrix from U -> E (std basis) */
+U:matrix([1,rand([-1, 1]),0,0],[0,1,rand([-1, 1]),0],[0,0,1,rand([-1, 1])],[0,0,0,1]);
+Ui: invert(U);
+/* chVU: basis change matrix from U -> V (std basis) */
+chVU: Ui.V;
+ta: chVU;
+ta_inv: invert(ta);
+ta_transp: transpose(ta);
+
+ui_symbols: transpose([u_1, u_2, u_3, u_4]);
+/* standard basis e_i (1, x, x^2 and x^3) expressed in terms of u_i below */
+e1_from_U: col(Ui, 1).ui_symbols;
+e2_from_U: col(Ui, 2).ui_symbols;
+e3_from_U: col(Ui, 3).ui_symbols;
+e4_from_U: col(Ui, 4).ui_symbols;
+std_basis_from_U: transpose([e1_from_U, e2_from_U, e3_from_U, e4_from_U]);
+/* v_i expressed in terms of the u_i */
+v1_from_U: expand(col(V, 1).std_basis_from_U);
+v2_from_U: expand(col(V, 2).std_basis_from_U);
+v3_from_U: expand(col(V, 3).std_basis_from_U);
+v4_from_U: expand(col(V, 4).std_basis_from_U);
+t_U:transpose(U);
+t_V:transpose(V);
+poly_coeffs:matrix([1,x^1,x^2,x^3]);
+V_polys:poly_coeffs.V;
+U_polys:poly_coeffs.U;
+v1:V_polys[1][1];
+v2:V_polys[1][2];
+v3:V_polys[1][3];
+v4:V_polys[1][4];
+u1:U_polys[1][1];
+u2:U_polys[1][2];
+u3:U_polys[1][3];
+u4:U_polys[1][4];
+chVU1:col(chVU,1);
+chVU2:col(chVU,2);
+chVU3:col(chVU,3);
+chVU4:col(chVU,4);]]></text>
+    </questionvariables>
+    <specificfeedback format="html">
+      <text></text>
+    </specificfeedback>
+    <questionnote format="moodle_auto_format">
+      <text><![CDATA[<p>Let \(U = \{{@u1@}, {@u2@}, {@u3@}, {@u4@}\}\) and\(V = \{{@v1@}, {@v2@}, {@v3@}, {@v4@}\}\).</p>
+<p>The change of basis matrix from \(V\) to \(U\) is</p>
+<p>\({@ta@}\)</p>]]></text>
+    </questionnote>
+    <questiondescription format="moodle_auto_format">
+      <text><![CDATA[<p id="author">Nixson Kiplagat / Georg Osang</p>
+<p id="concept">N/A</p>
+<p id="reviewer">[Reviewer 1 Name]</p>
+<p id="reviewer">Georg Osang</p>
+<p id="description">Given two bases \( S \) and \( T \) for the vector space \( P_3 \), which consists of all polynomials of degree less than or equal to \( 3 \) the student is required to compute the change of basis matrix \( P \) from basis \( S \) to basis \( T \).</p>]]></text>
+    </questiondescription>
+    <questionsimplify>1</questionsimplify>
+    <assumepositive>0</assumepositive>
+    <assumereal>0</assumereal>
+    <prtcorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:green;"><i class="fa fa-check"></i></span> Correct answer, well done.]]></text>
+    </prtcorrect>
+    <prtpartiallycorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:orange;"><i class="fa fa-adjust"></i></span> Your answer is partially correct.]]></text>
+    </prtpartiallycorrect>
+    <prtincorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:red;"><i class="fa fa-times"></i></span> Incorrect answer.]]></text>
+    </prtincorrect>
+    <decimals>.</decimals>
+    <scientificnotation>*10</scientificnotation>
+    <multiplicationsign>dot</multiplicationsign>
+    <sqrtsign>1</sqrtsign>
+    <complexno>i</complexno>
+    <inversetrig>cos-1</inversetrig>
+    <logicsymbol>lang</logicsymbol>
+    <matrixparens>[</matrixparens>
+    <isbroken>0</isbroken>
+    <variantsselectionseed></variantsselectionseed>
+    <input>
+      <name>ans1</name>
+      <type>matrix</type>
+      <tans>ta</tans>
+      <boxsize>8</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <prt>
+      <name>prt1</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text>/*Node 1: Checks for the correct answer*/</text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>Checks for the correct answer</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans1</sans>
+        <tans>ta</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>1</falsenextnode>
+        <falseanswernote>prt1-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>1</name>
+        <description>check for reverse basis change</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans1</sans>
+        <tans>ta_inv</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>+</truescoremode>
+        <truescore>0.5</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-2-T</trueanswernote>
+        <truefeedback format="html">
+          <text>You found the change of basis matrix from \(U\) to \(V\) instead of the basis change from \(V\) to \(U\).</text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>2</falsenextnode>
+        <falseanswernote>prt1-2-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>2</name>
+        <description>check for transpose</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans1</sans>
+        <tans>ta_transp</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>+</truescoremode>
+        <truescore>0.5</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-3-T</trueanswernote>
+        <truefeedback format="html">
+          <text>It looks like you found the transpose of the basis change matrix.</text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt1-3-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <deployedseed>56472187</deployedseed>
+    <deployedseed>1150370907</deployedseed>
+    <deployedseed>1658002198</deployedseed>
+    <deployedseed>1260464287</deployedseed>
+    <deployedseed>1494612667</deployedseed>
+    <deployedseed>1386910094</deployedseed>
+    <deployedseed>464039067</deployedseed>
+    <deployedseed>570145537</deployedseed>
+    <deployedseed>1031640308</deployedseed>
+    <deployedseed>1243448946</deployedseed>
+    <deployedseed>1904447270</deployedseed>
+    <deployedseed>1547501131</deployedseed>
+    <deployedseed>241744268</deployedseed>
+    <deployedseed>636218286</deployedseed>
+    <deployedseed>700511720</deployedseed>
+    <deployedseed>1147425414</deployedseed>
+    <deployedseed>1377339299</deployedseed>
+    <deployedseed>1916614646</deployedseed>
+    <deployedseed>756943167</deployedseed>
+    <deployedseed>1692712176</deployedseed>
+    <deployedseed>1725620412</deployedseed>
+    <deployedseed>723034222</deployedseed>
+    <deployedseed>1431383471</deployedseed>
+    <deployedseed>1764856498</deployedseed>
+    <deployedseed>28326258</deployedseed>
+    <deployedseed>607976219</deployedseed>
+    <deployedseed>1070774695</deployedseed>
+    <deployedseed>792172820</deployedseed>
+    <deployedseed>171599054</deployedseed>
+    <deployedseed>893583433</deployedseed>
+    <qtest>
+      <testcase>1</testcase>
+      <description></description>
+      <testinput>
+        <name>ans1</name>
+        <value>ta</value>
+      </testinput>
+      <expected>
+        <name>prt1</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt1-1-T</expectedanswernote>
+      </expected>
+    </qtest>
+  </question>
+</quiz>

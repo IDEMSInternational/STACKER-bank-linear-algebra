@@ -1,0 +1,419 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<quiz>
+  <question type="stack">
+    <name>
+      <text>Matrix Operations Quiz</text>
+    </name>
+    <questiontext format="html">
+      <text><![CDATA[<p></p><p></p><p>Let \({\bf A}\), \({\bf B}\) and \({\bf C}\) be the following matrices: \[{\bf A} = {@A@}\]&nbsp;<br>\[{\bf B} = {@B@}\]&nbsp;\[{\bf C} = {@C@}\]</p><p><br></p>
+<p>1. Calculate&nbsp;\({\bf 2 \cdot B+ 3 \cdot C}\)</p><p>[[input:ans1]] [[validation:ans1]][[feedback:prt1]]</p><p></p>
+<p>2. Calculate&nbsp;\({\bf A \cdot B}\)</p><p>[[input:ans2]] [[validation:ans2]] [[feedback:prt2]]</p><p></p>
+<p>3. Calculate&nbsp;\({\bf 2 \cdot B \cdot A}\)</p><p>[[input:ans3]] [[validation:ans3]] [[feedback:prt3]]</p>
+<p>4. Calculate&nbsp;\({\bf C \cdot A - B \cdot A}\)</p><p>[[input:ans4]] [[validation:ans4]][[feedback:prt4]] </p><p></p>]]></text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text><![CDATA[<h3><b>Worked Solution</b></h3>
+<p>1. Calculate \({\bf 2 \cdot B + 3 \cdot C}\):</p>
+<p>\({\bf 2 \cdot B} = \begin{bmatrix} 2 \left ( {@B[1][1]@} \right ) & 2 \left( {@B[1][2]@} \right ) & 2 \left (  {@B[1][3]@} \right ) \\ 2  \left (  {@B[2][1]@} \right ) & 2 \left (  {@B[2][2]@} \right ) & 2 \left ( {@B[2][3]@} \right ) \end{bmatrix}\)</p>
+<p>\({\bf 3 \cdot C} = \begin{bmatrix} 3 \left ( {@C[1][1]@} \right ) & 3 \left ( {@C[1][2]@} \right ) & 3 \left ( {@C[1][3]@} \right ) \\ 3 \left ( {@C[2][1]@} \right ) & 3 \left ( {@C[2][2]@} \right ) & 3 \left ( {@C[2][3]@} \right ) \end{bmatrix}\)</p>
+<p>Now, add the two matrices together:</p>
+<p>\({\bf 2 \cdot B + 3 \cdot C} = \begin{bmatrix} 2 \left (  {@B[1][1]@} \right ) + 3 \left (  {@C[1][1]@} \right ) & 2 \left (  {@B[1][2]@} \right ) + 3 \left (  {@C[1][2]@} \right ) & 2 \left (  {@B[1][3]@} \right ) + 3 \left (  {@C[1][3]@} \right ) \\ 2 \left (  {@B[2][1]@} \right ) + 3 \left (  {@C[2][1]@} \right ) & 2 \left (  {@B[2][2]@} \right ) + 3 \left (  {@C[2][2]@} \right ) & 2 \left (  {@B[2][3]@} \right ) + 3 \left (  {@C[2][3]@} \right ) \end{bmatrix}\)</p>
+<p>\(\qquad \quad \qquad= \begin{bmatrix} {@2 * B[1][1] + 3*C[1][1] @} & {@ 2*B[1][2] + 3*C[1][2]@} & {@ 2 * B[1][3]+ 3 * C[1][3]@} \\ {@2* B[2][1] + 3*C[2][1]@} & {@2* B[2][2] + 3*C[2][2]@} & {@ 2* B[2][3]+ 3 *C[2][3]@} \end{bmatrix}\)</p>
+<p>2. Calculate \({\bf A \cdot B}\):</p>
+<p>To multiply two matrices, the number of columns in the first matrix (\({\bf A}\)) must be equal to the number of rows in the second matrix (\({\bf B}\)).</p>
+<p>The number of columns in \({\bf A}\) = 2, and the number of rows in \({\bf B}\) = 2. So, matrix multiplication is possible.</p>
+<p>\({\bf A \cdot B} = \begin{bmatrix} {@A[1][1]@} & {@A[1][2]@} \\ {@A[2][1]@} & {@A[2][2]@} \\ {@A[3][1]@} & {@A[3][2]@} \end{bmatrix} \cdot \begin{bmatrix} {@B[1][1]@} & {@B[1][2]@} & {@B[1][3]@} \\ {@B[2][1]@} & {@B[2][2]@} & {@B[2][3]@} \end{bmatrix}\)</p>
+<p>\({\bf A \cdot B} = \begin{bmatrix} {@A[1][1]@} \left ( {@B[1][1]@} \right )  + {@A[1][2]@} \left ( {@B[2][1]@} \right )  & {@A[1][1]@} \left ( {@B[1][2]@} \right )  + {@A[1][2]@} \left ( {@B[2][2]@} \right )  & {@A[1][1]@} \left ( {@B[1][3]@} \right )  + {@A[1][2]@} \left ( {@B[2][3]@} \right )  \\ {@A[2][1]@} \left ( {@B[1][1]@} \right )  + {@A[2][2]@} \left ( {@B[2][1]@} \right )  & {@A[2][1]@} \left ( {@B[1][2]@} \right )  + {@A[2][2]@} \left ( {@B[2][2]@} \right )  & {@A[2][1]@} \left ( {@B[1][3]@} \right )  + {@A[2][2]@} \left ( {@B[2][3]@} \right )  \\ {@A[3][1]@} \left ( {@B[1][1]@} \right )  + {@A[3][2]@} \left ( {@B[2][1]@} \right )  & {@A[3][1]@} \left ( {@B[1][2]@} \right )  + {@A[3][2]@} \left ( {@B[2][2]@} \right )  & {@A[3][1]@} \left ( {@B[1][3]@} \right )  + {@A[3][2]@} \left ( {@B[2][3]@} \right )  \end{bmatrix}\)</p>
+<p>\(\qquad \quad= \begin{bmatrix} {@A[1][1]*B[1][1] + A[1][2]*B[2][1]@} & {@A[1][1]*B[1][2] + A[1][2]*B[2][2]@} & {@A[1][1]*B[1][3] + A[1][2]*B[2][3]@} \\ {@A[2][1]*B[1][1] +A[2][2]*B[2][1]@} & {@A[2][1]*B[1][2] + A[2][2]*B[2][2]@} & {@A[2][1]*B[1][3] +A[2][2]*B[2][3]@} \\ {@A[3][1]*B[1][1] +A[3][2]*B[2][1]@} & {@A[3][1]*B[1][2]+ A[3][2]*B[2][2]@} & {@A[3][1]*B[1][3] + A[3][2]*B[2][3]@} \end{bmatrix}\)</p>
+<p>3. Calculate \({\bf 2 \cdot B \cdot A}\):</p>
+<p>We already calculated \({\bf 2 \cdot B}\) in part 1.</p>
+<p>\({\bf 2 \cdot B \cdot A} = \begin{bmatrix} 2 \left ( {@B[1][1]@} \right ) & 2 \left ( {@B[1][2]@} \right ) & 2 \left ( {@B[1][3]@} \right ) \\ 2 \left ( {@B[2][1]@} \right ) & 2 \left ( {@B[2][2]@} \right ) & 2 \left ( {@B[2][3]@} \right ) \end{bmatrix} \cdot  \begin{bmatrix} {@A[1][1]@} & {@A[1][2]@} \\ {@A[2][1]@} & {@A[2][2]@} \\ {@A[3][1]@} & {@A[3][2]@} \end{bmatrix}\)</p>
+<p>\({\bf 2 \cdot B \cdot A} = \begin{bmatrix} 2 \left ( {@B[1][1]@} \right ) \left ( {@A[1][1]@} \right ) + 2 \left ( {@B[1][2]@} \right ) \left ( {@A[2][1]@} \right ) + 2 \left ( {@B[1][3]@} \right ) \left ( {@A[3][1]@} \right ) & 2 \left ( {@B[1][1]@} \right ) \left ( {@A[1][2]@} \right ) + 2 \left ( {@B[1][2]@} \right ) \left ( {@A[2][2]@} \right ) + 2 \left ( {@B[1][3]@} \right ) \left ( {@A[3][2]@} \right ) \\ 2 \left ( {@B[2][1]@} \right ) \left ( {@A[1][1]@} \right ) + 2 \left ( {@B[2][2]@} \right ) \left ( {@A[2][1]@} \right ) + 2 \left ( {@B[2][3]@} \right ) \left ( {@A[3][1]@} \right ) & 2 \left ( {@B[2][1]@} \right ) \left ( {@A[1][2]@} \right ) + 2 \left ( {@B[2][2]@} \right ) \left ( {@A[2][2]@} \right ) + 2 \left ( {@B[2][3]@} \right ) \left ( {@A[3][2]@} \right ) \end{bmatrix}\)</p>
+<p>\(\qquad \quad= \begin{bmatrix}  {@2 *B[1][1]*A[1][1]+ 2*B[1][2]*A[2][1] + 2 *B[1][3]*A[3][1]@} & {@ 2 *B[1][1]*A[1][2] + 2 *B[1][2]*A[2][2] + 2*B[1][3]*A[3][2]@} \\ {@2 *B[2][1]*A[1][1] + 2*B[2][2]*A[2][1] + 2 *B[2][3]*A[3][1]@} & {@2* B[2][1]*A[1][2] + 2*B[2][2]*A[2][2] + 2 *B[2][3]*A[3][2]@} \end{bmatrix}\)</p>
+<p>4. Calculate \({\bf C \cdot A - B \cdot A}\):</p>
+<p>We already calculated \({\bf A}\) and \({\bf 2 \cdot B \cdot A}\) in parts 2 and 3.</p>
+<p>\({\bf C \cdot A} = \begin{bmatrix} {@C[1][1]@} & {@C[1][2]@} & {@C[1][3]@} \\ {@C[2][1]@} & {@C[2][2]@} & {@C[2][3]@} \end{bmatrix} \cdot \begin{bmatrix} {@A[1][1]@} & {@A[1][2]@} \\ {@A[2][1]@} & {@A[2][2]@} \\ {@A[3][1]@} & {@A[3][2]@} \end{bmatrix}\)</p>
+<p>\({\bf C \cdot A} = \begin{bmatrix}   {@C[1][1]@}  \left ( {@A[1][1]@} \right ) + \left ( {@C[1][2]@} \right ) \left ( {@A[2][1]@} \right ) + \left ( {@C[1][3]@} \right ) \left ( {@A[3][1]@} \right ) &  {@C[1][1]@} \left ( {@A[1][2]@} \right ) +  \left ( {@C[1][2]@} \right ) \left ( {@A[2][2]@} \right ) + \left ( {@C[1][3]@} \right ) \left ( {@A[3][2]@} \right ) \\ {@C[2][1]@} \left ( {@A[1][1]@} \right ) + \left ( {@C[2][2]@} \right ) \left ( {@A[2][1]@} \right ) + \left ( {@C[2][3]@} \right ) \left ( {@A[3][1]@} \right ) & {@C[2][1]@} \left ( {@A[1][2]@} \right ) + \left ( {@C[2][2]@} \right ) \left ( {@A[2][2]@} \right ) + \left ( {@C[2][3]@} \right ) \left ( {@A[3][2]@} \right ) \end{bmatrix}\)</p>
+<p>Now, subtract \({\bf B \cdot A}\) from \({\bf C \cdot A}\):</p>
+<p>\({\bf C \cdot A - B \cdot A} = \begin{bmatrix} {@C[1][1]@} \left ( {@A[1][1]@} \right ) + \left ( {@C[1][2]@} \right ) \left ( {@A[2][1]@} \right ) + \left ( {@C[1][3]@} \right ) \left ( {@A[3][1]@} \right ) - \left ( {@B[1][1]@} \right ) \left ( {@A[1][1]@} \right ) - \left ( {@B[1][2]@} \right ) \left ( {@A[2][1]@} \right ) - \left ( {@B[1][3]@} \right ) \left ( {@A[3][1]@} \right ) & {@C[1][1]@} \left ( {@A[1][2]@} \right ) + \left ( {@C[1][2]@} \right ) \left ( {@A[2][2]@} \right ) + \left ( {@C[1][3]@} \right ) \left ( {@A[3][2]@} \right ) - \left ( {@B[1][1]@} \right ) \left ( {@A[1][2]@} \right ) - \left ( {@B[1][2]@} \right ) \left ( {@A[2][2]@} \right ) - \left ( {@B[1][3]@} \right ) \left ( {@A[3][2]@} \right ) \\ {@C[2][1]@} \left ( {@A[1][1]@} \right ) + \left ( {@C[2][2]@} \right ) \left ( {@A[2][1]@} \right ) + \left ( {@C[2][3]@} \right ) \left ( {@A[3][1]@} \right ) - \left ( {@B[2][1]@} \right ) \left ( {@A[1][1]@} \right ) - \left ( {@B[2][2]@} \right ) \left ( {@A[2][1]@} \right ) - \left ( {@B[2][3]@} \right ) \left ( {@A[3][1]@} \right ) & {@C[2][1]@} \left ( ( {@A[1][2]@} \right ) + \left ( {@C[2][2]@} \right ) \left ( {@A[2][2]@} \right ) + \left ( {@C[2][3]@} \right ) \left ( {@A[3][2]@} \right ) - \left ( {@B[2][1]@} \right ) \left ( {@A[1][2]@} \right ) - \left ( {@B[2][2]@} \right ) \left ( {@A[2][2]@} \right ) - \left ( {@B[2][3]@} \right ) \left ( {@A[3][2]@} \right ) \end{bmatrix}\)</p>
+<p>\(\qquad \qquad \quad  = \begin{bmatrix} {@C[1][1]*A[1][1]+C[1][2]*A[2][1] +C[1][3]*A[3][1] - B[1][1]*A[1][1] -B[1][2]*A[2][1] - B[1][3]*A[3][1]@} & {@C[1][1]*A[1][2] +C[1][2]*A[2][2] +C[1][3]*A[3][2] - B[1][1]*A[1][2]- B[1][2]*A[2][2] - B[1][3]*A[3][2]@} \\ {@C[2][1]*A[1][1] + C[2][2]*A[2][1] +C[2][3]*A[3][1] -B[2][1]*A[1][1] -B[2][2]*A[2][1] - B[2][3]*A[3][1]@} & {@C[2][1]*A[1][2] + C[2][2]*A[2][2] +C[2][3]*A[3][2] - B[2][1]*A[1][2]- B[2][2]*A[2][2] -B[2][3]*A[3][2]@} \end{bmatrix}\)</p>]]></text>
+    </generalfeedback>
+    <defaultgrade>2.0000000</defaultgrade>
+    <penalty>0.1000000</penalty>
+    <hidden>0</hidden>
+    <idnumber></idnumber>
+    <stackversion>
+      <text>2023060500</text>
+    </stackversion>
+    <questionvariables>
+      <text>A:matrix([rand_with_step(-5,5,1),rand_with_step(-5,5,1)],[rand_with_step(-5,5,1),rand_with_step(-5,5,1)], [rand_with_step(-5,5,1),rand_with_step(-5,5,1)]);
+B:matrix([rand_with_step(-5,5,1),rand_with_step(-5,5,1),rand_with_step(-5,5,1)],[rand_with_step(-5,5,1),rand_with_step(-5,5,1),rand_with_step(-5,5,1)]);
+C:matrix([rand_with_step(-5,5,1),rand_with_step(-5,5,1),rand_with_step(-5,5,1)],[rand_with_step(-5,5,1),rand_with_step(-5,5,1),rand_with_step(-5,5,1)]);
+
+ta1: 2*B + 3*C;
+ta2: A.B;
+ta3: 2*B.A;
+ta4: C.A - B.A;</text>
+    </questionvariables>
+    <specificfeedback format="html">
+      <text></text>
+    </specificfeedback>
+    <questionnote format="moodle_auto_format">
+      <text><![CDATA[<p>\({\bf A} = {@A@}\)</p>
+<p>\({\bf B} = {@B@}\) </p>
+<p>\({\bf C} = {@C@}\)</p>
+<p>\({\bf 2 \cdot B+ 3 \cdot C}={@ta1@}\)</p>
+<p>\({\bf A \cdot B}={@ta2@}\)</p>
+<p>\({\bf 2 \cdot B \cdot A}={@ta3@}\)</p>
+<p>\({\bf C \cdot A - B \cdot A}={@ta4@}\)</p>]]></text>
+    </questionnote>
+    <questiondescription format="moodle_auto_format">
+      <text><![CDATA[<p id="author">Godfrey Wabwire</p>
+<p id="concept"> N/A </p>
+<p id="reviewer">Emmaculate Odhiambo</p>
+<p id="reviewer">Wastalas Motognon</p>
+<p id="description"> This quiz involves performing various matrix operations, including addition, multiplication, and subtraction, using matrices \(A, \, B,\) and \(C\).</p>]]></text>
+    </questiondescription>
+    <questionsimplify>1</questionsimplify>
+    <assumepositive>0</assumepositive>
+    <assumereal>0</assumereal>
+    <prtcorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:green;"><i class="fa fa-check"></i></span> Correct answer, well done.]]></text>
+    </prtcorrect>
+    <prtpartiallycorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:orange;"><i class="fa fa-adjust"></i></span> Your answer is partially correct.]]></text>
+    </prtpartiallycorrect>
+    <prtincorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:red;"><i class="fa fa-times"></i></span> Incorrect answer.]]></text>
+    </prtincorrect>
+    <decimals>.</decimals>
+    <scientificnotation>*10</scientificnotation>
+    <multiplicationsign>dot</multiplicationsign>
+    <sqrtsign>1</sqrtsign>
+    <complexno>i</complexno>
+    <inversetrig>cos-1</inversetrig>
+    <logicsymbol>lang</logicsymbol>
+    <matrixparens>[</matrixparens>
+    <isbroken>0</isbroken>
+    <variantsselectionseed></variantsselectionseed>
+    <input>
+      <name>ans1</name>
+      <type>matrix</type>
+      <tans>ta1</tans>
+      <boxsize>8</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans2</name>
+      <type>matrix</type>
+      <tans>ta2</tans>
+      <boxsize>8</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans3</name>
+      <type>matrix</type>
+      <tans>ta3</tans>
+      <boxsize>8</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans4</name>
+      <type>matrix</type>
+      <tans>ta4</tans>
+      <boxsize>8</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <prt>
+      <name>prt1</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text>/*Node 1: Checks for the first correct answer */
+/*Node 2: Checks for the second correct answer */
+/*Node 3: Checks for the third correct answer */
+/*Node 4: Checks for the fourth correct answer */</text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>Checks for the first correct answer</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans1</sans>
+        <tans>ta1</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt1-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prt2</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text></text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>Checks for the first correct answer</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans2</sans>
+        <tans>ta2</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt2-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt2-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prt3</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text></text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>Checks for the first correct answer</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans3</sans>
+        <tans>ta3</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt3-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt3-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prt4</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text></text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>Checks for the first correct answer</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans4</sans>
+        <tans>ta4</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt4-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt4-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <deployedseed>1670954098</deployedseed>
+    <deployedseed>981269327</deployedseed>
+    <deployedseed>1292773660</deployedseed>
+    <deployedseed>20610338</deployedseed>
+    <deployedseed>1868475277</deployedseed>
+    <deployedseed>837478814</deployedseed>
+    <deployedseed>307690569</deployedseed>
+    <deployedseed>472438594</deployedseed>
+    <deployedseed>1655838993</deployedseed>
+    <deployedseed>1514022509</deployedseed>
+    <deployedseed>269955639</deployedseed>
+    <deployedseed>1551135852</deployedseed>
+    <deployedseed>1558921234</deployedseed>
+    <deployedseed>2006705585</deployedseed>
+    <deployedseed>1097040424</deployedseed>
+    <deployedseed>1283419824</deployedseed>
+    <deployedseed>1465219917</deployedseed>
+    <deployedseed>1006557946</deployedseed>
+    <deployedseed>1644725539</deployedseed>
+    <deployedseed>1375101758</deployedseed>
+    <deployedseed>336084010</deployedseed>
+    <deployedseed>1753261024</deployedseed>
+    <deployedseed>1171289478</deployedseed>
+    <deployedseed>1069287496</deployedseed>
+    <deployedseed>43863097</deployedseed>
+    <deployedseed>2058986126</deployedseed>
+    <deployedseed>580017623</deployedseed>
+    <deployedseed>452156242</deployedseed>
+    <deployedseed>251438677</deployedseed>
+    <deployedseed>559034848</deployedseed>
+    <deployedseed>883759164</deployedseed>
+    <deployedseed>298199970</deployedseed>
+    <deployedseed>1548646141</deployedseed>
+    <deployedseed>1590808095</deployedseed>
+    <deployedseed>1202744466</deployedseed>
+    <deployedseed>2094841244</deployedseed>
+    <deployedseed>1207467617</deployedseed>
+    <deployedseed>799005316</deployedseed>
+    <deployedseed>1012126934</deployedseed>
+    <deployedseed>599805221</deployedseed>
+    <deployedseed>1061307226</deployedseed>
+    <deployedseed>1255883082</deployedseed>
+    <deployedseed>73566593</deployedseed>
+    <deployedseed>477968352</deployedseed>
+    <deployedseed>2017433111</deployedseed>
+    <deployedseed>444979425</deployedseed>
+    <deployedseed>546010306</deployedseed>
+    <deployedseed>1924146795</deployedseed>
+    <deployedseed>330644719</deployedseed>
+    <deployedseed>1499821964</deployedseed>
+    <deployedseed>1283152934</deployedseed>
+    <deployedseed>789562062</deployedseed>
+    <deployedseed>579629086</deployedseed>
+    <deployedseed>326089245</deployedseed>
+    <deployedseed>367035992</deployedseed>
+    <deployedseed>2075823667</deployedseed>
+    <deployedseed>1695540898</deployedseed>
+    <deployedseed>1954715813</deployedseed>
+    <deployedseed>1486123303</deployedseed>
+    <deployedseed>950902885</deployedseed>
+    <deployedseed>2035576754</deployedseed>
+    <deployedseed>2131621818</deployedseed>
+    <deployedseed>792208172</deployedseed>
+    <deployedseed>1869750526</deployedseed>
+    <qtest>
+      <testcase>1</testcase>
+      <description></description>
+      <testinput>
+        <name>ans1</name>
+        <value>ta1</value>
+      </testinput>
+      <testinput>
+        <name>ans2</name>
+        <value>ta2</value>
+      </testinput>
+      <testinput>
+        <name>ans3</name>
+        <value>ta3</value>
+      </testinput>
+      <testinput>
+        <name>ans4</name>
+        <value>ta4</value>
+      </testinput>
+      <expected>
+        <name>prt1</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt1-1-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt2</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt2-1-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt3</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt3-1-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt4</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt4-1-T</expectedanswernote>
+      </expected>
+    </qtest>
+  </question>
+</quiz>

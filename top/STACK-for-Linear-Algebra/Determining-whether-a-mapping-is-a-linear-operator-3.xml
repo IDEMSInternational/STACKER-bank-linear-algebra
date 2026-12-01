@@ -1,0 +1,294 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<quiz>
+  <question type="stack">
+    <name>
+      <text>Determining whether a mapping is a linear operator</text>
+    </name>
+    <questiontext format="moodle_auto_format">
+      <text><![CDATA[<p>Let \(T:\mathbb{R}^3\rightarrow \mathbb{R}^2\) be a linear transformation, and let \(\beta\) a basis for \(\mathbb{R}^3\) given by</p>
+<p>\(\begin{Bmatrix}v_1={@v_1@},v_2={@v_2@},v_3={@v_3@}\end{Bmatrix}\)</p>
+<p>If</p>
+<p>\(T(v_1)={@T_v1@} \quad T(v_2)={@T_v2@} \quad T(v_3)={@T_v3@}\)</p>
+<br>Find \(T \begin{pmatrix}{@B@}\end{pmatrix} = \) [[input:ans1]] [[validation:ans1]][[feedback:prt1]]]]></text>
+    </questiontext>
+    <generalfeedback format="moodle_auto_format">
+      <text><![CDATA[<p><h3>Worked Solution</h3></p>
+<p>Since \(\beta\) is a basis for \(\mathbb{R}^3\),there are (unique) scalars \(c_1,c_2\) and \(c_3\) such that</p>
+<p>\(c_1{@v_1@}+c_2{@v_2@}+c_3{@v_1@}={@B@}\)</p>
+<p>Solving this equation, we obtain \(c_1={@c_1@},c_2={@c_2@}\) and \(c_3={@c_3@}.\) Hence,</p>
+<p>\(T \begin{pmatrix}{@B@}\end{pmatrix}=T\begin{pmatrix}{@c_1@}{@v_1@}+{@c_2@}{@v_2@}+{@c_3@}{@v_1@}\end{pmatrix}\)</p>
+<p>By the linearity of \(T,\) we have</p>
+<p>\(T \begin{pmatrix}{@B@}\end{pmatrix}={@c_1@}T\begin{pmatrix}{@v_1@}\end{pmatrix}+{@c_2@}T\begin{pmatrix}{@v_2@}\end{pmatrix}+{@c_3@}T\begin{pmatrix}{@v_1@}\end{pmatrix}\)</p>
+<p>\(\quad\quad\quad\quad={@c_1@}{@T1@}+{@c_2@}{@T2@}+{@c_3@}{@T3@}\)</p>
+<p>\(\quad\quad\quad\quad={@ta@}\)</p>]]></text>
+    </generalfeedback>
+    <defaultgrade>2.0000000</defaultgrade>
+    <penalty>0.1000000</penalty>
+    <hidden>0</hidden>
+    <idnumber></idnumber>
+    <stackversion>
+      <text>2023060500</text>
+    </stackversion>
+    <questionvariables>
+      <text>/*Defining Question Variables*/
+A:matrix([rand(4)+1,rand(4)+1,rand(4)+1],[rand(4)+1,rand(4)+1,rand(4)+1],[rand(4)+1,rand(4)+1,rand(4)+1]);
+while (determinant(A) = 0) do (A:matrix([rand(4)+1,rand(4)+1,rand(4)+1],[rand(4)+1,rand(4)+1,rand(4)+1],[rand(4)+1,rand(4)+1,rand(4)+1]));
+v_1:col(A,1);
+v_2:col(A,2);
+v_3:col(A,3);
+T:matrix([rand_with_prohib(-2, 2, [0]),rand_with_prohib(-2, 2, [0]),rand_with_prohib(-2, 2, [0])],[rand_with_prohib(-2, 2, [0]),rand_with_prohib(-2, 2, [0]),rand_with_prohib(-2, 2, [0])]);
+T_v1:T.v_1;
+T_v2:T.v_2;
+T_v3:T.v_3;
+
+c_1:rand_with_prohib(-2, 2, [0]);
+c_2:rand_with_prohib(-2, 2, [0]);
+c_3:rand_with_prohib(-2, 2, [0]);
+B:c_1.v_1+c_2.v_2+c_3.v_3;
+T_B:T.B;
+T1:T.v_1;
+T2:T.v_2;
+T3:T.v_3;
+
+/*Model Answer*/
+ta:T.c_1.v_1+T.c_2.v_2+T.c_3.v_3;
+
+/*Possible Mistakes*/
+/*node1:Checks for correct answer*/
+/*node2:Gives the matrix as the values of c_1,c_2 and c_3 as the correct answer*/
+mistake2:matrix([c_1],[c_2],[c_3]);</text>
+    </questionvariables>
+    <specificfeedback format="html">
+      <text></text>
+    </specificfeedback>
+    <questionnote format="moodle_auto_format">
+      <text><![CDATA[<p>Matrix \(T=\){@T@}, \(v_1=\){@v_1@}, \(v_2=\) {@v_2@}, \(v_3=\) {@v_3@}</p>
+<p>The answer is {@ta@}</p>]]></text>
+    </questionnote>
+    <questiondescription format="moodle_auto_format">
+      <text><![CDATA[<p id="author">Emmaculate Odhiambo</p>
+<p id="concept">N/A</p>
+<p id="reviewer">Godfrey Wabwire</p>
+<p id="reviewer">[Reviewer 2 Name]</p>
+<p id="description">This question involves a linear transformation T that maps vectors from a three-dimensional space R3 to a two-dimensional space R2. We are provided with a basis β consisting of three vectors in R3 and the images of these basis vectors under the transformation T. The objective is to determine the result of applying the linear transformation T to a given vector, expressed as a linear combination of the basis vectors. By substituting the appropriate values, we can compute the transformed value using the given information.</p>]]></text>
+    </questiondescription>
+    <questionsimplify>1</questionsimplify>
+    <assumepositive>0</assumepositive>
+    <assumereal>0</assumereal>
+    <prtcorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:green;"><i class="fa fa-check"></i></span> Correct answer, well done.]]></text>
+    </prtcorrect>
+    <prtpartiallycorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:orange;"><i class="fa fa-adjust"></i></span> Your answer is partially correct.]]></text>
+    </prtpartiallycorrect>
+    <prtincorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:red;"><i class="fa fa-times"></i></span> Incorrect answer.]]></text>
+    </prtincorrect>
+    <decimals>.</decimals>
+    <scientificnotation>*10</scientificnotation>
+    <multiplicationsign>dot</multiplicationsign>
+    <sqrtsign>1</sqrtsign>
+    <complexno>i</complexno>
+    <inversetrig>cos-1</inversetrig>
+    <logicsymbol>lang</logicsymbol>
+    <matrixparens>[</matrixparens>
+    <isbroken>0</isbroken>
+    <variantsselectionseed></variantsselectionseed>
+    <input>
+      <name>ans1</name>
+      <type>matrix</type>
+      <tans>ta</tans>
+      <boxsize>15</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <prt>
+      <name>prt1</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text>/*Possible Mistakes*/
+/*node1:Checks for correct answer*/
+/*node2:Gives the matrix as the values of c_1,c_2 and c_3 as the correct answer*/
+mistake2:matrix([c_1],[c_2],[c_3]);</text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>Checks for correct answer</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans1</sans>
+        <tans>ta</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>1</falsenextnode>
+        <falseanswernote>prt1-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>1</name>
+        <description>Checks for correct answer</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans1</sans>
+        <tans>mistake2</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>+</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-2-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p>You seem to have given the matrix as the values of \(c_1,
+c_2 \) and \(c_3\) as the correct answer which should not be the case check the worked solutions below</p>]]></text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt1-2-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <deployedseed>77</deployedseed>
+    <deployedseed>1630557108</deployedseed>
+    <deployedseed>1281555997</deployedseed>
+    <deployedseed>874139106</deployedseed>
+    <deployedseed>758144335</deployedseed>
+    <deployedseed>419926436</deployedseed>
+    <deployedseed>1019840970</deployedseed>
+    <deployedseed>241646314</deployedseed>
+    <deployedseed>641059408</deployedseed>
+    <deployedseed>623932216</deployedseed>
+    <deployedseed>1949547195</deployedseed>
+    <deployedseed>715533471</deployedseed>
+    <deployedseed>327699287</deployedseed>
+    <deployedseed>1808622544</deployedseed>
+    <deployedseed>174790309</deployedseed>
+    <deployedseed>28563490</deployedseed>
+    <deployedseed>836236963</deployedseed>
+    <deployedseed>1149082838</deployedseed>
+    <deployedseed>59650372</deployedseed>
+    <deployedseed>1852102628</deployedseed>
+    <deployedseed>937034893</deployedseed>
+    <deployedseed>521780701</deployedseed>
+    <deployedseed>1510221921</deployedseed>
+    <deployedseed>297521722</deployedseed>
+    <deployedseed>997927348</deployedseed>
+    <deployedseed>372205219</deployedseed>
+    <deployedseed>2031901559</deployedseed>
+    <deployedseed>443936210</deployedseed>
+    <deployedseed>1744388554</deployedseed>
+    <deployedseed>1244677764</deployedseed>
+    <deployedseed>936317769</deployedseed>
+    <deployedseed>922105800</deployedseed>
+    <deployedseed>507166180</deployedseed>
+    <deployedseed>1900557221</deployedseed>
+    <deployedseed>535420365</deployedseed>
+    <deployedseed>1577286138</deployedseed>
+    <deployedseed>859870150</deployedseed>
+    <deployedseed>1889797960</deployedseed>
+    <deployedseed>452035313</deployedseed>
+    <deployedseed>1966889680</deployedseed>
+    <deployedseed>288633552</deployedseed>
+    <deployedseed>1914106256</deployedseed>
+    <deployedseed>1073578137</deployedseed>
+    <deployedseed>1511689633</deployedseed>
+    <deployedseed>79334511</deployedseed>
+    <deployedseed>1670828973</deployedseed>
+    <deployedseed>1285129913</deployedseed>
+    <deployedseed>1981389419</deployedseed>
+    <deployedseed>24234045</deployedseed>
+    <deployedseed>1668727125</deployedseed>
+    <deployedseed>1748757429</deployedseed>
+    <deployedseed>367277291</deployedseed>
+    <deployedseed>454349262</deployedseed>
+    <deployedseed>2064357687</deployedseed>
+    <deployedseed>520740291</deployedseed>
+    <deployedseed>1434938353</deployedseed>
+    <deployedseed>1699360338</deployedseed>
+    <deployedseed>577106460</deployedseed>
+    <deployedseed>2080533535</deployedseed>
+    <deployedseed>413868844</deployedseed>
+    <deployedseed>1926810545</deployedseed>
+    <deployedseed>1720032592</deployedseed>
+    <deployedseed>115018449</deployedseed>
+    <deployedseed>1084694269</deployedseed>
+    <deployedseed>894355958</deployedseed>
+    <deployedseed>888711401</deployedseed>
+    <deployedseed>345418985</deployedseed>
+    <deployedseed>1987116582</deployedseed>
+    <deployedseed>1211488710</deployedseed>
+    <deployedseed>518888681</deployedseed>
+    <deployedseed>397638457</deployedseed>
+    <deployedseed>1657423590</deployedseed>
+    <deployedseed>635787133</deployedseed>
+    <deployedseed>950658663</deployedseed>
+    <deployedseed>1872242121</deployedseed>
+    <deployedseed>537985468</deployedseed>
+    <deployedseed>434868764</deployedseed>
+    <deployedseed>122453952</deployedseed>
+    <deployedseed>1771092923</deployedseed>
+    <deployedseed>1987318913</deployedseed>
+    <deployedseed>1543967247</deployedseed>
+    <deployedseed>1743659343</deployedseed>
+    <deployedseed>1986934448</deployedseed>
+    <deployedseed>1292397678</deployedseed>
+    <deployedseed>1010075231</deployedseed>
+    <deployedseed>1020654107</deployedseed>
+    <deployedseed>1959113049</deployedseed>
+    <deployedseed>2134173676</deployedseed>
+    <deployedseed>533953198</deployedseed>
+    <deployedseed>2015954844</deployedseed>
+    <deployedseed>1284943611</deployedseed>
+    <deployedseed>1571385405</deployedseed>
+    <deployedseed>1752296968</deployedseed>
+    <deployedseed>634274493</deployedseed>
+    <deployedseed>1344929130</deployedseed>
+    <deployedseed>1545712010</deployedseed>
+    <deployedseed>1072731627</deployedseed>
+    <deployedseed>781050660</deployedseed>
+    <deployedseed>284729998</deployedseed>
+    <deployedseed>210941227</deployedseed>
+    <deployedseed>1901204159</deployedseed>
+    <qtest>
+      <testcase>1</testcase>
+      <description></description>
+      <testinput>
+        <name>ans1</name>
+        <value>ta</value>
+      </testinput>
+      <expected>
+        <name>prt1</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt1-1-T</expectedanswernote>
+      </expected>
+    </qtest>
+  </question>
+</quiz>

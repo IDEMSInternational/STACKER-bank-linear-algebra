@@ -1,0 +1,9 @@
+GOAL: The student finds the coefficients that write a vector of R^3 as a linear combination of three given vectors and concludes that the vector lies in their span.
+DESCRIPTION: The student is given a set S of three column vectors in R^3 and a vector v, and has to decide whether v is in span(S). The question sets up a·A1 + b·A2 + c·A3 = v. The student types the integers a, b and c into three algebraic boxes and then picks "in" or "not in" span(S) from a dropdown.
+STRUCTURE: Four boxes shown together, each with its own tree (`prt1` to `prt4`). The dropdown is marked on its own, but its right answer follows from the coefficients.
+RANDOMIZATION: The three vectors are the columns of a 3x3 matrix `A` whose entries are 1 to 5, with a 0 in the bottom-left corner. It is redrawn until its determinant is non-zero. The coefficients are `a` (-5 to 4), `b` (-5 to 5, never 0) and `c` (1 to 9), and v = a·A1 + b·A2 + c·A3. So v is always in the span, and the right option is always "in". The order of the two dropdown options is shuffled.
+ANSWER TESTS: `ans1`, `ans2` and `ans3` are compared with `ta1` = a, `ta2` = b and `ta3` = c by algebraic equivalence (floats forbidden). `ans4` must be the option " in".
+FEEDBACK: Each coefficient tree tests whether the student swapped coefficients: in `prt2` and `prt3`, whether the box holds one of the other two coefficients. Each match scores 0 with a message to check the worked solution. In `prt1` the first such check compares `ans2`, the b box, with b, not the a box. The worked solution eliminates a from equations (i) and (ii), then eliminates c, solves for b, back-substitutes for c and a, and concludes v is in span S.
+KEYWORDS: linear combinations, span, solving 3x3 linear systems, elimination, span, linear combination, coefficients, linear system, elimination, vectors, R^3
+
+<!-- written from the question by Claude Opus, 2026-11-29; edit it and the build keeps your text -->

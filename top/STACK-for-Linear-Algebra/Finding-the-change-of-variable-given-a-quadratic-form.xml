@@ -1,0 +1,361 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<quiz>
+  <question type="stack">
+    <name>
+      <text>Finding the change of variable given a quadratic form</text>
+    </name>
+    <questiontext format="moodle_auto_format">
+      <text><![CDATA[<br> 1. Find a change of variable that transforms the quadratic form \({@quadratic_form@}\) into one with no cross product terms
+<p> Hint: Use the change of variable <b>\(x=Py\) </b>with \(P\) be columns vectors formed by eigenvectors, and  \( y={@aa_transpose@}\) the variable.
+<br> [[input:ans1]] [[validation:ans1]][[feedback:prt1]]</p>
+<p> 2. Express \(Q\) in terms of the new variables \(y\).</p>
+<p>[[input:ans2]] [[validation:ans2]][[feedback:prt2]]</p>]]></text>
+    </questiontext>
+    <generalfeedback format="moodle_auto_format">
+      <text><![CDATA[<p><b>Worked solution</b></p>
+<p>The quadratic form can be expressed in matrix notation as </p>
+<p>\(Q=x^{T}Ax={@x@}\;{@A@} \;{@x_transpose@}\)</p>
+<p>The characteristic equation of the matrix \(A\) is</p> 
+<p>\( \left| {@A_lambda@} \right|= 0 \Leftrightarrow {@determinant@}\)</p>
+<p>So the eigenvalues are \( \lambda={@lambda_1@},{@lambda_2@},{@lambda_3@}\) and their corresponding eigenvectors are presented as follows
+<p>\(\lambda={@lambda_1@}: {@eigenvec1_normalized@}  ,\lambda={@lambda_2@}:{@eigenvec2_normalized@}         \lambda={@lambda_3@}: {@eigenvec3_normalized@} \)</p>
+<p>Thus the substitution \(x=Py\), which represents the change of variables, help to eliminate the cross product terms.</p>
+<br> We have \( P = {@U_normalized@}\) and \( y={@aa_transpose@}\).
+<p>\({@x_transpose@}  ={@U_normalized@}{@aa_transpose@}\) </p> 
+<p>\({@x_transpose@}  = {@ta_1@}  \)</p>
+
+<p>This produces the new quadratic form in which there are no cross terms.</p>
+<p>\(Q=y^T.D.y \) </p>
+<p> \(Q={@aa@}{@D@}{@aa_transpose@}\)</p>
+<p> \(Q= {@ta_2@} \) </p>]]></text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.1000000</penalty>
+    <hidden>0</hidden>
+    <idnumber></idnumber>
+    <stackversion>
+      <text>2023060500</text>
+    </stackversion>
+    <questionvariables>
+      <text>/*Defining the question*/
+lambda_1:rand(4)+1;
+lambda_2: rand_with_prohib(1,7,[0,lambda_1]);
+lambda_3: rand_with_prohib(1,7,[0,lambda_1,lambda_2]);
+D:matrix([lambda_1,0,0],[0,lambda_2,0],[0,0,lambda_3]); /*diagonal matrix D that is similar to A*/
+U:matrix([rand(2)-1,rand(3)-1,rand(2)+1],[rand(2)+1,rand(3)+1,rand(2)+1],[rand(3)-1,rand(3)+1,rand(2)-1]);
+while determinant(U) = 0 do U:matrix([rand(2)-1,rand(3)-1,rand(2)+1],[rand(2)+1,rand(3)+1,rand(2)+1],[rand(3)-1,rand(3)+1,rand(2)-1]);
+U;
+/*Prepare Gram-Schmidt process*/
+proj(u, v) := v.u/(u.u)*u;
+u_1: col(U,1);
+v_2: col(U,2);
+v_3: col(U,3);
+/*orthogonalize*/
+u_2: v_2 - proj(u_1, v_2);
+u_3: v_3 - proj(u_1, v_3) - proj(u_2, v_3);
+/*normalize*/
+u_1: u_1/sqrt(u_1.u_1);
+u_2: u_2/sqrt(u_2.u_2);
+u_3: u_3/sqrt(u_3.u_3);
+U_normalized: addcol(u_1,u_2,u_3); /*Represent the matrix P*/
+ A: ev(U_normalized.D.transpose(U_normalized),simp); 
+a_1:A[1,1];
+a_2:A[2,2];
+a_3:A[3,3];
+a_4:2*A[1,2];
+a_5:2*A[1,3];
+a_6:2*A[2,3];
+quadratic_form: ev(Q=a_1*(x_1)^2-a_2*(x_2)^2-a_3*(x_3)^2-a_4*(x_1*x_2)+a_5*(x_1*x_3)+a_6*(x_2*x_3),simp);
+aa:matrix([y_1,y_2,y_3]);
+aa_transpose: transpose(aa);
+ta_1: ev(U_normalized.aa_transpose,simp);
+ta_2: ev(aa.D.transpose(aa),simp);
+
+/*Worked solution*/
+A_lambda: matrix([A[1,1]-lambda,A[1,2],A[1,3]],[A[2,1],A[2,2]-lambda,A[2,3]],[A[3,1],A[3,2],A[3,3]-lambda]);
+determinant: ratsimp(determinant(A_lambda))=0;
+det_soln:solve(determinant);
+eigenvec1_normalized:u_1;
+eigenvec2_normalized:u_2;
+eigenvec3_normalized:u_3;
+x:matrix([x_1,x_2,x_3]);
+x_transpose:transpose(x);
+
+/*possible mistakes*/
+mistake_1: ev(aa.D,simp);
+mistake_2: ev(D.aa_transpose,simp)</text>
+    </questionvariables>
+    <specificfeedback format="html">
+      <text></text>
+    </specificfeedback>
+    <questionnote format="moodle_auto_format">
+      <text><![CDATA[<br> The change of variables {@ta_1@}
+<br> Q= {@ta_2@}]]></text>
+    </questionnote>
+    <questiondescription format="moodle_auto_format">
+      <text></text>
+    </questiondescription>
+    <questionsimplify>1</questionsimplify>
+    <assumepositive>0</assumepositive>
+    <assumereal>0</assumereal>
+    <prtcorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:green;"><i class="fa fa-check"></i></span> Correct answer, well done.]]></text>
+    </prtcorrect>
+    <prtpartiallycorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:orange;"><i class="fa fa-adjust"></i></span> Your answer is partially correct.]]></text>
+    </prtpartiallycorrect>
+    <prtincorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:red;"><i class="fa fa-times"></i></span> Incorrect answer.]]></text>
+    </prtincorrect>
+    <decimals>.</decimals>
+    <scientificnotation>*10</scientificnotation>
+    <multiplicationsign>dot</multiplicationsign>
+    <sqrtsign>1</sqrtsign>
+    <complexno>i</complexno>
+    <inversetrig>cos-1</inversetrig>
+    <logicsymbol>lang</logicsymbol>
+    <matrixparens>[</matrixparens>
+    <isbroken>0</isbroken>
+    <variantsselectionseed></variantsselectionseed>
+    <input>
+      <name>ans1</name>
+      <type>matrix</type>
+      <tans>ta_1</tans>
+      <boxsize>15</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans2</name>
+      <type>algebraic</type>
+      <tans>ta_2</tans>
+      <boxsize>15</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <prt>
+      <name>prt1</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text>/*Node 2: check answer input 1*/
+m: addcol(ta_1, ans1);
+rnk: rank(m);
+is_colinear: is ((ta_1[1,1]/ans1[1,1])=(ta_1[2,1]/ans1[2,1]) and (ta_1[1,1]/ans1[1,1])=(ta_1[3,1]/ans1[3,1]));</text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans1</sans>
+        <tans>ta_1</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>1</falsenextnode>
+        <falseanswernote>prt1-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>1</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>rnk</sans>
+        <tans>1</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>+</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>2</truenextnode>
+        <trueanswernote>prt1-2-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt1-2-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>2</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>is_colinear</sans>
+        <tans>true</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-3-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt1-3-F</falseanswernote>
+        <falsefeedback format="html">
+          <text>Check the worked solution</text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prt2</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text>/*Possible Mistakes*/
+/*node1:checks for the correct answer*/
+/*node2: Failing to multiply the final answer with [y_1]
+[y_2]
+[y_3]
+*/
+mistake1:mistake_1;
+mistake2:mistake_2;</text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans2</sans>
+        <tans>ta_2</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt2-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>1</falsenextnode>
+        <falseanswernote>prt2-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>1</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans2</sans>
+        <tans>mistake1</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>+</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt2-2-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p>You seem to have failed to multiplied the final answer with \({@aa_transpose@}\) which should not be the case.Try again!!</p>]]></text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>2</falsenextnode>
+        <falseanswernote>prt2-2-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>2</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans2</sans>
+        <tans>mistake2</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>+</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt2-3-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p>You seem to have failed to use \({@aa@}\) in your computation. Check the worked solution.</p>]]></text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt2-3-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <deployedseed>479179429</deployedseed>
+    <deployedseed>212420643</deployedseed>
+    <qtest>
+      <testcase>1</testcase>
+      <description></description>
+      <testinput>
+        <name>ans1</name>
+        <value>ta_1</value>
+      </testinput>
+      <testinput>
+        <name>ans2</name>
+        <value>ta_2</value>
+      </testinput>
+      <expected>
+        <name>prt1</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt1-1-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt2</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt2-1-T</expectedanswernote>
+      </expected>
+    </qtest>
+  </question>
+</quiz>

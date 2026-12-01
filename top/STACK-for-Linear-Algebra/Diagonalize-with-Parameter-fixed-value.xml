@@ -1,0 +1,1319 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<quiz>
+  <question type="stack">
+    <name>
+      <text>Diagonalize with Parameter (fixed value)</text>
+    </name>
+    <questiontext format="plain_text">
+      <text><![CDATA[<p>[[lang code='en,other']]Consider the following matrix<br>\[A={@A@}.\][[/lang]][[lang code='it']]Considera la seguente matrice<br>\[A={@A@}.\][[/lang]]</p>
+<p>[[lang code='en,other']]a) Compute the characteristic polynomial \(p_A\) of \(A\) using \(t\) as a parameter, and use it to find the spectrum \(Sp(A)\) of \(A\).[[/lang]][[lang code='it']]a) Calcolare il polinomio caratteristico \(p_A\) di \(A\) utilizzando \(t\) come parametro, e utilizzarlo per trovare lo spettro \(Sp(A)\) di \(A\).[[/lang]]</p>
+<p>\(p_A(t)=\) [[input:ans_poly]] [[validation:ans_poly]] [[feedback:prt_poly]]</p>
+<p>\(Sp(A)=\) [[input:ans_spec]] [[validation:ans_spec]] [[feedback:prt_spec]]</p>
+<p>[[lang code='en,other']]Note: You can type sets using curly braces, for example <code>{1, 2, 3}</code>[[/lang]][[lang code='it']]Nota: puoi digitare i set utilizzando le parentesi graffe, ad esempio <code>{1, 2, 3}</code>[[/lang]]</p>
+
+<p>[[lang code='en,other']]b) Determine the set \(S_b\) of values of \(b\) for which the matrix \(A\) is <b>not</b> diagonalizable.[[/lang]][[lang code='it']]b) Determina l'insieme \(S_b\) di valori di \(b\) per cui la matrice \(A\) <b>non</b> è diagonalizzabile.[[/lang]]</p>
+<p>[[lang code='en,other']]We need to consider the values for \(b\) for which there is at least an eigenvalue with algebraic multiplicity greater than 1. There are two such values:[[/lang]][[lang code='it']]Dobbiamo considerare i valori di \(b\) per i quali c'è almeno un autovalore con molteplicità algebrica maggiore di 1. Ci sono due valori del genere:[[/lang]]</p>
+<p><div>[[lang code='it']]Per[[/lang]][[lang code='en,other']]For[[/lang]] \(b=\) [[input:ans_b1]][[validation:ans_b1]],</div> \(A\) [[input:ans_b1tf]] [[validation:ans_b1tf]] [[lang code='it']]perché l'autovalore [[input:ans_lambdab1]][[validation:ans_lambdab1]] ha molteplicità algebrica 2 e il suo autospazio ha dimensione[[/lang]][[lang code='en,other']]because the eigenvalue [[input:ans_lambdab1]][[validation:ans_lambdab1]] has algebraic multiplicity 2 and its eigenspace has dimension[[/lang]] [[input:ans_b1expl]] [[validation:ans_b1expl]]. [[feedback:prt_badb1]]</p>
+<p><div>[[lang code='it']]Per[[/lang]][[lang code='en,other']]For[[/lang]] \(b=\) [[input:ans_b2]][[validation:ans_b2]],</div> \(A\) [[input:ans_b2tf]] [[validation:ans_b2tf]] [[lang code='it']]perché l'autovalore [[input:ans_lambdab2]][[validation:ans_lambdab2]] ha molteplicità algebrica 2 e il suo autospazio ha dimensione[[/lang]][[lang code='en,other']]because the eigenvalue [[input:ans_lambdab2]][[validation:ans_lambdab2]] has algebraic multiplicity 2 and its eigenspace has dimension[[/lang]] [[input:ans_b2expl]] [[validation:ans_b2expl]]. [[feedback:prt_badb2]]</p>
+<p>[[lang code='en,other']]Therefore[[/lang]][[lang code='it']]Pertanto[[/lang]] \(S_b=\) [[input:ans_bad]] [[validation:ans_bad]] [[feedback:prt_bad]]</p>
+
+<p>[[lang code='en,other']]c) Let \(b = {@bfix@}\). For each of the eigenvalues \(\lambda_1, \lambda_2, \lambda_3\) of \(A\) that you obtained in (a), find their corresponding eigenvectors \(v_1, v_2\) and \(v_3\).[[/lang]][[lang code='it']]c) Sia \(b = {@bfix@}\). Per ciascuno dei valori propri \(\lambda_1, \lambda_2, \lambda_3\) di \(A\) che hai ottenuto nel punto (a), trova i corrispondenti autovettori \(v_1, v_2\) e \(v_3\).[[/lang]]</p>
+<p>[[lang code='en,other']]For[[/lang]][[lang code='it']]Per[[/lang]]  \(\lambda_1=\) [[input:ans_l1]] [[validation:ans_l1]], [[lang code='en,other']]we have [[/lang]][[lang code='it']]noi abbiamo[[/lang]] 
+<div>\(v_1=\) [[input:ans_v1]]</div> [[validation:ans_v1]] [[feedback:prt_lv1]]</p>
+<p>[[lang code='en,other']]For[[/lang]][[lang code='it']]Per[[/lang]]  \(\lambda_2=\) [[input:ans_l2]] [[validation:ans_l2]], [[lang code='en,other']]we have [[/lang]][[lang code='it']]noi abbiamo[[/lang]] 
+<div>\(v_2=\) [[input:ans_v2]]</div> [[validation:ans_v2]]  [[feedback:prt_lv2]]</p>
+<p>[[lang code='en,other']]For[[/lang]][[lang code='it']]Per[[/lang]]  \(\lambda_3=\) [[input:ans_l3]] [[validation:ans_l3]], [[lang code='en,other']]we have [[/lang]][[lang code='it']]noi abbiamo[[/lang]] 
+<div>\(v_3=\) [[input:ans_v3]]</div> [[validation:ans_v3]]  [[feedback:prt_lv3]]</p>]]></text>
+    </questiontext>
+    <generalfeedback format="plain_text">
+      <text><![CDATA[<p>[[lang code='en,other']]<b>Worked Solution</b>[[/lang]][[lang code='it']]Soluzione svolta[[/lang]]</p>
+<p>[[lang code='en,other']] a) Find the characteristic polynomial of \(A\).[[/lang]][[lang code='it']]a) Trova il polinomio caratteristico di \(A\).[[/lang]]</p>
+<p>[[lang code='en,other']] We have: \(p_A(t)= \left | A-t I_3 \right |= {@poly@}\) [[/lang]][[lang code='it']]Abbiamo: \(p_A(t)= \left | A-t I_3 \right |= {@poly@}\)[[/lang]]</p>
+<p>[[lang code='en,other']] Solving for \(p_A(t) = 0\) gives \(t \in {@spectrum@}\), which is the spectrum of \(A\)[[/lang]][[lang code='it']]Risolvere per \(p_A(t) = 0\) fornisce \(t \in {@spectrum@}\), che è lo spettro di \(A\)[[/lang]]</p>
+
+<p>[[lang code='en,other']]b) We recall that \(A\) is diagonalizable if and only if the characteristic polynomial can be factored in the product of linear terms, and for every eigenvalue \(\lambda\), the algebraic multiplicity of \(\lambda\) is equal to the geometric multiplicity of \(\lambda\).[[/lang]][[lang code='it']]Ricordiamo che \(A\) è diagonalizzabile se e solo se il polinomio caratteristico può essere scomposto nel prodotto di termini lineari, e per ogni autovalore \(\lambda\), la molteplicità algebrica di \(\lambda\) è uguale alla molteplicità geometrica di \(\lambda\).[[/lang]]</p>
+<p>[[lang code='en,other']]If all eigenvalues are different, this is guaranteed. Thus we need to consider the cases where \({@bp@} = {@a@}\) and \({@bp@} = {@c@}\).[[/lang]][[lang code='it']]Se tutti gli autovalori sono diversi, allora ciò è garantito. Quindi dobbiamo considerare i casi in cui \({@bp@} = {@a@}\) e \({@bp@} = {@c@}\).[[/lang]]</p>
+<p>[[lang code='en,other']]For \(b={@ta_b1@}\), the eigenvalue {@a@} has algebraic multiplicity 2. To find the corresponding eigenspace, we need to solve the system \(\left({@ev(A, b=ta_b1)@}-({@a@}){@ident(3)@}\right){@varvec@} = {@ev(A, b=ta_b1)-a*ident(3)@}{@varvec@} = 0\).
+The solution space is the span of {@{ev(ta_v1,b=ta_b1), ev(ta_v2,b=ta_b1)}@}, and therefore {@mcq_correct(ta_b1expl)[1]@}. Therefore \(A\) is {@mcq_correct(ta_b1tf)[1]@}.[[/lang]][[lang code='it']]Per \(b={@ta_b1@}\), l'autovalore {@a@} ha molteplicità algebrica 2. Per trovare lo spazio vettoriale corrispondente, dobbiamo risolvere il sistema \(\left({@ev(A, b=ta_b1)@}-({@a@}){@ident(3)@}\right){@varvec@} = {@ev(A, b=ta_b1)-a*ident(3)@}{@varvec@} = 0\).
+Lo spazio delle soluzioni è il span di {@{ev(ta_v1,b=ta_b1), ev(ta_v2,b=ta_b1)}@}, e quindi {@mcq_correct(ta_b1expl)[1]@}. Quindi \(A\) è {@mcq_correct(ta_b1tf)[1]@}.[[/lang]]</p>
+<p>[[lang code='en,other']]For \(b={@ta_b2@}\), the eigenvalue {@c@} has algebraic multiplicity 2. To find the corresponding eigenspace, we need to solve the system \(\left({@ev(A, b=ta_b2)@}-({@c@}){@ident(3)@}\right){@varvec@} = {@ev(A, b=ta_b2)-c*ident(3)@}{@varvec@} = 0\).
+The solution space is the span of {@{ev(ta_v3,b=ta_b2), ev(ta_v2,b=ta_b2)}@}, and therefore {@mcq_correct(ta_b2expl)[1]@}. Therefore \(A\) is {@mcq_correct(ta_b2tf)[1]@}.[[/lang]][[lang code='it']]Per \(b={@ta_b2@}\), l'autovalore {@c@} ha molteplicità algebrica 2. Per trovare lo spazio vettoriale corrispondente, dobbiamo risolvere il sistema \(\left({@ev(A, b=ta_b2)@}-({@c@}){@ident(3)@}\right){@varvec@} = {@ev(A, b=ta_b2)-c*ident(3)@}{@varvec@} = 0\).
+Lo spazio delle soluzioni è lo span di {@{ev(ta_v3,b=ta_b2), ev(ta_v2,b=ta_b2)}@}, e quindi {@mcq_correct(ta_b2expl)[1]@}. Quindi \(A\) è {@mcq_correct(ta_b2tf)[1]@}.[[/lang]]</p>
+
+<p>[[lang code='en,other']]Therefore in summary, \(S_b={@ta_bad@}\)[[/lang]][[lang code='it']]Quindi, in sintesi, \(S_b={@ta_bad@}\).[[/lang]]</p>
+
+<p>[[lang code='en,other']]c) Let \(b = {@bfix@}\). For each of the eigenvalues \(\lambda_1, \lambda_2, \lambda_3\) obtained in (a), let us compute the corresponding eigenspaces.[[/lang]][[lang code='it']]c) Sia \(b = {@bfix@}\). Per ciascuno dei valori propri \(\lambda_1, \lambda_2, \lambda_3\) ottenuti in (a), calcoliamo gli spazi vettoriali corrispondenti.[[/lang]]</p>
+<p>[[lang code='en,other']]For \(λ={@lambda_1@}\), we need to find the null space of \({@A_lambda@}={@A_lambda_1@}\).[[/lang]][[lang code='it']]Per \(λ={@lambda_1@}\), dobbiamo trovare il nucleo di \({@A_lambda@}={@A_lambda_1@}\).[[/lang]]</p>
+<p>[[lang code='en,other']]To find the null space, solve the matrix equation \({@A_lambda_1@} \cdot {@varvec@} =0\)[[/lang]][[lang code='it']]Per trovare lo spazio nullo, risolvi l'equazione matriciale \({@A_lambda_1@} \cdot {@varvec@} =0\)[[/lang]]</p>
+<p>[[lang code='en,other']]The null space of this matrix is \(\rm{Span}\left({@e1@}\right) = \rm{Span}\left({@ta_v1@}\right)\)[[/lang]][[lang code='it']]Lo spazio nullo di questa matrice è \(\rm{Span}\left({@e1@}\right) = \rm{Span}\left({@ta_v1@}\right)\)[[/lang]]</p>
+
+<p>[[lang code='en,other']]For \(λ={@lambda_2@}\), we need to find the null space of \({@A_lambda@}={@A_lambda_2@}\).[[/lang]][[lang code='it']]Per \(λ={@lambda_2@}\), dobbiamo trovare il nucleo di \({@A_lambda@}={@A_lambda_2@}\).[[/lang]]</p>
+<p>[[lang code='en,other']]To find the null space, solve the matrix equation \({@A_lambda_2@} \cdot {@varvec@} =0\)[[/lang]][[lang code='it']]Per trovare lo spazio nullo, risolvi l'equazione matriciale \({@A_lambda_2@} \cdot {@varvec@} =0\)[[/lang]]</p>
+<p>[[lang code='en,other']]The null space of this matrix is \(\rm{Span}\left({@e2@}\right) = \rm{Span}\left({@ta_v2@}\right)\)[[/lang]][[lang code='it']]Lo spazio nullo di questa matrice è \(\rm{Span}\left({@e2@}\right) = \rm{Span}\left({@ta_v2@}\right)\)[[/lang]]</p>
+
+<p>[[lang code='en,other']]For \(λ={@lambda_3@}\), we need to find the null space of \({@A_lambda@}={@A_lambda_3@}\).[[/lang]][[lang code='it']]Per \(λ={@lambda_3@}\), dobbiamo trovare il nucleo di \({@A_lambda@}={@A_lambda_3@}\).[[/lang]]</p>
+<p>[[lang code='en,other']]To find the null space, solve the matrix equation \({@A_lambda_3@} \cdot {@varvec@} =0\)[[/lang]][[lang code='it']]Per trovare lo spazio nullo, risolvi l'equazione matriciale \({@A_lambda_3@} \cdot {@varvec@} =0\)[[/lang]]</p>
+<p>[[lang code='en,other']]The null space of this matrix is \(\rm{Span}\left({@e3@}\right) = \rm{Span}\left({@ta_v3@}\right)\)[[/lang]][[lang code='it']]Lo spazio nullo di questa matrice è \(\rm{Span}\left({@e3@}\right) = \rm{Span}\left({@ta_v3@}\right)\)[[/lang]]</p>
+
+<p>[[lang code='en,other']]The eigenvectors are \(\begin{Bmatrix} {@ta_v1@},{@ta_v2@} {@ta_v3@} \end{Bmatrix}\)[[/lang]][[lang code='it']]Gli autovettori sono \(\begin{Bmatrix} {@ta_v1@},{@ta_v2@} {@ta_v3@} \end{Bmatrix}\)[[/lang]]</p>
+<p>[[lang code='en,other']] c) Since \(A\) is a \(3 \times 3\) matrix and has three linearly independent eigenvectors it is diagonalizable.[[/lang]][[lang code='it']]c) Poiché \(A\) è una matrice \(3 \times 3\) e ha tre autovettori linearmente indipendenti, è diagonalizzabile.[[/lang]]</p>]]></text>
+    </generalfeedback>
+    <defaultgrade>15.0000000</defaultgrade>
+    <penalty>0.1000000</penalty>
+    <hidden>0</hidden>
+    <idnumber></idnumber>
+    <stackversion>
+      <text>2023060500</text>
+    </stackversion>
+    <questionvariables>
+      <text><![CDATA[n_impossible_values: rand([0,1,2]); /* For how many values is it impossible to diagonalize: 0,1 or 2*/
+off_diag: makelist(if i > n_impossible_values then 0 else 1, i, 1, 2);
+T: matrix([1,0,0],[rand([-1,1]), 1, 0], [0, 0, 1]).matrix([1, 0, rand([-1,2])],[0, 1, 0], [0, 0, 1]);
+a: rand_with_step(-2, 1,1);
+c: a+1+rand(3);
+b_off: rand_with_prohib(-2, 2, [0]);
+bp: b+b_off;
+lambda_1: a; lambda_2: bp; lambda_3: c;
+spectrum: {a, bp, c};
+bad_vals: if n_impossible_values = 0 then {} else if n_impossible_values = 1 then {a-b_off} else {a-b_off, c-b_off};
+M: matrix([a,off_diag[1],0],[0,bp,off_diag[2]],[0,0,c]);
+A: T.M.invert(T);
+/* Manually computed eigenvectors of M, multiplied with T, give eigenvectors of A */
+e1: T.matrix([1],[0],[0]);
+e2: if off_diag[1]=1 then T.matrix([1],[bp-a],[0]) else T.matrix([0],[1],[0]);
+e3: if off_diag[2]=1 then T.matrix([1],[c-a],[(c-bp)*(c-a)]) else T.matrix([0],[0],[1]);
+poly: expand(determinant(submatrix(3, A, 3)-t*ident(2)))*(c-t);
+varvec: matrix([x],[y],[z]);
+b1: a-b_off;
+b2: c-b_off;
+bfix: rand_with_prohib(-3, 3, [b1, b2]);
+Afix: subst(bfix, b, A);
+
+ta_spec: spectrum;
+ta_poly: poly;
+ta_l1: a;
+ta_l2: subst(bfix, b, bp);
+ta_l2_alt: bp;
+ta_l3: c;
+ta_v1: subst(bfix, b, e1);
+ta_v2: subst(bfix, b, e2);
+ta_v2_alt: e2;
+ta_v3: subst(bfix, b, e3);
+ta_v3_alt: e3;
+ta_bad: bad_vals;
+ta_b1: b1;
+ta_b2: b2;
+ta_lambdab1: a;
+ta_lambdab2: c;
+is_b1_bad: is(n_impossible_values>=1);
+is_b2_bad: is(n_impossible_values>=2);
+ta_b1tf: [
+    [1, not is_b1_bad, castext("[[lang code='it']]è diagonalizzabile[[/lang]][[lang code='en,other']]is diagonalizable[[/lang]]")], 
+    [2, is_b1_bad, castext("[[lang code='it']]non è diagonalizzabile[[/lang]][[lang code='en,other']]is not diagonalizable[[/lang]]")]
+];
+ta_b2tf: [
+    [1, not is_b2_bad, castext("[[lang code='it']]è diagonalizzabile[[/lang]][[lang code='en,other']]is diagonalizable[[/lang]]")], 
+    [2, is_b2_bad, castext("[[lang code='it']]non è diagonalizzabile[[/lang]][[lang code='en,other']]is not diagonalizable[[/lang]]")]
+];
+ta_b1expl: [["0", false], ["1", is_b1_bad], ["2", not is_b1_bad], ["3", false]];
+ta_b2expl: [["0", false], ["1", is_b2_bad], ["2", not is_b2_bad], ["3", false]];
+
+/*worked solution*/
+A_lambda: A-lambda*ident(3);
+A_lambda_1: A-lambda_1*ident(3);
+A_lambda_2: A-lambda_2*ident(3);
+A_lambda_3: A-lambda_3*ident(3);]]></text>
+    </questionvariables>
+    <specificfeedback format="html">
+      <text></text>
+    </specificfeedback>
+    <questionnote format="moodle_auto_format">
+      <text><![CDATA[\(A\) = \({@A@}\) is diagonalizable unless \(b \in {@bad_vals@}\). <br>
+With \(b = {@bfix@}\):<br>
+for \(λ={@ta_l1@}\),  we have  \(v_1={@ta_v1@}\), <br>
+for \(λ={@ta_l2@}\),  we have  \(v_2={@ta_v2@}\), <br>
+for \(λ={@ta_l3@}\),  we have  \(v_3={@ta_v3@}\)]]></text>
+    </questionnote>
+    <questiondescription format="moodle_auto_format">
+      <text></text>
+    </questiondescription>
+    <questionsimplify>1</questionsimplify>
+    <assumepositive>0</assumepositive>
+    <assumereal>0</assumereal>
+    <prtcorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:green;"><i class="fa fa-check"></i></span> Correct answer, well done.]]></text>
+    </prtcorrect>
+    <prtpartiallycorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:orange;"><i class="fa fa-adjust"></i></span> Your answer is partially correct.]]></text>
+    </prtpartiallycorrect>
+    <prtincorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:red;"><i class="fa fa-times"></i></span> Incorrect answer.]]></text>
+    </prtincorrect>
+    <decimals>.</decimals>
+    <scientificnotation>*10</scientificnotation>
+    <multiplicationsign>dot</multiplicationsign>
+    <sqrtsign>1</sqrtsign>
+    <complexno>i</complexno>
+    <inversetrig>cos-1</inversetrig>
+    <logicsymbol>lang</logicsymbol>
+    <matrixparens>[</matrixparens>
+    <isbroken>0</isbroken>
+    <variantsselectionseed></variantsselectionseed>
+    <input>
+      <name>ans_b1</name>
+      <type>algebraic</type>
+      <tans>ta_b1</tans>
+      <boxsize>5</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>0</mustverify>
+      <showvalidation>0</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans_b1expl</name>
+      <type>dropdown</type>
+      <tans>ta_b1expl</tans>
+      <boxsize>5</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>0</mustverify>
+      <showvalidation>0</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans_b1tf</name>
+      <type>dropdown</type>
+      <tans>ta_b1tf</tans>
+      <boxsize>15</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>0</mustverify>
+      <showvalidation>0</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans_b2</name>
+      <type>algebraic</type>
+      <tans>ta_b2</tans>
+      <boxsize>5</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>0</mustverify>
+      <showvalidation>0</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans_b2expl</name>
+      <type>dropdown</type>
+      <tans>ta_b2expl</tans>
+      <boxsize>5</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>0</mustverify>
+      <showvalidation>0</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans_b2tf</name>
+      <type>dropdown</type>
+      <tans>ta_b2tf</tans>
+      <boxsize>15</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>0</mustverify>
+      <showvalidation>0</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans_bad</name>
+      <type>algebraic</type>
+      <tans>ta_bad</tans>
+      <boxsize>15</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>1</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans_l1</name>
+      <type>algebraic</type>
+      <tans>ta_l1</tans>
+      <boxsize>8</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans_l2</name>
+      <type>algebraic</type>
+      <tans>ta_l2</tans>
+      <boxsize>8</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans_l3</name>
+      <type>algebraic</type>
+      <tans>ta_l3</tans>
+      <boxsize>8</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans_lambdab1</name>
+      <type>algebraic</type>
+      <tans>ta_lambdab1</tans>
+      <boxsize>5</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>0</mustverify>
+      <showvalidation>0</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans_lambdab2</name>
+      <type>algebraic</type>
+      <tans>ta_lambdab2</tans>
+      <boxsize>5</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>0</mustverify>
+      <showvalidation>0</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans_poly</name>
+      <type>algebraic</type>
+      <tans>ta_poly</tans>
+      <boxsize>15</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans_spec</name>
+      <type>algebraic</type>
+      <tans>ta_spec</tans>
+      <boxsize>15</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>1</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans_v1</name>
+      <type>matrix</type>
+      <tans>ta_v1</tans>
+      <boxsize>5</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans_v2</name>
+      <type>matrix</type>
+      <tans>ta_v2</tans>
+      <boxsize>5</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans_v3</name>
+      <type>matrix</type>
+      <tans>ta_v3</tans>
+      <boxsize>5</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <prt>
+      <name>prt_bad</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text></text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans_bad</sans>
+        <tans>ta_bad</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt_bad-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt_bad-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prt_badb1</name>
+      <value>3.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text>is_correct: is(ans_b1 = ta_b1 or ans_b1 = ta_b2);
+ta_b: if ans_b1 = ta_b1 then ta_b1 else ta_b2;
+ta_lambdab: if ans_b1 = ta_b1 then ta_lambdab1 else ta_lambdab2;
+ta_btf: if ans_b1 = ta_b1 then ta_b1tf else ta_b2tf;
+ta_bexpl: if ans_b1 = ta_b1 then ta_b1expl else ta_b2expl;</text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>is_correct</sans>
+        <tans>true</tans>
+        <testoptions></testoptions>
+        <quiet>1</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>0.2</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>1</truenextnode>
+        <trueanswernote>prt_badb1-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt_badb1-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text>[[lang code='en,other']]Your value of \(b\) does not yield an eigenvalue with algebraic multiplicity 2.[[/lang]][[lang code='it']]Il valore del parametro \(b\) non restituisce un autovalore con molteplicità algebrica 2.[[/lang]]</text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>1</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans_lambdab1</sans>
+        <tans>ta_lambdab</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>+</truescoremode>
+        <truescore>0.2</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>2</truenextnode>
+        <trueanswernote>prt_badb1-2-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt_badb1-2-F</falseanswernote>
+        <falsefeedback format="html">
+          <text>[[lang code='en,other']]The eigenvalue you provided is not an eigenvalue for your value of \(b\).[[/lang]][[lang code='it']]L'autovettore che hai fornito non è un'autovettore per il tuo valore di \(b\).[[/lang]]</text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>2</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans_b1tf</sans>
+        <tans>mcq_correct(ta_btf)[1]</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>+</truescoremode>
+        <truescore>0.2</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>3</truenextnode>
+        <trueanswernote>prt_badb1-3-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>3</falsenextnode>
+        <falseanswernote>prt_badb1-3-F</falseanswernote>
+        <falsefeedback format="html">
+          <text>[[lang code='en,other']]For your value of \(b\), the matrix is {@mcq_correct(ta_btf)[1]@}.[[/lang]][[lang code='it']]Per il tuo valore di \(b\), la matrice è {@mcq_correct(ta_btf)[1]@}.[[/lang]]</text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>3</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans_b1expl</sans>
+        <tans>mcq_correct(ta_bexpl)[1]</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>+</truescoremode>
+        <truescore>0.4</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt_badb1-4-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt_badb1-4-F</falseanswernote>
+        <falsefeedback format="html">
+          <text>[[lang code='en,other']]For your value of \(b\), the eigenspace for {@ta_lambdab@} is {@mcq_correct(ta_bexpl)[1]@}.[[/lang]][[lang code='it']]Per il tuo valore di \(b\), lo spazio vettoriale proprio per il valore proprio {@ta_lambdab@} è {@mcq_correct(ta_bexpl)[1]@}.[[/lang]]</text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prt_badb2</name>
+      <value>3.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text>is_unique: is(not ans_b1 = ans_b2);
+is_correct: is(ans_b2 = ta_b1 or ans_b2 = ta_b2);
+ta_b: if ans_b2 = ta_b1 then ta_b1 else ta_b2;
+ta_lambdab: if ans_b2 = ta_b1 then ta_lambdab1 else ta_lambdab2;
+ta_btf: if ans_b2 = ta_b1 then ta_b1tf else ta_b2tf;
+ta_bexpl: if ans_b2 = ta_b1 then ta_b1expl else ta_b2expl;</text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>is_unique</sans>
+        <tans>true</tans>
+        <testoptions></testoptions>
+        <quiet>1</quiet>
+        <truescoremode>+</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>1</truenextnode>
+        <trueanswernote>prt_badb2-2-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt_badb2-2-F</falseanswernote>
+        <falsefeedback format="html">
+          <text>[[lang code='en,other']]You have already considered this value of \(b\) in the previous step.[[/lang]][[lang code='it']]Hai già considerato questo valore di \(b\) nel passo precedente.[[/lang]]</text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>1</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>is_correct</sans>
+        <tans>true</tans>
+        <testoptions></testoptions>
+        <quiet>1</quiet>
+        <truescoremode>+</truescoremode>
+        <truescore>0.2</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>2</truenextnode>
+        <trueanswernote>prt_badb2-3-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt_badb2-3-F</falseanswernote>
+        <falsefeedback format="html">
+          <text>[[lang code='en,other']]Your value of \(b\) does not yield an eigenvalue with algebraic multiplicity 2.[[/lang]][[lang code='it']]Il valore del parametro \(b\) non restituisce un autovalore con molteplicità algebrica 2.[[/lang]]</text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>2</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans_lambdab2</sans>
+        <tans>ta_lambdab</tans>
+        <testoptions></testoptions>
+        <quiet>1</quiet>
+        <truescoremode>+</truescoremode>
+        <truescore>0.2</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>3</truenextnode>
+        <trueanswernote>prt_badb2-4-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt_badb2-4-F</falseanswernote>
+        <falsefeedback format="html">
+          <text>[[lang code='en,other']]The eigenvalue you provided is not an eigenvalue for your value of \(b\).[[/lang]][[lang code='it']]L'autovettore che hai fornito non è un'autovettore per il tuo valore di \(b\).[[/lang]]</text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>3</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans_b2tf</sans>
+        <tans>mcq_correct(ta_btf)[1]</tans>
+        <testoptions></testoptions>
+        <quiet>1</quiet>
+        <truescoremode>+</truescoremode>
+        <truescore>0.2</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>4</truenextnode>
+        <trueanswernote>prt_badb2-5-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>4</falsenextnode>
+        <falseanswernote>prt_badb2-5-F</falseanswernote>
+        <falsefeedback format="html">
+          <text>[[lang code='en,other']]For your value of \(b\), the matrix is {@mcq_correct(ta_btf)[1]@}.[[/lang]][[lang code='it']]Per il tuo valore di \(b\), la matrice è {@mcq_correct(ta_btf)[1]@}.[[/lang]]</text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>4</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans_b2expl</sans>
+        <tans>mcq_correct(ta_bexpl)[1]</tans>
+        <testoptions></testoptions>
+        <quiet>1</quiet>
+        <truescoremode>+</truescoremode>
+        <truescore>0.4</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt_badb2-6-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt_badb2-6-F</falseanswernote>
+        <falsefeedback format="html">
+          <text>[[lang code='en,other']]For your value of \(b\), the eigenspace for {@ta_lambdab@} is {@mcq_correct(ta_bexpl)[1]@}.[[/lang]][[lang code='it']]Per il tuo valore di \(b\), lo spazio vettoriale proprio per il valore proprio {@ta_lambdab@} è {@mcq_correct(ta_bexpl)[1]@}.[[/lang]]</text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prt_lv1</name>
+      <value>2.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text>is_eival: is(expand(ans_l1*ans_v1) = expand(Afix.ans_v1));
+is_eival_par: is(expand(ans_l1*ans_v1) = expand(A.ans_v1));</text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>is_eival</sans>
+        <tans>true</tans>
+        <testoptions></testoptions>
+        <quiet>1</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt2-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>1</falsenextnode>
+        <falseanswernote>prt2-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>1</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>is_eival_par</sans>
+        <tans>true</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt_lv1-2-T</trueanswernote>
+        <truefeedback format="html">
+          <text>[[lang code='en,other']]Your answer is correct, but you forgot to substitute the value for \(b\).[[/lang]][[lang code='it']]La tua risposta è corretta, ma hai dimenticato di sostituire il valore per \(b\).[[/lang]]</text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt_lv1-2-F</falseanswernote>
+        <falsefeedback format="html">
+          <text>[[lang code='en,other']]The vector you gave is not an eigenvector for your eigenvalue:[[/lang]][[lang code='it']]Il vettore che hai dato non è un autovettore per il tuo autovalore:[[/lang]]
+
+\(\lambda_1 v_1 = {@ans_l1.ans_v1@} \neq {@Afix.ans_v1@} = A v_1\)</text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prt_lv2</name>
+      <value>2.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text>is_eival: is(expand(ans_l2*ans_v2) = expand(Afix.ans_v2));
+is_eival_par: is(expand(ans_l2*ans_v2) = expand(A.ans_v2));
+is_unique: not is(ans_l1=ans_l2);</text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>is_eival</sans>
+        <tans>true</tans>
+        <testoptions></testoptions>
+        <quiet>1</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>1</truenextnode>
+        <trueanswernote>prt4-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>2</falsenextnode>
+        <falseanswernote>prt4-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>1</name>
+        <description>check uniqueness</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>is_unique</sans>
+        <tans>true</tans>
+        <testoptions></testoptions>
+        <quiet>1</quiet>
+        <truescoremode>+</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt4-2-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt4-2-F</falseanswernote>
+        <falsefeedback format="html">
+          <text>[[lang code='en,other']]You gave the same eigenvalue twice![[/lang]][[lang code='it']]Hai dato lo stesso autovalore due volte![[/lang]]</text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>2</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>is_eival_par</sans>
+        <tans>true</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>+</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>1</truenextnode>
+        <trueanswernote>prt_lv2-3-T</trueanswernote>
+        <truefeedback format="html">
+          <text>[[lang code='en,other']]Your answer is correct, but you forgot to substitute the value for \(b\).[[/lang]][[lang code='it']]La tua risposta è corretta, ma hai dimenticato di sostituire il valore per \(b\).[[/lang]]</text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt_lv2-3-F</falseanswernote>
+        <falsefeedback format="html">
+          <text>[[lang code='en,other']]The vector you gave is not an eigenvector for your eigenvalue:[[/lang]][[lang code='it']]Il vettore che hai dato non è un autovettore per il tuo autovalore:[[/lang]]
+
+\(\lambda_2 v_2 = {@ans_l2.ans_v2@} \neq {@Afix.ans_v2@} = A v_2\)</text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prt_lv3</name>
+      <value>2.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text>is_eival: is(expand(ans_l3*ans_v3) = expand(Afix.ans_v3));
+is_eival_par: is(expand(ans_l3*ans_v3) = expand(A.ans_v3));
+is_unique: not elementp(ans_l3, {ans_l1,ans_l2});</text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>is_eival</sans>
+        <tans>true</tans>
+        <testoptions></testoptions>
+        <quiet>1</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>1</truenextnode>
+        <trueanswernote>prt4s-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>2</falsenextnode>
+        <falseanswernote>prt4s-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>1</name>
+        <description>check uniqueness</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>is_unique</sans>
+        <tans>true</tans>
+        <testoptions></testoptions>
+        <quiet>1</quiet>
+        <truescoremode>+</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt4s-2-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt4s-2-F</falseanswernote>
+        <falsefeedback format="html">
+          <text>[[lang code='en,other']]You gave the same eigenvalue twice![[/lang]][[lang code='it']]Hai dato lo stesso autovalore due volte![[/lang]]</text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>2</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>is_eival_par</sans>
+        <tans>true</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>+</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>1</truenextnode>
+        <trueanswernote>prt_lv3-3-T</trueanswernote>
+        <truefeedback format="html">
+          <text>[[lang code='en,other']]Your answer is correct, but you forgot to substitute the value for \(b\).[[/lang]][[lang code='it']]La tua risposta è corretta, ma hai dimenticato di sostituire il valore per \(b\).[[/lang]]</text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt_lv3-3-F</falseanswernote>
+        <falsefeedback format="html">
+          <text>[[lang code='en,other']]The vector you gave is not an eigenvector for your eigenvalue:[[/lang]][[lang code='it']]Il vettore che hai dato non è un autovettore per il tuo autovalore:[[/lang]]
+
+\(\lambda_3 v_3 = {@ans_l3.ans_v3@} \neq {@Afix.ans_v3@} = A v_3\)</text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prt_poly</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text></text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>Characteristic polynomial. =0 to take into account scaling</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans_poly=0</sans>
+        <tans>ta_poly=0</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1s-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt1s-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prt_spec</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text></text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans_spec</sans>
+        <tans>ta_spec</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt_sp-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt_sp-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <deployedseed>1323471816</deployedseed>
+    <deployedseed>1988086288</deployedseed>
+    <deployedseed>369155414</deployedseed>
+    <deployedseed>466934474</deployedseed>
+    <deployedseed>2080088348</deployedseed>
+    <deployedseed>1081848734</deployedseed>
+    <deployedseed>638220938</deployedseed>
+    <deployedseed>1210559116</deployedseed>
+    <deployedseed>314653721</deployedseed>
+    <deployedseed>789895311</deployedseed>
+    <deployedseed>1961729480</deployedseed>
+    <deployedseed>1107536678</deployedseed>
+    <deployedseed>1392241000</deployedseed>
+    <deployedseed>1352217751</deployedseed>
+    <qtest>
+      <testcase>1</testcase>
+      <description>Test case assuming the teacher's input gets full marks.</description>
+      <testinput>
+        <name>ans_b1</name>
+        <value>ta_b1</value>
+      </testinput>
+      <testinput>
+        <name>ans_b1expl</name>
+        <value>first(mcq_correct(ta_b1expl))</value>
+      </testinput>
+      <testinput>
+        <name>ans_b1tf</name>
+        <value>first(mcq_correct(ta_b1tf))</value>
+      </testinput>
+      <testinput>
+        <name>ans_b2</name>
+        <value>ta_b2</value>
+      </testinput>
+      <testinput>
+        <name>ans_b2expl</name>
+        <value>first(mcq_correct(ta_b2expl))</value>
+      </testinput>
+      <testinput>
+        <name>ans_b2tf</name>
+        <value>first(mcq_correct(ta_b2tf))</value>
+      </testinput>
+      <testinput>
+        <name>ans_bad</name>
+        <value>ta_bad</value>
+      </testinput>
+      <testinput>
+        <name>ans_l1</name>
+        <value>ta_l1</value>
+      </testinput>
+      <testinput>
+        <name>ans_l2</name>
+        <value>ta_l2</value>
+      </testinput>
+      <testinput>
+        <name>ans_l3</name>
+        <value>ta_l3</value>
+      </testinput>
+      <testinput>
+        <name>ans_lambdab1</name>
+        <value>ta_lambdab1</value>
+      </testinput>
+      <testinput>
+        <name>ans_lambdab2</name>
+        <value>ta_lambdab2</value>
+      </testinput>
+      <testinput>
+        <name>ans_poly</name>
+        <value>ta_poly</value>
+      </testinput>
+      <testinput>
+        <name>ans_spec</name>
+        <value>ta_spec</value>
+      </testinput>
+      <testinput>
+        <name>ans_v1</name>
+        <value>ta_v1</value>
+      </testinput>
+      <testinput>
+        <name>ans_v2</name>
+        <value>ta_v2</value>
+      </testinput>
+      <testinput>
+        <name>ans_v3</name>
+        <value>ta_v3</value>
+      </testinput>
+      <expected>
+        <name>prt_bad</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt_bad-1-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt_badb1</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt_badb1-4-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt_badb2</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt_badb2-6-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt_lv1</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt2-1-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt_lv2</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt4-2-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt_lv3</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt4s-2-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt_poly</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt1s-1-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt_spec</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt_sp-1-T</expectedanswernote>
+      </expected>
+    </qtest>
+    <qtest>
+      <testcase>2</testcase>
+      <description>Don't substitute value for b</description>
+      <testinput>
+        <name>ans_b1</name>
+        <value>ta_b1</value>
+      </testinput>
+      <testinput>
+        <name>ans_b1expl</name>
+        <value>first(mcq_correct(ta_b1expl))</value>
+      </testinput>
+      <testinput>
+        <name>ans_b1tf</name>
+        <value>first(mcq_correct(ta_b1tf))</value>
+      </testinput>
+      <testinput>
+        <name>ans_b2</name>
+        <value>ta_b2</value>
+      </testinput>
+      <testinput>
+        <name>ans_b2expl</name>
+        <value>first(mcq_correct(ta_b2expl))</value>
+      </testinput>
+      <testinput>
+        <name>ans_b2tf</name>
+        <value>first(mcq_correct(ta_b2tf))</value>
+      </testinput>
+      <testinput>
+        <name>ans_bad</name>
+        <value>ta_bad</value>
+      </testinput>
+      <testinput>
+        <name>ans_l1</name>
+        <value>ta_l1</value>
+      </testinput>
+      <testinput>
+        <name>ans_l2</name>
+        <value>ta_l2_alt</value>
+      </testinput>
+      <testinput>
+        <name>ans_l3</name>
+        <value>ta_l3</value>
+      </testinput>
+      <testinput>
+        <name>ans_lambdab1</name>
+        <value>ta_lambdab1</value>
+      </testinput>
+      <testinput>
+        <name>ans_lambdab2</name>
+        <value>ta_lambdab2</value>
+      </testinput>
+      <testinput>
+        <name>ans_poly</name>
+        <value>ta_poly</value>
+      </testinput>
+      <testinput>
+        <name>ans_spec</name>
+        <value>ta_spec</value>
+      </testinput>
+      <testinput>
+        <name>ans_v1</name>
+        <value>ta_v1</value>
+      </testinput>
+      <testinput>
+        <name>ans_v2</name>
+        <value>ta_v2_alt</value>
+      </testinput>
+      <testinput>
+        <name>ans_v3</name>
+        <value>ta_v3_alt</value>
+      </testinput>
+      <expected>
+        <name>prt_bad</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt_bad-1-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt_badb1</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt_badb1-4-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt_badb2</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt_badb2-6-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt_lv1</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt2-1-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt_lv2</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt4-2-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt_lv3</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt4s-2-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt_poly</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt1s-1-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt_spec</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt_sp-1-T</expectedanswernote>
+      </expected>
+    </qtest>
+    <tags>
+      <tag><text>units</text>
+</tag>
+    </tags>
+  </question>
+</quiz>

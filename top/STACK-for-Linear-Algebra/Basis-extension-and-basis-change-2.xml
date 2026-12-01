@@ -1,0 +1,902 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<quiz>
+  <question type="stack">
+    <name>
+      <text>Basis extension and basis change</text>
+    </name>
+    <questiontext format="html">
+      <text><![CDATA[<p>[[lang code='en,other']]Let \(f \colon \mathbb{R^3} \to \mathbb{R^3}\) with[[/lang]][[lang code='it']]Sia \(f \colon \mathbb{R^3} \to \mathbb{R^3}\) con[[/lang]]
+  \[
+  	f({@xvec@}) = {@A.xvec@}.
+  \]
+</p>
+<p>[[lang code='en,other']](a) Give the matrix \(A = M_{\mathcal{E}}^{\mathcal{E}}(f)\) for \(f\) with respect to the standard basis \(\mathcal{E}\) of \(\mathbb{R^3}\).[[/lang]][[lang code='it']](a) Dato il vettore \(A = M_{\mathcal{E}}^{\mathcal{E}}(f)\) per \(f\) rispetto alla base standard \(\mathcal{E}\) di \(\mathbb{R^3}\).[[/lang]]<br>
+    <div>\(A = \) [[input:ans_A]]</div> [[validation:ans_A]] [[feedback:prt_A]]
+</p>
+<p>[[lang code='en,other']](b) Find a basis \(B_k\) for \(\operatorname{ker}(f)\), the kernel of \(f\).<br>
+Give your answer as a list of column vectors, e.g. <code>[c(1,2,3), c(2,3,4)]</code>[[/lang]][[lang code='it']](b) Trova una base \(B_k\) per \(\operatorname{ker}(f)\), il nucleo di \(f\).<br>
+Fornisci la tua risposta come una lista di vettori colonna, ad esempio <code>[c(1,2,3), c(2,3,4)]</code>[[/lang]]<br>
+    \(B_k = \) [[input:ans_ker]] [[validation:ans_ker]] [[feedback:prt_ker]]
+</p>
+<p>[[lang code='en,other']](c) Find a set of vectors \(B_c\) that extends \(B_k\) to a basis \(\mathcal{B}\) of \(\mathbb{R}^3\); i.e. so that \(\mathcal{B} = B_k \cup B_c\) spans \(\mathbb{R}^3\).<br>
+Give your answer as a list of column vectors, e.g. <code>[c(1,2,3), c(2,3,4)]</code>[[/lang]][[lang code='it']](c) Trova un insieme di vettori \(B_c\) che estenda \(B_k\) ad una base \(\mathcal{B}\) di \(\mathbb{R}^3\); cio&#232; in modo che \(\mathcal{B} = B_k \cup B_c\) generi \(\mathbb{R}^3\).<br>
+Fornisci la tua risposta come un elenco di vettori colonna, ad esempio <code>[c(1,2,3), c(2,3,4)]</code>[[/lang]]<br>
+    \(B_c = \) [[input:ans_ext]] [[validation:ans_ext]] [[feedback:prt_ext]]
+</p>
+<p>[[lang code='en,other']](d) Find the basis change matrix \(M_{\mathcal{E}}^{\mathcal{B}}(\operatorname{Id})\) that transforms a vector with respect to the standard basis \(\mathcal{E}\) to a vector with respect to your basis \(\mathcal{B}\). [[/lang]][[lang code='it']]Trova la matrice di cambio di base \(M_{\mathcal{E}}^{\mathcal{B}}(\operatorname{Id})\) che trasforma un vettore rispetto alla base standard \(\mathcal{E}\) in un vettore rispetto alla tua base \(\mathcal{B}\).[[/lang]]<br>
+<div>\(M_{\mathcal{E}}^{\mathcal{B}}(\operatorname{Id}) = \) [[input:ans_btrans]]</div> [[validation:ans_btrans]] [[feedback:prt_btrans]]
+</p>
+<p>[[lang code='en,other']](e) Find the matrix representation \(M_{\mathcal{B}}^{\mathcal{B}}(f)\) of \(f\) with respect to your basis \(\mathcal{B}\).[[/lang]][[lang code='it']]Trova la rappresentazione matriciale \(M_{\mathcal{B}}^{\mathcal{B}}(f)\) di \(f\) rispetto alla tua base \(\mathcal{B}\).[[/lang]]<br>
+<div>\(M_{\mathcal{B}}^{\mathcal{B}}(f) = \) [[input:ans_ftrans]]</div> [[validation:ans_ftrans]] [[feedback:prt_ftrans]]
+</p>]]></text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text><![CDATA[<p>[[lang code='en,other']]Let[[/lang]][[lang code='it']]Fate[[/lang]]
+  \[
+  	f({@xvec@}) = {@A.xvec@}.
+  \]
+</p>
+<p>[[lang code='en,other']](a) Give the matrix \(A = M_{\mathcal{E}}^{\mathcal{E}}(f)\) for \(f\) with respect to the canonical basis \(\mathcal{E}\) of \(\mathbb{R}\).[[/lang]][[lang code='it']](a) Dato il seguente matrice \(A = M_{\mathcal{E}}^{\mathcal{E}}(f)\) per \(f\) rispetto alla base canonica \(\mathcal{E}\) di \(\mathbb{R}\).[[/lang]]<br>
+    \[A = {@ta_A@}\]
+</p>
+<p>[[lang code='en,other']](b) Find a basis \(B_k\) for \(\operatorname{ker}(f)\), the kernel of \(f\).<br>
+We need to solve the system \(A{@xvec@} = 0\) and get the following basis: \(B_k = {@setify(ta_ker)@}\).[[/lang]][[lang code='it']](b) Trova una base \(B_k\) per \(\operatorname{ker}(f)\), il nucleo di \(f\).<br>
+Dobbiamo risolvere il sistema \(A{@xvec@} = 0\) e ottenere la seguente base: \(B_k = {@setify(ta_ker)@}\).[[/lang]]</p>
+<p>[[lang code='en,other']](c) Find a set of vectors \(B_c\) that extends \(B_k\) to a basis \(\mathcal{B}\) of \(\mathbb{R}^3\); i.e. so that \(\mathcal{B} = B_k \cup B_c\) spans \(\mathbb{R}^3\).<br>
+We need to find vector(s) so that \(B_k \cup B_c\) contains a total of 3 vectors and these are linearly independent. For example, we can choose  \(B_c = {@setify(ta_ext)@}\).[[/lang]][[lang code='it']](c) Trova un insieme di vettori \(B_c\) che estenda \(B_k\) a una base \(\mathcal{B}\) di \(\mathbb{R}^3\); ovvero in modo che \(\mathcal{B} = B_k \cup B_c\) generi \(\mathbb{R}^3\).<br>
+Dobbiamo trovare dei vettori in modo che \(B_k \cup B_c\) contenga un totale di 3 vettori e che siano linearmente indipendenti. Per esempio, possiamo scegliere \(B_c = {@setify(ta_ext)@}\).[[/lang]]</p>
+<p>[[lang code='en,other']](d) Find the basis change matrix \(M_{\mathcal{E}}^{\mathcal{B}}(\operatorname{Id})\) that transforms a vector with respect to the standard basis \(\mathcal{E}\) to a vector with respect to your basis \(\mathcal{B}\). <br>
+The reverse basis change matrix, \(M_{\mathcal{B}}^{\mathcal{E}}(\operatorname{Id})\), simply contains our basis vectors as column vectors: \(M_{\mathcal{B}}^{\mathcal{E}}(\operatorname{Id}) = {@ta_T@}\).
+Then \(M_{\mathcal{E}}^{\mathcal{B}}(\operatorname{Id}) = (M_{\mathcal{B}}^{\mathcal{E}}(\operatorname{Id}))^{-1} = {@ta_btrans@}\).[[/lang]][[lang code='it']]Trova la matrice di cambio di base \(M_{\mathcal{E}}^{\mathcal{B}}(\operatorname{Id})\) che trasforma un vettore rispetto alla base standard \(\mathcal{E}\) in un vettore rispetto alla tua base \(\mathcal{B}\). <br>
+La matrice di cambio di base inversa, \(M_{\mathcal{B}}^{\mathcal{E}}(\operatorname{Id})\), contiene semplicemente i nostri vettori di base come vettori colonna: \(M_{\mathcal{B}}^{\mathcal{E}}(\operatorname{Id}) = {@ta_T@}\).
+Quindi \(M_{\mathcal{E}}^{\mathcal{B}}(\operatorname{Id}) = (M_{\mathcal{B}}^{\mathcal{E}}(\operatorname{Id}))^{-1} = {@ta_btrans@}\).[[/lang]]</p>
+<p>[[lang code='en,other']](e) Find the matrix representation \(M_{\mathcal{B}}^{\mathcal{B}}(f)\) of \(f\) with respect to your basis \(\mathcal{B}\).<br>
+To get the columns of \(M_{\mathcal{B}}^{\mathcal{B}}(f)\), for each of the basis vectors \(b_i \in \mathcal{B}\) we need to compute the image under \(f\) and then re-write \(f(b_i)\) with respect to \(\mathcal{B}\). Now,  \(M_{\mathcal{B}}^{\mathcal{E}}(\operatorname{Id})\) contains \(b_i\) as its columns, and \(M_{\mathcal{E}}^{\mathcal{B}}(\operatorname{Id})\) lets us re-write vectors with respect to \(\mathcal{B}\). So by chaining we get[[/lang]][[lang code='it']](e) Trova la rappresentazione matriciale \(M_{\mathcal{B}}^{\mathcal{B}}(f)\) di \(f\) rispetto alla tua base \(\mathcal{B}\).<br>
+Per ottenere le colonne di \(M_{\mathcal{B}}^{\mathcal{B}}(f)\), per ciascuno dei vettori base \(b_i \in \mathcal{B}\) dobbiamo calcolare l'immagine sotto \(f\) e poi riscrivere \(f(b_i)\) rispetto a \(\mathcal{B}\). Ora, \(M_{\mathcal{B}}^{\mathcal{E}}(\operatorname{Id})\) contiene \(b_i\) come sue colonne, e \(M_{\mathcal{E}}^{\mathcal{B}}(\operatorname{Id})\) ci permette di riscrivere i vettori rispetto a \(\mathcal{B}\). Quindi concatenando otteniamo[[/lang]]
+\(M_{\mathcal{B}}^{\mathcal{B}}(f) = M_{\mathcal{E}}^{\mathcal{B}}(\operatorname{Id}) M_{\mathcal{E}}^{\mathcal{E}}(f) M_{\mathcal{B}}^{\mathcal{E}}(\operatorname{Id}) = {@ta_btrans@}{@ta_A@}{@ta_T@} = {@ta_ftrans@}\)</p>]]></text>
+    </generalfeedback>
+    <defaultgrade>8.0000000</defaultgrade>
+    <penalty>0.1000000</penalty>
+    <hidden>0</hidden>
+    <idnumber></idnumber>
+    <stackversion>
+      <text>2023060500</text>
+    </stackversion>
+    <questionvariables>
+      <text><![CDATA[stack_include("https://raw.githubusercontent.com/IDEMSInternational/maximaSTACK/main/units/linearalgebra.mac");
+
+ordergreat(x, y, z);
+xvec: matrix([x], [y], [z]);
+bb: rand([0, 1]);
+cc: rand_with_prohib(-3, 3, [0]);
+D: matrix([0, 0, 0], [0, bb, 0], [0, 0, cc]);
+u1: matrix([1], [rand([-2, -1, 1, 2])], [rand([-1, 1])]);
+u2: matrix([0], [1], [0]);
+u3: matrix([0], [0], [1]);
+T: addcol(u1, u2, u3+u1);
+A: T.D.invert(T);
+ta_A: A;
+ta_ker: if bb=0 then [u1, u2] else [u1];
+ta_ker_mat: cols_to_matrix(ta_ker);
+ta_ext: if bb=0 then [u3] else [u2, u3];
+ta_all_mat: cols_to_matrix(append(ta_ker, ta_ext));
+ta_T: addcol(u1, u2, u3);
+ta_btrans: invert(ta_T);
+ta_ftrans: ta_btrans.A.ta_T;
+
+validate_list_of_vecs(ex):= block(
+  if not(listp(ex)) then return("Your answer should be a list of column vectors")
+  else block(
+    set_ops: setify(map(safe_op,ex)),
+    if ev(emptyp(setdifference(set_ops,{"c","r","matrix"})),simp) then return("") else return("Your answer should be a list of column vectors")
+  )
+);
+
+/* For question tests */
+ta_ker_alt: map(un_vec_convert, ta_ker);
+ta_ext_alt: map(un_vec_convert, ta_ext);]]></text>
+    </questionvariables>
+    <specificfeedback format="html">
+      <text></text>
+    </specificfeedback>
+    <questionnote format="moodle_auto_format">
+      <text><![CDATA[Matrix: {@A@}<br>
+Basis: {@T@}]]></text>
+    </questionnote>
+    <questiondescription format="html">
+      <text></text>
+    </questiondescription>
+    <questionsimplify>1</questionsimplify>
+    <assumepositive>0</assumepositive>
+    <assumereal>0</assumereal>
+    <prtcorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:green;"><i class="fa fa-check"></i></span> Correct answer, well done.]]></text>
+    </prtcorrect>
+    <prtpartiallycorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:orange;"><i class="fa fa-adjust"></i></span> Your answer is partially correct.]]></text>
+    </prtpartiallycorrect>
+    <prtincorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:red;"><i class="fa fa-times"></i></span> Incorrect answer.]]></text>
+    </prtincorrect>
+    <decimals>.</decimals>
+    <scientificnotation>*10</scientificnotation>
+    <multiplicationsign>onum</multiplicationsign>
+    <sqrtsign>1</sqrtsign>
+    <complexno>i</complexno>
+    <inversetrig>cos-1</inversetrig>
+    <logicsymbol>lang</logicsymbol>
+    <matrixparens>[</matrixparens>
+    <isbroken>0</isbroken>
+    <variantsselectionseed></variantsselectionseed>
+    <input>
+      <name>ans_A</name>
+      <type>matrix</type>
+      <tans>ta_A</tans>
+      <boxsize>5</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>1</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans_btrans</name>
+      <type>matrix</type>
+      <tans>ta_btrans</tans>
+      <boxsize>5</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>1</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans_ext</name>
+      <type>algebraic</type>
+      <tans>ta_ext_alt</tans>
+      <boxsize>30</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options>validator:validate_list_of_vecs,checkvars:3</options>
+    </input>
+    <input>
+      <name>ans_ftrans</name>
+      <type>matrix</type>
+      <tans>ta_ftrans</tans>
+      <boxsize>5</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>1</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans_ker</name>
+      <type>algebraic</type>
+      <tans>ta_ker_alt</tans>
+      <boxsize>30</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options>validator:validate_list_of_vecs,checkvars:3</options>
+    </input>
+    <prt>
+      <name>prt_A</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text></text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans_A</sans>
+        <tans>ta_A</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt_A-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt_A-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prt_btrans</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text>ans_ext_mat: cols_to_matrix(ans_ext);
+ans_ker_mat: cols_to_matrix(ans_ker);
+ans_all_set: union(setify(matrix_to_cols(ans_ext_mat)), setify(matrix_to_cols(ans_ker_mat)));
+
+ans_btrans_cols: setify(matrix_to_cols(cols_to_matrix(ans_btrans)));
+
+ans_btrans_rank: rank(ans_btrans);
+if ans_btrans_rank = 3 then (
+    ans_btrans_inv: invert(ans_btrans),
+    ans_btrans_inv_cols: setify(matrix_to_cols(cols_to_matrix(ans_btrans_inv)))
+)</text>
+      </feedbackvariables>
+      <node>
+        <name>1</name>
+        <description>is student matrix invertible?</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans_btrans_rank</sans>
+        <tans>3</tans>
+        <testoptions></testoptions>
+        <quiet>1</quiet>
+        <truescoremode>+</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>2</truenextnode>
+        <trueanswernote>prt_btrans-2-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>3</falsenextnode>
+        <falseanswernote>prt_btrans-2-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>2</name>
+        <description>Answer correct (i.e. cols of inverse match vectors from b and c)?</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans_btrans_inv_cols</sans>
+        <tans>ans_all_set</tans>
+        <testoptions></testoptions>
+        <quiet>1</quiet>
+        <truescoremode>+</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt_btrans-3-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>3</falsenextnode>
+        <falseanswernote>prt_btrans-3-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>3</name>
+        <description>Forgot to invert the matrix?</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans_btrans_cols</sans>
+        <tans>ans_all_set</tans>
+        <testoptions></testoptions>
+        <quiet>1</quiet>
+        <truescoremode>+</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt_btrans-4-T</trueanswernote>
+        <truefeedback format="html">
+          <text>[[lang code='en,other']]It seems like you found \(M_{\mathcal{B}}^{\mathcal{E}}(\operatorname{Id})\) instead of \(M_{\mathcal{E}}^{\mathcal{B}}(\operatorname{Id})\).[[/lang]][[lang code='it']]Sembra che tu abbia trovato \(M_{\mathcal{B}}^{\mathcal{E}}(\operatorname{Id})\) invece di \(M_{\mathcal{E}}^{\mathcal{B}}(\operatorname{Id})\).[[/lang]]</text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt_btrans-4-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prt_ext</name>
+      <value>2.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text>ans_all_mat: cols_to_matrix(append(ans_ext, ans_ker));
+is_same_subspace: subspace_equivp(ans_all_mat, ta_all_mat);
+is_lin_indep: lin_indp(ans_all_mat);
+
+ans_all_mat_noreps: cols_to_matrix(listify(setify(matrix_to_cols(ans_all_mat))));
+is_same_subspace: subspace_equivp(ans_all_mat_noreps, ta_all_mat);
+is_lin_indep: lin_indp(ans_all_mat_noreps);</text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans_all_mat</sans>
+        <tans>matrix([null])</tans>
+        <testoptions></testoptions>
+        <quiet>1</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt_col-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[[[lang code='en,other']]Your answer is in an unexpected form.[[/lang]][[lang code='it']]La tua risposta &#232; in una forma inaspettata.[[/lang]]]]></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>2</falsenextnode>
+        <falseanswernote>prt_col-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>1</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>is_same_subspace</sans>
+        <tans>true</tans>
+        <testoptions></testoptions>
+        <quiet>1</quiet>
+        <truescoremode>+</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt_col-2-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt_col-2-F</falseanswernote>
+        <falsefeedback format="html">
+          <text>[[lang code='en,other']]Your vectors do not span \(\mathbb{R}^3\).[[/lang]][[lang code='it']]I tuoi vettori non generano \(\mathbb{R}^3\).[[/lang]]</text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>2</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>is_lin_indep</sans>
+        <tans>true</tans>
+        <testoptions></testoptions>
+        <quiet>1</quiet>
+        <truescoremode>+</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>1</truenextnode>
+        <trueanswernote>prt_col-3-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>3</falsenextnode>
+        <falseanswernote>prt_col-3-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>3</name>
+        <description>Student repeated B_k within B_c?</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>is_lin_indep_noreps</sans>
+        <tans>true</tans>
+        <testoptions></testoptions>
+        <quiet>1</quiet>
+        <truescoremode>+</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>4</truenextnode>
+        <trueanswernote>prt_ext-4-T</trueanswernote>
+        <truefeedback format="html">
+          <text>[[lang code='en,other']]It appear that you repeated some vectors from \(B_k\) within \(B_c\).[[/lang]][[lang code='it']]Sembra che tu abbia ripetuto alcuni vettori da \(B_k\) all'interno di \(B_c\).[[/lang]]</text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt_ext-4-F</falseanswernote>
+        <falsefeedback format="html">
+          <text>[[lang code='en,other']]Your vectors are linearly dependent, so they cannot form a basis.[[/lang]][[lang code='it']]I tuoi vettori sono linearmente dipendenti, quindi non possono formare una base.[[/lang]]</text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>4</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>is_same_subspace_noreps</sans>
+        <tans>true</tans>
+        <testoptions></testoptions>
+        <quiet>1</quiet>
+        <truescoremode>+</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt_ext-5-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt_ext-5-F</falseanswernote>
+        <falsefeedback format="html">
+          <text>[[lang code='en,other']]Your vectors do not span \(\mathbb{R}^3\).[[/lang]][[lang code='it']]I tuoi vettori non generano \(\mathbb{R}^3\).[[/lang]]</text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prt_ftrans</name>
+      <value>2.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text>ans_btrans_rank: rank(ans_btrans);
+ans_ftrans_exp: if ans_btrans_rank = 3 then ev(ans_btrans.A.invert(ans_btrans), ratsimp, simp) else ident(3);
+ans_ftrans_wrong: if ans_btrans_rank = 3 then ev(invert(ans_btrans).A.ans_btrans, ratsimp, simp) else ident(3);</text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans_btrans_rank</sans>
+        <tans>3</tans>
+        <testoptions></testoptions>
+        <quiet>1</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>1</truenextnode>
+        <trueanswernote>prt_ftrans-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt_ftrans-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text>[[lang code='en,other']]It seems like you did not find a valid basis in the previous part, thus we cannot evaluate this part.[[/lang]][[lang code='it']]Sembra che non hai trovato una base valida nella parte precedente, quindi non possiamo valutare questa parte.[[/lang]]</text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>1</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans_ftrans</sans>
+        <tans>ans_ftrans_exp</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>+</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt_ftrans-2-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>2</falsenextnode>
+        <falseanswernote>prt_ftrans-2-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>2</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans_ftrans</sans>
+        <tans>ans_ftrans_wrong</tans>
+        <testoptions></testoptions>
+        <quiet>1</quiet>
+        <truescoremode>+</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt_ftrans-3-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[[[lang code='en,other']]It looks like you computed \(M_{\mathcal{B}}^{\mathcal{E}}(\operatorname{Id}) M_{\mathcal{E}}^{\mathcal{E}}(f) M_{\mathcal{E}}^{\mathcal{B}}(\operatorname{Id})\) rather than \(M_{\mathcal{E}}^{\mathcal{B}}(\operatorname{Id}) M_{\mathcal{E}}^{\mathcal{E}}(f) M_{\mathcal{B}}^{\mathcal{E}}(\operatorname{Id})\)[[/lang]][[lang code='it']]Sembra che tu abbia calcolato \(M_{\mathcal{B}}^{\mathcal{E}}(\operatorname{Id}) M_{\mathcal{E}}^{\mathcal{E}}(f) M_{\mathcal{E}}^{\mathcal{B}}(\operatorname{Id})\) anzich&#233;; \(M_{\mathcal{E}}^{\mathcal{B}}(\operatorname{Id}) M_{\mathcal{E}}^{\mathcal{E}}(f) M_{\mathcal{B}}^{\mathcal{E}}(\operatorname{Id})\)[[/lang]]]]></text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt_ftrans-3-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prt_ker</name>
+      <value>2.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text>ans_ker_mat: cols_to_matrix(ans_ker);
+is_same_subspace: subspace_equivp(ans_ker_mat,ta_ker_mat);
+is_lin_indep: lin_indp(ans_ker_mat);</text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans_ker_mat</sans>
+        <tans>matrix([null])</tans>
+        <testoptions></testoptions>
+        <quiet>1</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt_ker-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[[[lang code='en,other']]Your answer is in an unexpected form.[[/lang]][[lang code='it']]La tua risposta &#232; in una forma inaspettata.[[/lang]]]]></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>2</falsenextnode>
+        <falseanswernote>prt_ker-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>1</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>is_same_subspace</sans>
+        <tans>true</tans>
+        <testoptions></testoptions>
+        <quiet>1</quiet>
+        <truescoremode>+</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt_ker-2-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt_ker-2-F</falseanswernote>
+        <falsefeedback format="html">
+          <text>[[lang code='en,other']]Your vectors do not span the subspace.[[/lang]][[lang code='it']]I tuoi vettori non generano lo sottospazio.[[/lang]]</text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>2</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>is_lin_indep</sans>
+        <tans>true</tans>
+        <testoptions></testoptions>
+        <quiet>1</quiet>
+        <truescoremode>+</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>1</truenextnode>
+        <trueanswernote>prt_ker-3-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt_ker-3-F</falseanswernote>
+        <falsefeedback format="html">
+          <text>[[lang code='en,other']]Your vectors are linearly dependent, so they cannot form a basis.[[/lang]][[lang code='it']]I tuoi vettori sono linearmente dipendenti, quindi non possono formare una base.[[/lang]]</text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <deployedseed>1796254379</deployedseed>
+    <deployedseed>62623701</deployedseed>
+    <deployedseed>1814981148</deployedseed>
+    <deployedseed>1060413906</deployedseed>
+    <deployedseed>96105240</deployedseed>
+    <deployedseed>1016301057</deployedseed>
+    <deployedseed>22272332</deployedseed>
+    <deployedseed>1309701095</deployedseed>
+    <deployedseed>687288182</deployedseed>
+    <deployedseed>738945332</deployedseed>
+    <deployedseed>305845110</deployedseed>
+    <deployedseed>1096758056</deployedseed>
+    <deployedseed>1044632901</deployedseed>
+    <deployedseed>986111826</deployedseed>
+    <deployedseed>2056313554</deployedseed>
+    <deployedseed>1704975592</deployedseed>
+    <deployedseed>446365999</deployedseed>
+    <deployedseed>121306888</deployedseed>
+    <deployedseed>1126035630</deployedseed>
+    <deployedseed>586358924</deployedseed>
+    <qtest>
+      <testcase>1</testcase>
+      <description>Test case assuming the teacher's input gets full marks.</description>
+      <testinput>
+        <name>ans_A</name>
+        <value>ta_A</value>
+      </testinput>
+      <testinput>
+        <name>ans_btrans</name>
+        <value>ta_btrans</value>
+      </testinput>
+      <testinput>
+        <name>ans_ext</name>
+        <value>ta_ext</value>
+      </testinput>
+      <testinput>
+        <name>ans_ftrans</name>
+        <value>ta_ftrans</value>
+      </testinput>
+      <testinput>
+        <name>ans_ker</name>
+        <value>ta_ker</value>
+      </testinput>
+      <expected>
+        <name>prt_A</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt_A-1-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt_btrans</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt_btrans-3-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt_ext</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt_col-2-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt_ftrans</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt_ftrans-2-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt_ker</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt_ker-2-T</expectedanswernote>
+      </expected>
+    </qtest>
+    <qtest>
+      <testcase>2</testcase>
+      <description>Correct answers using c(...) notation</description>
+      <testinput>
+        <name>ans_A</name>
+        <value>ta_A</value>
+      </testinput>
+      <testinput>
+        <name>ans_btrans</name>
+        <value>ta_btrans</value>
+      </testinput>
+      <testinput>
+        <name>ans_ext</name>
+        <value>ta_ext_alt</value>
+      </testinput>
+      <testinput>
+        <name>ans_ftrans</name>
+        <value>ta_ftrans</value>
+      </testinput>
+      <testinput>
+        <name>ans_ker</name>
+        <value>ta_ker_alt</value>
+      </testinput>
+      <expected>
+        <name>prt_A</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt_A-1-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt_btrans</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt_btrans-3-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt_ext</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt_col-2-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt_ftrans</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt_ftrans-2-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt_ker</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt_ker-2-T</expectedanswernote>
+      </expected>
+    </qtest>
+    <qtest>
+      <testcase>3</testcase>
+      <description>Test follow-through marking</description>
+      <testinput>
+        <name>ans_A</name>
+        <value>ta_A</value>
+      </testinput>
+      <testinput>
+        <name>ans_btrans</name>
+        <value>matrix([0, 1/2, 0],[1, 0, 0],[0, 0, 1/3])</value>
+      </testinput>
+      <testinput>
+        <name>ans_ext</name>
+        <value>[c(1, 0, 0), c(0, 0, 3)]</value>
+      </testinput>
+      <testinput>
+        <name>ans_ftrans</name>
+        <value>ev(matrix([0, 1/2, 0],[1, 0, 0],[0, 0, 1/3]).A.invert(matrix([0, 1/2, 0],[1, 0, 0],[0, 0, 1/3])), simp)</value>
+      </testinput>
+      <testinput>
+        <name>ans_ker</name>
+        <value>[c(0, 2, 0)]</value>
+      </testinput>
+      <expected>
+        <name>prt_A</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt_A-1-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt_btrans</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt_btrans-3-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt_ext</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt_col-2-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt_ftrans</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt_ftrans-2-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt_ker</name>
+        <expectedscore>0.0000000</expectedscore>
+        <expectedpenalty></expectedpenalty>
+        <expectedanswernote>prt_ker-2-F</expectedanswernote>
+      </expected>
+    </qtest>
+    <qtest>
+      <testcase>4</testcase>
+      <description>Forget to invert in (d)</description>
+      <testinput>
+        <name>ans_A</name>
+        <value>ta_A</value>
+      </testinput>
+      <testinput>
+        <name>ans_btrans</name>
+        <value>ev(invert(ta_btrans), simp)</value>
+      </testinput>
+      <testinput>
+        <name>ans_ext</name>
+        <value>ta_ext</value>
+      </testinput>
+      <testinput>
+        <name>ans_ftrans</name>
+        <value>ta_ftrans</value>
+      </testinput>
+      <testinput>
+        <name>ans_ker</name>
+        <value>ta_ker</value>
+      </testinput>
+      <expected>
+        <name>prt_A</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt_A-1-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt_btrans</name>
+        <expectedscore>0.0000000</expectedscore>
+        <expectedpenalty></expectedpenalty>
+        <expectedanswernote>prt_btrans-4-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt_ext</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt_col-2-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt_ftrans</name>
+        <expectedscore>0.0000000</expectedscore>
+        <expectedpenalty></expectedpenalty>
+        <expectedanswernote>prt_ftrans-3-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt_ker</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt_ker-2-T</expectedanswernote>
+      </expected>
+    </qtest>
+    <tags>
+      <tag><text>units</text>
+</tag>
+    </tags>
+  </question>
+</quiz>

@@ -1,0 +1,371 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<quiz>
+  <question type="stack">
+    <name>
+      <text>Determining whether a mapping is a linear operator</text>
+    </name>
+    <questiontext format="moodle_auto_format">
+      <text><![CDATA[<p>\(\text{Let } T:\mathbb{R}^{3}\rightarrow \mathbb{R}^{2}\) be a linear transformation and let \(B\) be the standard basis for \(\mathbb{R}^{3}\).If </p>
+<p>\(T(e_{1})={@T_e1@} \quad T(e_{2})={@T_e2@} \quad T(e_{3})={@T_e3@}\)</p>
+<br>a) \({@matrix_e_1@}=\)[[input:ans1]] [[validation:ans1]][[feedback:prt1]]
+<br>b) \({@matrix_f_1@}=\)[[input:ans2]] [[validation:ans2]][[feedback:prt2]]]]></text>
+    </questiontext>
+    <generalfeedback format="moodle_auto_format">
+      <text><![CDATA[<h3><b>worked solution</b></h3>
+<p>a) \({@coef_e_1@} e_{1}+{@coef_e_2@}e_{2}+{@coef_e_3@}e_{3}={@matrix_e_1@}\)</p>
+<p>\(T({@coef_e_1@} e_{1}+{@coef_e_2@}e_{2}+{@coef_e_3@}e_{3})={@coef_e_1@}T(e_{1})+{@coef_e_2@}T(e_{2})+{@coef_e_3@}T(e_{3})\)</p>
+
+<p>\(\quad \quad {@coef_e_1*T_e1@}+{@coef_e_2*T_e2@}+{@coef_e_3*T_e3@}={@soln_1@}\)</p>
+<p>b)\({@coef_f_1@} e_{1}+{@coef_f_2@}e_{2}+{@coef_f_3@}e_{3}={@matrix_f_1@}\)</p>
+<p>\(T({@coef_f_1@} e_{1}+{@coef_f_2@}e_{2}+{@coef_f_3@}e_{3})={@coef_f_1@}T(e_{1})+{@coef_f_2@}T(e_{2})+{@coef_f_3@}T(e_{3})\)</p>
+<p>\(\quad \quad {@coef_f_1*T_e1@}+{@coef_f_2*T_e2@}+{@coef_f_3*T_e3@}={@soln_2@}\)</p>]]></text>
+    </generalfeedback>
+    <defaultgrade>2.0000000</defaultgrade>
+    <penalty>0.1000000</penalty>
+    <hidden>0</hidden>
+    <idnumber></idnumber>
+    <stackversion>
+      <text>2023060500</text>
+    </stackversion>
+    <questionvariables>
+      <text>/*Defining the question*/
+coef_e_1:rand(3)+1;
+coef_e_2:rand(4);
+coef_e_3:rand(5)+1;
+matrix_e_1:T(matrix([coef_e_1],[coef_e_2],[coef_e_3]));
+coef_f_1:rand(2)+1;
+coef_f_2:rand(5);
+coef_f_3:rand(3)+1;
+matrix_f_1:T(matrix([coef_f_1],[coef_f_2],[coef_f_3]));
+matrix_1:rand(matrix([4,5,3],[4,2,6])); /*This is T*/
+T_e1:col(matrix_1,1);
+T_e2:col(matrix_1,2);
+T_e3:col(matrix_1,3);
+soln_1:coef_e_1*T_e1+coef_e_2*T_e2+coef_e_3*T_e3;
+soln_2:coef_f_1*T_e1+coef_f_2*T_e2+coef_f_3*T_e3;
+
+
+/*possible mistakes*/
+soln_3:coef_e_1*T_e2+coef_e_2*T_e1+coef_e_3*T_e3;
+soln_4:coef_e_1*T_e1+coef_e_2*T_e3+coef_e_3*T_e2;</text>
+    </questionvariables>
+    <specificfeedback format="html">
+      <text></text>
+    </specificfeedback>
+    <questionnote format="moodle_auto_format">
+      <text>{@matrix_1@}
+{@T_e1@}
+{@T_e2@}
+{@T_e3@}</text>
+    </questionnote>
+    <questiondescription format="moodle_auto_format">
+      <text></text>
+    </questiondescription>
+    <questionsimplify>1</questionsimplify>
+    <assumepositive>0</assumepositive>
+    <assumereal>0</assumereal>
+    <prtcorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:green;"><i class="fa fa-check"></i></span> Correct answer, well done.]]></text>
+    </prtcorrect>
+    <prtpartiallycorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:orange;"><i class="fa fa-adjust"></i></span> Your answer is partially correct.]]></text>
+    </prtpartiallycorrect>
+    <prtincorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:red;"><i class="fa fa-times"></i></span> Incorrect answer.]]></text>
+    </prtincorrect>
+    <decimals>.</decimals>
+    <scientificnotation>*10</scientificnotation>
+    <multiplicationsign>dot</multiplicationsign>
+    <sqrtsign>1</sqrtsign>
+    <complexno>i</complexno>
+    <inversetrig>cos-1</inversetrig>
+    <logicsymbol>lang</logicsymbol>
+    <matrixparens>[</matrixparens>
+    <isbroken>0</isbroken>
+    <variantsselectionseed></variantsselectionseed>
+    <input>
+      <name>ans1</name>
+      <type>matrix</type>
+      <tans>soln_1</tans>
+      <boxsize>15</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans2</name>
+      <type>matrix</type>
+      <tans>soln_2</tans>
+      <boxsize>15</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <prt>
+      <name>prt1</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text>/*Node 1 checks for correct answer*/
+/*Node 2 mistake:Interchanging the input answers T_e1 with value for T_e2 .*/
+mistake_2:soln_3;</text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans1</sans>
+        <tans>soln_1</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>1</falsenextnode>
+        <falseanswernote>prt1-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>1</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans1</sans>
+        <tans>mistake_2</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>+</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-2-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p>You seem to have swapped your solution for \(T_e1\)  with \(T_e2.\) You need to be very careful when answering.</p>]]></text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt1-2-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prt2</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text>/*Node 1 checks for correct answer*/
+/*Node 2 mistake:Interchanging the input answers T_e2 with value for T_e3 .*/
+mistake_3:soln_4;</text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans2</sans>
+        <tans>soln_2</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt2-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>1</falsenextnode>
+        <falseanswernote>prt2-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>1</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans2</sans>
+        <tans>soln_4</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>+</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt2-2-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p>You seem to have swapped your solution for \(T_e2\) with \(T_e1.\)You need to be very careful when answering.
+
+</p>]]></text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt2-2-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <deployedseed>587392374</deployedseed>
+    <deployedseed>413245477</deployedseed>
+    <deployedseed>1031154181</deployedseed>
+    <deployedseed>1939603814</deployedseed>
+    <deployedseed>464823826</deployedseed>
+    <deployedseed>445654988</deployedseed>
+    <deployedseed>1863084746</deployedseed>
+    <deployedseed>1926142511</deployedseed>
+    <deployedseed>975075126</deployedseed>
+    <deployedseed>188799273</deployedseed>
+    <deployedseed>892471917</deployedseed>
+    <deployedseed>544201072</deployedseed>
+    <deployedseed>326185470</deployedseed>
+    <deployedseed>1105927567</deployedseed>
+    <deployedseed>1312044686</deployedseed>
+    <deployedseed>1090794345</deployedseed>
+    <deployedseed>1043222190</deployedseed>
+    <deployedseed>168475189</deployedseed>
+    <deployedseed>2120292962</deployedseed>
+    <deployedseed>1038274838</deployedseed>
+    <deployedseed>211701797</deployedseed>
+    <deployedseed>1392301522</deployedseed>
+    <deployedseed>1486805540</deployedseed>
+    <deployedseed>1436789003</deployedseed>
+    <deployedseed>199331642</deployedseed>
+    <deployedseed>364932284</deployedseed>
+    <deployedseed>1316753819</deployedseed>
+    <deployedseed>1779407433</deployedseed>
+    <deployedseed>2065787132</deployedseed>
+    <deployedseed>816415554</deployedseed>
+    <deployedseed>1370402467</deployedseed>
+    <deployedseed>1958815807</deployedseed>
+    <deployedseed>1343870655</deployedseed>
+    <deployedseed>1563181868</deployedseed>
+    <deployedseed>1920813894</deployedseed>
+    <deployedseed>1689418704</deployedseed>
+    <deployedseed>1647900181</deployedseed>
+    <deployedseed>1140509844</deployedseed>
+    <deployedseed>1572326409</deployedseed>
+    <deployedseed>306543351</deployedseed>
+    <deployedseed>411515679</deployedseed>
+    <deployedseed>209983733</deployedseed>
+    <deployedseed>814161065</deployedseed>
+    <deployedseed>1024786808</deployedseed>
+    <deployedseed>2112020870</deployedseed>
+    <deployedseed>1268383699</deployedseed>
+    <deployedseed>1907124979</deployedseed>
+    <deployedseed>1022220924</deployedseed>
+    <deployedseed>817050468</deployedseed>
+    <deployedseed>728864276</deployedseed>
+    <deployedseed>959009429</deployedseed>
+    <deployedseed>203733390</deployedseed>
+    <deployedseed>909639784</deployedseed>
+    <deployedseed>741027437</deployedseed>
+    <deployedseed>1313790097</deployedseed>
+    <deployedseed>116436979</deployedseed>
+    <deployedseed>2135667076</deployedseed>
+    <deployedseed>1590855035</deployedseed>
+    <deployedseed>1320167645</deployedseed>
+    <deployedseed>1271736634</deployedseed>
+    <deployedseed>1265652290</deployedseed>
+    <deployedseed>552833688</deployedseed>
+    <deployedseed>846927486</deployedseed>
+    <deployedseed>1091043924</deployedseed>
+    <deployedseed>1190832966</deployedseed>
+    <deployedseed>1897493771</deployedseed>
+    <deployedseed>1401601896</deployedseed>
+    <deployedseed>1438107514</deployedseed>
+    <deployedseed>650243170</deployedseed>
+    <deployedseed>53269314</deployedseed>
+    <deployedseed>1997829069</deployedseed>
+    <deployedseed>1842303171</deployedseed>
+    <deployedseed>1026158407</deployedseed>
+    <deployedseed>1875354266</deployedseed>
+    <deployedseed>1805421867</deployedseed>
+    <deployedseed>97232236</deployedseed>
+    <deployedseed>1325928603</deployedseed>
+    <deployedseed>2120603621</deployedseed>
+    <deployedseed>107657803</deployedseed>
+    <deployedseed>555457637</deployedseed>
+    <deployedseed>1224422087</deployedseed>
+    <deployedseed>629748233</deployedseed>
+    <deployedseed>2006220659</deployedseed>
+    <deployedseed>225642642</deployedseed>
+    <deployedseed>1612984939</deployedseed>
+    <deployedseed>1770442779</deployedseed>
+    <deployedseed>793544063</deployedseed>
+    <deployedseed>241559697</deployedseed>
+    <deployedseed>2138850382</deployedseed>
+    <deployedseed>1447119755</deployedseed>
+    <deployedseed>1988305152</deployedseed>
+    <deployedseed>1858598847</deployedseed>
+    <deployedseed>997216318</deployedseed>
+    <deployedseed>831749636</deployedseed>
+    <deployedseed>1676028638</deployedseed>
+    <deployedseed>177635741</deployedseed>
+    <deployedseed>2037762353</deployedseed>
+    <deployedseed>794742918</deployedseed>
+    <deployedseed>1192982209</deployedseed>
+    <deployedseed>1908553720</deployedseed>
+    <qtest>
+      <testcase>1</testcase>
+      <description></description>
+      <testinput>
+        <name>ans1</name>
+        <value>soln_1</value>
+      </testinput>
+      <testinput>
+        <name>ans2</name>
+        <value>soln_2</value>
+      </testinput>
+      <expected>
+        <name>prt1</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt1-1-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt2</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt2-1-T</expectedanswernote>
+      </expected>
+    </qtest>
+  </question>
+</quiz>

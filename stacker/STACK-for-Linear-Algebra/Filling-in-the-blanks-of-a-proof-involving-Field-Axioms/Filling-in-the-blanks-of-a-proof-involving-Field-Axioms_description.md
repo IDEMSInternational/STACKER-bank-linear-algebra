@@ -1,0 +1,9 @@
+GOAL: The student completes a fill-in-the-blanks proof that alpha·v = 0 forces alpha = 0 or v = 0, using the inverse of a nonzero scalar.
+DESCRIPTION: The lemma and a proof skeleton are shown with five blanks. (b) An algebraic box for what must be shown once alpha ≠ 0 (syntax hint ?=?). (c) A radio choice among alpha^{-1} ∈ F, alpha^{-1} ∉ F, alpha^{-1} ∈ V and alpha^{-1} ∉ V. (d) An algebraic box for the right-hand side of alpha^{-1}·0 = ... (syntax hint ?*?*?). Then two algebraic boxes complete 0 = (alpha^{-1} alpha)v = [ans5]·v = [ans6]. A hint says alpha is typed as alpha.
+STRUCTURE: Five inputs, each with its own tree (`prt2` to `prt6`), shown together as steps of one proof; each blank is marked independently.
+RANDOMIZATION: None: the values are fixed. Only the order of the four radio options is shuffled (`ta_3` is defined twice; the second definition, with typeset labels, is the one used).
+ANSWER TESTS: `ans2`: v=0, algebraic equivalence. `ans3`: the option alpha^{-1} ∈ F. `ans4`: (alpha^-1)*alpha*v by algebraic equivalence, which simplifies it to v. `ans5`: 1, equal up to commutativity and associativity. `ans6`: v, equal up to commutativity and associativity.
+FEEDBACK: `prt2`: typing just v scores 0 with a message about a forgotten "scalar". `prt3`: choosing alpha^{-1} ∉ F scores 0.5 with a long explanation that every nonzero field element has an inverse in the field. `prt4`, `prt5`, `prt6`: typing alpha scores 0 with the reminder that a scalar times its inverse is 1. Penalty 0.1. A worked solution gives the full proof, including the case alpha = 0.
+KEYWORDS: vector space axioms; field inverses; zero vector; scalar multiplication, scalar times vector zero, multiplicative inverse, field axioms, vector space, proof, fill in the blanks, zero vector
+
+<!-- written from the question by Claude Opus, 2026-11-29; edit it and the build keeps your text -->

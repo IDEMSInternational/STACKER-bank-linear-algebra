@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<quiz>
+  <question type="multichoice">
+    <name>
+      <text>Identify Linear Equations from list of equations</text>
+    </name>
+    <questiontext format="html">
+      <text><![CDATA[<p>Select all the equations below which are <b>linear</b> in the variables \(x\), \(y\), and \(z\),</p><p>where \(a\) and \(b\) are constants.</p>]]></text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text><![CDATA[<p>A linear equation in the variables&nbsp;\(x\), \(y\), and \(z\) is an equation of the form:</p><p>\(a_{1}x + a_{2}y + a_{3}z = d\)</p><p>where \(a_{1},&nbsp;a_{2},&nbsp;a_{3}\) and \(d\) are real (or complex) numbers i.e. constants.</p><p>Therefore if the equation has any term not in this form e.g. \(\sin(y), \log(x), xy, z^2\) etc. then the equation is non linear.</p><p>Remember that if \(a\) is constant then \(a^2\) or \(\sin(a)\) is still a constant and this doesn't necessarily mean the equation is non linear. It is the transformations on the <b>variables</b> which determine if the equation is linear or not.</p>]]></text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+    <idnumber></idnumber>
+    <single>false</single>
+    <shuffleanswers>true</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <showstandardinstruction>1</showstandardinstruction>
+    <correctfeedback format="html">
+      <text>Your answer is correct.</text>
+    </correctfeedback>
+    <partiallycorrectfeedback format="html">
+      <text>Your answer is partially correct.</text>
+    </partiallycorrectfeedback>
+    <incorrectfeedback format="html">
+      <text>Your answer is incorrect.</text>
+    </incorrectfeedback>
+    <shownumcorrect/>
+    <answer fraction="33.33333" format="html">
+      <text><![CDATA[<p>\(2x + 4y + z = 40\)</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[<p>Linear. This is the standard form for a linear equation. It contains only constant multiples of the variables&nbsp;and a constant term.</p>]]></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>\(3xy + 7yz + 2z = 0\)</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[<p>Non linear. This is non linear because of the \(xy\) and \(yz\) terms. To be linear, we can only have variables multiplied by constants, not each other.</p>]]></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>\(a\log(x) = y\)<br></p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[<p>Non linear. This is non linear because of the \(\log(x)\) term. \(x\) terms can only be the form \(ax\) in a linear equation.</p>]]></text>
+      </feedback>
+    </answer>
+    <answer fraction="33.33333" format="html">
+      <text><![CDATA[<p>\(6x = z\)</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[<p>Linear. This is linear because all the terms are constant multiples of the variables&nbsp;\(x\), \(y\), and \(z\). It does not need to include a \(y\) term (or we can think of the \(y\) term as \(0y\)).<br></p>]]></text>
+      </feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>\(\sin(x) + \sin(y) = \cos(z)\)</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[<p>Non linear. None of these terms are linear. e.g. \(x\) terms can only be the form \(ax\) in a linear equation. Trigonometric functions of the variables are not linear.</p>]]></text>
+      </feedback>
+    </answer>
+    <answer fraction="33.33333" format="html">
+      <text><![CDATA[<p>\(-x = a^{2}y + b^{2}z\)</p>]]></text>
+      <feedback format="html">
+        <text><![CDATA[<p>Linear. This is still linear since \(a^2\) and&nbsp;\(b^2\) are just constants, hence all the terms are constant multiples of the variables.</p>]]></text>
+      </feedback>
+    </answer>
+  </question>
+</quiz>

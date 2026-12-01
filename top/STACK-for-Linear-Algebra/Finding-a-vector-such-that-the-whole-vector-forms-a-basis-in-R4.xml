@@ -1,0 +1,199 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<quiz>
+  <question type="stack">
+    <name>
+      <text>Finding a vector such that the  whole vector forms a basis in R4</text>
+    </name>
+    <questiontext format="html">
+      <text><![CDATA[<p></p><p>Find a vector \(\mathbf{v}_4\) so that together the four vectors \[ \left\{ {@col(M,1)@}, {@col(M,2)@}&nbsp;,&nbsp;{@col(M,3)@},\mathbf{v}_4\right\} \] form a basis of \(\mathbb{R}^4\).</p><p>[[input:ans1]] [[validation:ans1]] [[feedback:prt1]]</p>]]></text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text><![CDATA[<p><b><h3>Worked Solution</h3></b></p>
+<p>A systematic way to solve this problem (and similar problems) is to let  \[ \mathbf{v}_4 = {@ws6@} \] and form the matrix \[{@ws1@}.\]
+The goal now is to find \(a,b,c,d\) so that the columns of this matrix are linearly independent.  This happens if the reduced row echelon form of the matrix is the identity.
+Now we go ahead and calculate the reduced row echelon form (as far as possible), which is \[ {@ws2@}\]
+The goal is to make this the identity matrix, from which we get a new system
+\[ {@ws3@} = {@ws4@}.\] This is another system of equations (and we know how to solve these!) but in this case we can see that \(a=b=c\), in which case we get \[{@ws8@}= {@ws4@}\]
+from which we easily get the final solution \[{@ws4@}\]
+</p><p>There are lots of other solutions, and these can be found by calculating the row echelon form rather than the reduced row echelon form.</p><p><br></p>]]></text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.1000000</penalty>
+    <hidden>0</hidden>
+    <idnumber></idnumber>
+    <stackversion>
+      <text>2023060500</text>
+    </stackversion>
+    <questionvariables>
+      <text>aa:rand(matrix([10,10,1,1],[1,10,10,1],[1,10,1,1],[10,10,1,1]));
+M:matrix([1,1,1,0],[1,1,0,1],[1,0,1,1],[0,1,1,1]);
+ta:col(M,4);
+/* Take the first three columns of M, and use them in the PRT*/
+I:matrix([1,0,0,0],[0,1,0,0],[0,0,1,0],[0,0,0,1]);
+L1:makelist(first(args(transpose(col(M,k)))),k,1,3);
+ws1:matrix([1,1,1,a],[1,1,0,b],[1,0,1,c],[0,1,1,d]);
+ws2:matrix([1,0,0,c+b-a],[0,1,0,a-c],[0,0,1,a-b],[0,0,0,d+c+b-2*a]);
+ws3:col(ws2,4);
+ws4:transpose([0,0,0,1]);
+ws5:matrix([-1,1,1,0],[1,0,-1,0],[1,-1,0,0],[-2,1,1,1]);
+ws6:transpose([a,b,c,d]);
+ws7:rref(ws5);
+ws8:ev(ws3,b=a,c=a)</text>
+    </questionvariables>
+    <specificfeedback format="html">
+      <text></text>
+    </specificfeedback>
+    <questionnote format="moodle_auto_format">
+      <text><![CDATA[<p>{@aa@}</p><p>Find a vector \(\mathbf{v}_4\) so that together the four vectors \[ \left\{ {@col(M,1)@}, {@col(M,2)@}&nbsp;,&nbsp;{@col(M,3)@},\mathbf{v}_4\right\} \] form a basis of \(\mathbb{R}^4\).</p><p>{@ta@}</p>]]></text>
+    </questionnote>
+    <questiondescription format="moodle_auto_format">
+      <text><![CDATA[<p id="author">Godfrey Wabwire.</p>
+<p id="concept">N/A</p>
+<p id="reviewer">Emmaculate Odhiambo</p>
+<p id="reviewer">wastalas</p>
+<p id="description"> To form a basis for \(\mathbb{R}^4\), this question asks for the identification of a vector \(\mathbf{v}_4\) that, when combined with three given vectors, creates a set that spans the entire four-dimensional vector space. By finding an appropriate vector \(\mathbf{v}_4\), we can establish a basis that covers all possible combinations within \(\mathbb{R}^4\).</p>]]></text>
+    </questiondescription>
+    <questionsimplify>1</questionsimplify>
+    <assumepositive>0</assumepositive>
+    <assumereal>0</assumereal>
+    <prtcorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:green;"><i class="fa fa-check"></i></span> Correct answer, well done.]]></text>
+    </prtcorrect>
+    <prtpartiallycorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:orange;"><i class="fa fa-adjust"></i></span> Your answer is partially correct.]]></text>
+    </prtpartiallycorrect>
+    <prtincorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:red;"><i class="fa fa-times"></i></span> Incorrect answer.]]></text>
+    </prtincorrect>
+    <decimals>.</decimals>
+    <scientificnotation>*10</scientificnotation>
+    <multiplicationsign>none</multiplicationsign>
+    <sqrtsign>1</sqrtsign>
+    <complexno>i</complexno>
+    <inversetrig>cos-1</inversetrig>
+    <logicsymbol>lang</logicsymbol>
+    <matrixparens>[</matrixparens>
+    <isbroken>0</isbroken>
+    <variantsselectionseed></variantsselectionseed>
+    <input>
+      <name>ans1</name>
+      <type>matrix</type>
+      <tans>ta</tans>
+      <boxsize>3</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <prt>
+      <name>prt1</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text>L2:append(L1,[first(args(transpose(ans1)))]);
+M2:transpose(apply(matrix,L2));
+R:rref(M2);</text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>checks for correct answer</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>R</sans>
+        <tans>I</tans>
+        <testoptions></testoptions>
+        <quiet>1</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt1-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text><![CDATA[<p>If we create a matrix consisting of the columns and \(\mathbf{v}_4\) then we obtain \[ {@M2@}.\]<br>Calculuating the reduced row echelon form of this we obtain \[ {@R@} \neq {@I@}\] so you must have done something wrong!</p>]]></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <deployedseed>2083808747</deployedseed>
+    <deployedseed>1822671903</deployedseed>
+    <deployedseed>403067811</deployedseed>
+    <deployedseed>500265817</deployedseed>
+    <deployedseed>158595939</deployedseed>
+    <deployedseed>1296874516</deployedseed>
+    <deployedseed>1986122204</deployedseed>
+    <deployedseed>1334418064</deployedseed>
+    <deployedseed>125304713</deployedseed>
+    <deployedseed>1189900947</deployedseed>
+    <qtest>
+      <testcase>1</testcase>
+      <description></description>
+      <testinput>
+        <name>ans1</name>
+        <value>ta</value>
+      </testinput>
+      <expected>
+        <name>prt1</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt1-1-T</expectedanswernote>
+      </expected>
+    </qtest>
+    <qtest>
+      <testcase>2</testcase>
+      <description></description>
+      <testinput>
+        <name>ans1</name>
+        <value>matrix([1],[0],[0],[0])</value>
+      </testinput>
+      <expected>
+        <name>prt1</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt1-1-T</expectedanswernote>
+      </expected>
+    </qtest>
+    <qtest>
+      <testcase>3</testcase>
+      <description></description>
+      <testinput>
+        <name>ans1</name>
+        <value>col(M,1)</value>
+      </testinput>
+      <expected>
+        <name>prt1</name>
+        <expectedscore>0.0000000</expectedscore>
+        <expectedpenalty>0.1000000</expectedpenalty>
+        <expectedanswernote>prt1-1-F</expectedanswernote>
+      </expected>
+    </qtest>
+    <qtest>
+      <testcase>4</testcase>
+      <description></description>
+      <testinput>
+        <name>ans1</name>
+        <value>matrix([0],[0],[0],[1])</value>
+      </testinput>
+      <expected>
+        <name>prt1</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt1-1-T</expectedanswernote>
+      </expected>
+    </qtest>
+  </question>
+</quiz>

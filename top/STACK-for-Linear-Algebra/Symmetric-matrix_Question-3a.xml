@@ -1,0 +1,283 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<quiz>
+  <question type="stack">
+    <name>
+      <text>Symmetric matrix_Question 3a</text>
+    </name>
+    <questiontext format="moodle_auto_format">
+      <text><![CDATA[<p>What is a symmetric matrix ?</p>
+<p>[[input:ans1]] [[validation:ans1]] [[feedback:prt1]]</p>
+<p>Which of the following matrices are symmetric?</p>
+<p>[[input:ans2]] [[validation:ans2]] [[feedback:prt2]]</p>]]></text>
+    </questiontext>
+    <generalfeedback format="moodle_auto_format">
+      <text><![CDATA[<p></p>
+<p>A symmetric matrix is a matrix that is equal to its transpose. 
+i.e \(A=A^{T}\)</p>
+<p>Given a matrix \(A={@A@}\)</p>
+<p>The transpose of  \(A={@transpose(A)@}\)</p>
+<p>\(A\) is a symmetric matrix since \(A=A^{T}\)</p>]]></text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.1000000</penalty>
+    <hidden>0</hidden>
+    <idnumber></idnumber>
+    <stackversion>
+      <text>2022071300</text>
+    </stackversion>
+    <questionvariables>
+      <text><![CDATA[/*.....symmetric matrices.......*/
+a:rand(4)+1;b:rand(4)+6;c:rand(4)+2;d:rand(4)+5;e:rand(4)+10;f:rand(4)+19;
+ A:matrix([a, b, c],[b, d, e],[c, e, f]);
+scalar:rand(4)+2;
+ B:scalar*A;
+ C:scalar*B;
+/*.....asymmetric matrices.......*/
+M:rand(matrix([5,9,7],[6,8,4],[3,5,2]));
+A1:A-scalar*matrix([0, 1, 0],[0, 1, 0],[0, 0, 0]);
+B1: A+scalar*matrix([0, 1, 0],[0, 0, 0],[0, 0, 0]);
+C1:2*addcol(C,col(M,1));
+/*Model answers*/
+ta1:random_permutation([["is a matrix that is equal to its transpose", true], ["is a matrix that is not equal to its transpose",false],["is a matrix that is equal to its inverse",false],["is a matrix that is equal to its adjoint",false]]);
+ta2:random_permutation([[A, true], [A1,false],[B, true], [B1,false],[C, true], [C1,false]]);]]></text>
+    </questionvariables>
+    <specificfeedback format="html">
+      <text></text>
+    </specificfeedback>
+    <questionnote format="moodle_auto_format">
+      <text>symmetric {@A@}
+assymmetric {@A1@}</text>
+    </questionnote>
+    <questiondescription format="moodle_auto_format">
+      <text></text>
+    </questiondescription>
+    <questionsimplify>1</questionsimplify>
+    <assumepositive>0</assumepositive>
+    <assumereal>0</assumereal>
+    <prtcorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:green;"><i class="fa fa-check"></i></span> Correct answer, well done.]]></text>
+    </prtcorrect>
+    <prtpartiallycorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:orange;"><i class="fa fa-adjust"></i></span> Your answer is partially correct.]]></text>
+    </prtpartiallycorrect>
+    <prtincorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:red;"><i class="fa fa-times"></i></span> Incorrect answer.]]></text>
+    </prtincorrect>
+    <decimals>.</decimals>
+    <scientificnotation>*10</scientificnotation>
+    <multiplicationsign>dot</multiplicationsign>
+    <sqrtsign>1</sqrtsign>
+    <complexno>i</complexno>
+    <inversetrig>cos-1</inversetrig>
+    <logicsymbol>lang</logicsymbol>
+    <matrixparens>[</matrixparens>
+    <isbroken>0</isbroken>
+    <variantsselectionseed></variantsselectionseed>
+    <input>
+      <name>ans1</name>
+      <type>radio</type>
+      <tans>ta1</tans>
+      <boxsize>15</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>0</mustverify>
+      <showvalidation>0</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans2</name>
+      <type>checkbox</type>
+      <tans>ta2</tans>
+      <boxsize>15</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>0</mustverify>
+      <showvalidation>0</showvalidation>
+      <options></options>
+    </input>
+    <prt>
+      <name>prt1</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text></text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans1</sans>
+        <tans>mcq_correct(ta1)[1]</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt1-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prt2</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text>/*node 1 checks for correct answer*/
+/*node 2 mistake Choosing matrices that are not symmetric */
+assymmetric: random_permutation([[A, false], [A1,true],[B, false], [B1,true],[C, false], [C1, true]]);</text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans2</sans>
+        <tans>mcq_correct(ta2)</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt2-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>1</falsenextnode>
+        <falseanswernote>prt2-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>1</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans2</sans>
+        <tans>mcq_correct(assymmetric)</tans>
+        <testoptions></testoptions>
+        <quiet>1</quiet>
+        <truescoremode>+</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt2-2-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<br>You answer is incorrect since \({@ans2@} \neq {@transpose(ans2)@}\).
+<p>Recall that a symmetric matrix is a matrix that is equal to its transpose.</p>]]></text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt2-2-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <deployedseed>1512267614</deployedseed>
+    <deployedseed>1522883185</deployedseed>
+    <deployedseed>297700291</deployedseed>
+    <deployedseed>496380276</deployedseed>
+    <deployedseed>672205620</deployedseed>
+    <deployedseed>358474753</deployedseed>
+    <deployedseed>55196365</deployedseed>
+    <deployedseed>358476997</deployedseed>
+    <deployedseed>143214542</deployedseed>
+    <deployedseed>146654573</deployedseed>
+    <deployedseed>1467756264</deployedseed>
+    <deployedseed>1172700034</deployedseed>
+    <deployedseed>2031213677</deployedseed>
+    <deployedseed>1003948724</deployedseed>
+    <deployedseed>796051547</deployedseed>
+    <deployedseed>1312864156</deployedseed>
+    <deployedseed>2114070180</deployedseed>
+    <deployedseed>1278920024</deployedseed>
+    <deployedseed>1217088933</deployedseed>
+    <deployedseed>747221434</deployedseed>
+    <deployedseed>324329998</deployedseed>
+    <deployedseed>1957611584</deployedseed>
+    <deployedseed>1497754841</deployedseed>
+    <deployedseed>463913462</deployedseed>
+    <deployedseed>402192830</deployedseed>
+    <deployedseed>1384098538</deployedseed>
+    <deployedseed>1096707954</deployedseed>
+    <deployedseed>1446831083</deployedseed>
+    <deployedseed>1412450614</deployedseed>
+    <deployedseed>516682893</deployedseed>
+    <deployedseed>2045024873</deployedseed>
+    <deployedseed>1826136357</deployedseed>
+    <deployedseed>1329829813</deployedseed>
+    <deployedseed>502531000</deployedseed>
+    <deployedseed>43533911</deployedseed>
+    <deployedseed>1272794209</deployedseed>
+    <deployedseed>1962822182</deployedseed>
+    <deployedseed>1712014120</deployedseed>
+    <deployedseed>1430721664</deployedseed>
+    <deployedseed>642844704</deployedseed>
+    <deployedseed>97105228</deployedseed>
+    <deployedseed>1776960872</deployedseed>
+    <deployedseed>328033330</deployedseed>
+    <deployedseed>1782167661</deployedseed>
+    <deployedseed>1396252839</deployedseed>
+    <deployedseed>1313029614</deployedseed>
+    <deployedseed>1095968191</deployedseed>
+    <deployedseed>1645919439</deployedseed>
+    <deployedseed>614412581</deployedseed>
+    <deployedseed>1964695905</deployedseed>
+    <qtest>
+      <testcase>1</testcase>
+      <description></description>
+      <testinput>
+        <name>ans1</name>
+        <value>first(mcq_correct(ta1))</value>
+      </testinput>
+      <testinput>
+        <name>ans2</name>
+        <value>mcq_correct(ta2)</value>
+      </testinput>
+      <expected>
+        <name>prt1</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt1-1-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt2</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt2-1-T</expectedanswernote>
+      </expected>
+    </qtest>
+  </question>
+</quiz>

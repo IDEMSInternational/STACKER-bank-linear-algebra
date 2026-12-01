@@ -1,0 +1,852 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<quiz>
+  <question type="stack">
+    <name>
+      <text>Map from images and diagonalization</text>
+    </name>
+    <questiontext format="html">
+      <text><![CDATA[<p>[[lang code='en,other']]Consider the following vectors in \(\mathbb{C}^3\):[[/lang]][[lang code='it']]Considerare i seguenti vettori in \(\mathbb{C}^3\):[[/lang]]</p>
+<p>\(v_1 =\) {@col(V, 1)@}, \(v_2 =\) {@col(V, 2)@}, \(v_3 =\) {@col(V, 3)@}</p>
+<p>\(w_1 =\) {@col(W, 1)@}, \(w_2 =\) {@col(W, 2)@}, \(w_3 =\) {@col(W, 3)@}</p>
+<p>[[lang code='en,other']]Let \(\mathcal{E}\) denote the standard basis of \(\mathbb{C}^3\) and let \(\mathcal{V} = \{v_1, v_2, v_3\}\).[[/lang]][[lang code='it']]Sia \(\mathcal{E}\) la base standard di \(\mathbb{C}^3\) e sia \(\mathcal{V} = \{v_1, v_2, v_3\}\).[[/lang]]</p>
+<p>[[lang code='en,other']](a) True or false: There exists a unique linear map \(f \colon \mathbb{C}^3 \to \mathbb{C}^3\) with<br>
+\(f(v_1) = w_1, \quad f(v_2) = w_2, \quad f(v_3) = w_3 \quad \).[[/lang]][[lang code='it']](a) Vero o falso: Esiste una mappa lineare unica \(f \colon \mathbb{C}^3 \to \mathbb{C}^3\) con<br>
+\(f(v_1) = w_1, \quad f(v_2) = w_2, \quad f(v_3) = w_3 \quad \).[[/lang]]</p>
+<p><div>[[lang code='en,other']]This is[[/lang]][[lang code='it']]Questo è[[/lang]] [[input:ans_tfunique]] [[validation:ans_tfunique]]  [[feedback:prt_tfunique]],</div> [[lang code='en,other']]because[[/lang]][[lang code='it']]perché;[[/lang]] 
+ [[input:ans_mcqunique]] [[validation:ans_mcqunique]]  [[feedback:prt_mcqunique]]</p>
+<p>[[lang code='en,other']](b) Find the basis change matrix \(M_{\mathcal{E}}^{\mathcal{V}}(\operatorname{Id})\) that transforms a vector with respect to the standard basis \(\mathcal{E}\) to a vector with respect to the basis \(\mathcal{V}\). [[/lang]][[lang code='it']]Trova la matrice di cambio di base \(M_{\mathcal{E}}^{\mathcal{V}}(\operatorname{Id})\) che trasforma un vettore rispetto alla base standard \(\mathcal{E}\) in un vettore rispetto alla base \(\mathcal{V}\).[[/lang]]
+ [[input:ans_btrans]] [[validation:ans_btrans]]  [[feedback:prt_btrans]]</p>
+<p>[[lang code='en,other']](c) Find the matrix representation \(M_{\mathcal{E}}^{\mathcal{E}}(f)\) of \(f\) with respect to the standard basis \(\mathcal{B}\).[[/lang]][[lang code='it']](c) Trova la rappresentazione matriciale \(M_{\mathcal{E}}^{\mathcal{E}}(f)\) di \(f\) rispetto alla base standard \(\mathcal{B}\).[[/lang]]
+ [[input:ans_ftrans]] [[validation:ans_ftrans]]  [[feedback:prt_ftrans]]</p>
+<p>[[lang code='en,other']](d) Compute \(\operatorname{det} f\).[[/lang]][[lang code='it']]Calcola \(\operatorname{det} f\).[[/lang]]
+ [[input:ans_detf]] [[validation:ans_detf]]  [[feedback:prt_detf]]</p>
+<p>[[lang code='en,other']](e) Find a basis \(\mathcal{B}\) of \(\mathbb{C}^3\) that diagonalizes \(f\) and give the matrix \(M_{\mathcal{B}}^{\mathcal{B}}(f)\) that represents \(f\) relative to that basis.[[/lang]][[lang code='it']]Trova una base \(\mathcal{B}\) di \(\mathbb{C}^3\) che diagonalizza \(f\) e fornisci la matrice \(M_{\mathcal{B}}^{\mathcal{B}}(f)\) che rappresenta \(f\) rispetto a quella base.[[/lang]]</p>
+<p>\(\mathcal{B} = \{b_1, b_2, b_3\}\)  [[lang code='en,other']]with[[/lang]][[lang code='it']]con[[/lang]] <br>
+<div>\(b_1 =\) [[input:ans_b1]], \(b_2 =\) [[input:ans_b2]], \(b_3 =\) [[input:ans_b3]]</div>
+</p>
+<p><div>{ [[validation:ans_b1]], [[validation:ans_b2]], [[validation:ans_b3]] }</div></p>
+<p><div>\(M_{\mathcal{B}}^{\mathcal{B}}(f) = \) [[input:ans_mdiag]]</div> [[validation:ans_mdiag]]</p>
+[[feedback:prt_mdiag]]]]></text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text><![CDATA[<p>[[lang code='en,other']]Consider the following vectors in \(\mathbb{C}^3\):[[/lang]][[lang code='it']]Considerare i seguenti vettori in \(\mathbb{C}^3\):[[/lang]]</p>
+<p>[[lang code='en,other']]\(v_1 =\) {@col(V, 1)@}, \(v_2 =\) {@col(V, 2)@}, \(v_3 =\) {@col(V, 3)@}[[/lang]][[lang code='it']]\(v_1 =\) {@col(V, 1)@}, \(v_2 =\) {@col(V, 2)@}, \(v_3 =\) {@col(V, 3)@}[[/lang]]</p>
+<p>[[lang code='en,other']]\(w_1 =\) {@col(W, 1)@}, \(w_2 =\) {@col(W, 2)@}, \(w_3 =\) {@col(W, 3)@}[[/lang]][[lang code='it']]\(w_1 =\) {@col(W, 1)@}, \(w_2 =\) {@col(W, 2)@}, \(w_3 =\) {@col(W, 3)@}[[/lang]]</p>
+<p>[[lang code='en,other']]Let \(\mathcal{E}\) denote the standard basis of \(\mathbb{C}^3\) and let \(\mathcal{V} = \{v_1, v_2, v_3\}\) and \(\mathcal{W} = \{w_1, w_2, w_3\}\).[[/lang]][[lang code='it']]Sia \(\mathcal{E}\) la base standard di \(\mathbb{C}^3\) e siano \(\mathcal{V} = \{v_1, v_2, v_3\}\) e \(\mathcal{W} = \{w_1, w_2, w_3\}\).[[/lang]]</p>
+<p>[[lang code='en,other']](a) True or false: There exists a unique map \(f \colon \mathbb{C}^3 \to \mathbb{C}^3\) with<br>
+\(f(v_1) = w_1, \quad f(v_2) = w_2, \quad f(v_3) = w_3 \quad \).[[/lang]][[lang code='it']](a) Vero o falso: Esiste una mappa unica \(f \colon \mathbb{C}^3 \to \mathbb{C}^3\) con <br>
+\(f(v_1) = w_1, \quad f(v_2) = w_2, \quad f(v_3) = w_3 \quad \).[[/lang]]</p>
+<p>[[lang code='en,other']]If \(\mathcal{V}\) is a basis of \(\mathbb{C}^3\), then \(f\) exists and is unique. The matrix having \(\mathcal{V}\) as column vectors has full rank because \(det {@V@} = {@determinant(V)@} \neq 0\), and thus \(\mathcal{V}\) is a basis.[[/lang]][[lang code='it']]Se \(\mathcal{V}\) è una base di \(\mathbb{C}^3\), allora \(f\) esiste ed è unico. La matrice che ha \(\mathcal{V}\) come vettori colonna ha rango completo perché; \(det {@V@} = {@determinant(V)@} \neq 0\), e quindi \(\mathcal{V}\) è una base.[[/lang]]</p>
+<p>[[lang code='en,other']](b) Find the basis change matrix \(M_{\mathcal{E}}^{\mathcal{V}}(\operatorname{Id})\) that transforms a vector with respect to the standard basis \(\mathcal{E}\) to a vector with respect to the basis \(\mathcal{V}\). [[/lang]][[lang code='it']]Trova la matrice di cambio di base \(M_{\mathcal{E}}^{\mathcal{V}}(\operatorname{Id})\) che trasforma un vettore rispetto alla base standard \(\mathcal{E}\) in un vettore rispetto alla base \(\mathcal{V}\).[[/lang]]</p>
+<p>[[lang code='en,other']]We have that \(M_{\mathcal{V}}^{\mathcal{E}}(\operatorname{Id}) = {@V@}\) is the matrix having \(\mathcal{V}\) as its columns. Then \(M_{\mathcal{E}}^{\mathcal{V}}(\operatorname{Id}) = \left(M_{\mathcal{V}}^{\mathcal{E}}(\operatorname{Id})\right)^{-1} = {@ta_btrans@}\) [[/lang]][[lang code='it']]Abbiamo che \(M_{\mathcal{V}}^{\mathcal{E}}(\operatorname{Id}) = {@V@}\) è la matrice che ha \(\mathcal{V}\) come sue colonne. Quindi \(M_{\mathcal{E}}^{\mathcal{V}}(\operatorname{Id}) = \left(M_{\mathcal{V}}^{\mathcal{E}}(\operatorname{Id})\right)^{-1} = {@ta_btrans@}\)[[/lang]]</p>
+<p>[[lang code='en,other']](c) Find the matrix representation \(M_{\mathcal{E}}^{\mathcal{E}}(f)\) of \(f\) with respect to the standard basis \(\mathcal{B}\).[[/lang]][[lang code='it']](c) Trova la rappresentazione matriciale \(M_{\mathcal{E}}^{\mathcal{E}}(f)\) di \(f\) rispetto alla base standard \(\mathcal{B}\).[[/lang]]</p>
+<p>[[lang code='en,other']]Because \(f(v_1) = w_1\), we have \(M_{\mathcal{V}}^{\mathcal{E}}(f) = {@W@}\), the matrix having the vectors of \(\mathcal{W}\) as its columns. Then \(M_{\mathcal{E}}^{\mathcal{E}}(f) = M_{\mathcal{V}}^{\mathcal{E}}(f) M_{\mathcal{E}}^{\mathcal{V}}(\operatorname{Id}) = {@ta_ftrans@} \)[[/lang]][[lang code='it']]Poiché; \(f(v_1) = w_1\), abbiamo \(M_{\mathcal{V}}^{\mathcal{E}}(f) = {@W@}\), la matrice che ha i vettori di \(\mathcal{W}\) come sue colonne. Quindi \(M_{\mathcal{E}}^{\mathcal{E}}(f) = M_{\mathcal{V}}^{\mathcal{E}}(f) M_{\mathcal{E}}^{\mathcal{V}}(\operatorname{Id}) = {@ta_ftrans@}\)[[/lang]]</p>
+<p>[[lang code='en,other']](d) Compute \(\operatorname{det} f\).
+\(\operatorname{det} f = \operatorname{det} (M_{\mathcal{E}}^{\mathcal{E}}(f)) = {@ta_detf@} \)[[/lang]][[lang code='it']](d) Calcola \(\operatorname{det} f\).
+\(\operatorname{det} f = \operatorname{det} (M_{\mathcal{E}}^{\mathcal{E}}(f)) = {@ta_detf@} \)[[/lang]]</p>
+<p>[[lang code='en,other']](e) Find a basis \(\mathcal{B}\) of \(\mathbb{C}^3\) that diagonalizes \(f\) and give the matrix \(M_{\mathcal{B}}^{\mathcal{B}}(f)\) that represents \(f\) relative to that basis.[[/lang]][[lang code='it']]Trova una base \(\mathcal{B}\) di \(\mathbb{C}^3\) che diagonalizza \(f\) e fornisci la matrice \(M_{\mathcal{B}}^{\mathcal{B}}(f)\) che rappresenta \(f\) rispetto a quella base.[[/lang]]</p>
+<p>[[lang code='en,other']]We find the characteristic polynomial of \(A\):
+\(det (A-\lambda I_3 ) = det \left({@A_lambda@}\right) = {@char_poly@}\)[[/lang]][[lang code='it']]Troveremo il polinomio caratteristico di \(A\):
+\(det (A-\lambda I_3 ) = det \left({@A_lambda@}\right) = {@char_poly@}\)[[/lang]]</p>
+<p>[[lang code='en,other']]We solve this to get the eigenvalues \(\{{@lambda_1@}, {@lambda_2@}, {@lambda_3@}\}\).[[/lang]][[lang code='it']]Risolviamo questo per ottenere gli autovalori \(\{{@lambda_1@}, {@lambda_2@}, {@lambda_3@}\}\).[[/lang]]</p><p>[[lang code='en,other']]For each eigenvalue \(\lambda\), we need to find the null space of \((A-\lambda I_3)\) to get the corresponding eigenvector.[[/lang]][[lang code='it']]Per ogni autovalore \(\lambda\), dobbiamo trovare il nucleo di \((A-\lambda I_3)\) per ottenere il corrispondente autovettore.[[/lang]]</p>
+<p>[[lang code='en,other']]This we, we get one basis of eigenvectors \(\mathcal{B} = \left\{{@ta_b1@}, {@ta_b2@}, {@ta_b3@}\right\}\)[[/lang]][[lang code='it']]In questo modo, otteniamo una base di autovettori \(\mathcal{B} = \left\{{@ta_b1@}, {@ta_b2@}, {@ta_b3@}\right\}\)[[/lang]]</p>
+<p>[[lang code='en,other']]The matrix representing \(f\) relative to \(\mathcal{B}\) is the matrix having the eigenvalues on the diagonal, i.e. \(M_{\mathcal{B}}^{\mathcal{B}}(f) = {@ta_mdiag@}\)[[/lang]][[lang code='it']]La matrice che rappresenta \(f\) rispetto a \(\mathcal{B}\) è la matrice che ha gli autovalori sulla diagonale, cioè \(M_{\mathcal{B}}^{\mathcal{B}}(f) = {@ta_mdiag@}\)[[/lang]]</p>]]></text>
+    </generalfeedback>
+    <defaultgrade>10.0000000</defaultgrade>
+    <penalty>0.1000000</penalty>
+    <hidden>0</hidden>
+    <idnumber></idnumber>
+    <stackversion>
+      <text>2024072400</text>
+    </stackversion>
+    <questionvariables>
+      <text><![CDATA[stack_include("https://raw.githubusercontent.com/IDEMSInternational/maximaSTACK/main/units/linearalgebra.mac");
+
+/*Defining the question*/
+lambda_1:rand(3)-2;
+lambda_2:lambda_1+rand(3)+1;
+lambda_3:lambda_2+rand(3)+1;
+ta_lambdas: {lambda_1, lambda_2, lambda_3};
+D:matrix([lambda_1,0,0],[0,lambda_2,0],[0,0,lambda_3]); /*diagonal matrix D that is similar to A*/
+C: matrix([1,0,0],[rand(3)-1, 1, 0], [rand(3)-1, rand([-1,1]), 1]).matrix([1, rand(3)-1, rand([-1,1])],[0, 1, rand([-1,1])], [0, 0, 1]);
+v_1: col(C, 1); v_2: col(C, 2); v_3: col(C, 3); 
+A: C.D.invert(C);
+
+V: matrix([1,0,0],[rand([-1,1]), 1, 0], [rand([-1,0,1]), 0, 1]).matrix([1, 0, rand([-1,1,2])],[0, 1, 0], [0, 0, 1]);
+W: A.V;
+ta_tfunique: true;
+ta_mcqunique: [
+  [1, false, castext("[[lang code='en,other']]\\(V\\) and \\(W\\) are bases of \\(\\mathbb{C}^3\\)[[/lang]][[lang code='it']]\\(V\\) e \\(W\\) sono basi di \\(\\mathbb{C}^3\\)[[/lang]]")],
+  [2, true, castext("[[lang code='en,other']]\\(V\\) is a basis of \\(\\mathbb{C}^3\\)[[/lang]][[lang code='it']]\\(V\\) è una base di \\(\\mathbb{C}^3\\)[[/lang]]")],
+  [3, false, castext("[[lang code='en,other']]\\(W\\) is a basis of \\(\\mathbb{C}^3\\)[[/lang]][[lang code='it']]\\(W\\) è una base di \\(\\mathbb{C}^3\\)[[/lang]]")],
+  [4, false, castext("[[lang code='en,other']]\\(V\\) is not a basis of \\(\\mathbb{C}^3\\)[[/lang]][[lang code='it']]\\(V\\) non è una base di \\(\\mathbb{C}^3\\)[[/lang]]")],
+  [5, false, castext("[[lang code='en,other']]\\(W\\) is not a basis of \\(\\mathbb{C}^3\\)[[/lang]][[lang code='it']]\\(W\\) non è una base di \\(\\mathbb{C}^3\\)[[/lang]]")],
+  [6, false, castext("[[lang code='en,other']]Neither \\(V\\) nor \\(W\\) are bases of \\(\\mathbb{C}^3\\)[[/lang]][[lang code='it']]Né \\(V\\) né \\(W\\) sono basi di \\(\\mathbb{C}^3\\)[[/lang]]")]
+
+];
+ta_btrans: invert(V);
+ta_ftrans: A;
+ta_detf: determinant(A);
+ta_b1: col(C, 1);
+ta_b2: col(C, 2);
+ta_b3: col(C, 3);
+ta_bdiag: C;
+ta_mdiag: D;
+
+/*Worked Solution*/
+A_lambda: genmatrix (lambda ([i, j], A[i,j]-lambda.ident(3)[i,j]), 3, 3);
+char_poly: expand(determinant(A_lambda));]]></text>
+    </questionvariables>
+    <specificfeedback format="html">
+      <text></text>
+    </specificfeedback>
+    <questionnote format="moodle_auto_format">
+      <text><![CDATA[{@A@} maps {@V@} to {@W@}.<br>
+Eigenvectors: {@C@}
+Eigenvalues: {@lambda_1@}, {@lambda_2@},{@lambda_3@}]]></text>
+    </questionnote>
+    <questiondescription format="moodle_auto_format">
+      <text></text>
+    </questiondescription>
+    <questionsimplify>1</questionsimplify>
+    <assumepositive>0</assumepositive>
+    <assumereal>0</assumereal>
+    <prtcorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:green;"><i class="fa fa-check"></i></span> Correct answer, well done.]]></text>
+    </prtcorrect>
+    <prtpartiallycorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:orange;"><i class="fa fa-adjust"></i></span> Your answer is partially correct.]]></text>
+    </prtpartiallycorrect>
+    <prtincorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:red;"><i class="fa fa-times"></i></span> Incorrect answer.]]></text>
+    </prtincorrect>
+    <decimals>.</decimals>
+    <scientificnotation>*10</scientificnotation>
+    <multiplicationsign>dot</multiplicationsign>
+    <sqrtsign>1</sqrtsign>
+    <complexno>i</complexno>
+    <inversetrig>cos-1</inversetrig>
+    <logicsymbol>lang</logicsymbol>
+    <matrixparens>[</matrixparens>
+    <isbroken>0</isbroken>
+    <variantsselectionseed></variantsselectionseed>
+    <input>
+      <name>ans_b1</name>
+      <type>matrix</type>
+      <tans>ta_b1</tans>
+      <boxsize>5</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans_b2</name>
+      <type>matrix</type>
+      <tans>ta_b2</tans>
+      <boxsize>5</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans_b3</name>
+      <type>matrix</type>
+      <tans>ta_b3</tans>
+      <boxsize>5</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans_btrans</name>
+      <type>matrix</type>
+      <tans>ta_btrans</tans>
+      <boxsize>5</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>1</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans_detf</name>
+      <type>algebraic</type>
+      <tans>ta_detf</tans>
+      <boxsize>8</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>1</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans_ftrans</name>
+      <type>matrix</type>
+      <tans>ta_ftrans</tans>
+      <boxsize>5</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>1</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans_mcqunique</name>
+      <type>radio</type>
+      <tans>ta_mcqunique</tans>
+      <boxsize>15</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>0</mustverify>
+      <showvalidation>0</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans_mdiag</name>
+      <type>matrix</type>
+      <tans>ta_mdiag</tans>
+      <boxsize>5</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>1</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans_tfunique</name>
+      <type>boolean</type>
+      <tans>ta_tfunique</tans>
+      <boxsize>15</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>0</mustverify>
+      <showvalidation>0</showvalidation>
+      <options></options>
+    </input>
+    <prt>
+      <name>prt_btrans</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text></text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans_btrans</sans>
+        <tans>ta_btrans</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt_btrans-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>1</falsenextnode>
+        <falseanswernote>prt_btrans-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>1</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans_btrans</sans>
+        <tans>V</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>+</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt_btrans-2-T</trueanswernote>
+        <truefeedback format="html">
+          <text>[[lang code='en,other']]You found \(M_{\mathcal{V}}^{\mathcal{E}}(\operatorname{Id})\), the matrix for the reverse basis change, rather than \(M_{\mathcal{E}}^{\mathcal{V}}(\operatorname{Id})\).[[/lang]][[lang code='it']]Hai trovato \(M_{\mathcal{V}}^{\mathcal{E}}(\operatorname{Id})\), la matrice per il cambio di base inverso, invece di \(M_{\mathcal{E}}^{\mathcal{V}}(\operatorname{Id})\).[[/lang]]</text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt_btrans-2-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prt_detf</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text>exp_detf: determinant(ans_ftrans);</text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans_detf</sans>
+        <tans>exp_detf</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt_detf-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>1</falsenextnode>
+        <falseanswernote>prt_detf-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>1</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans_detf</sans>
+        <tans>ta_detf</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>+</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt_detf-2-T</trueanswernote>
+        <truefeedback format="html">
+          <text>[[lang code='en,other']]Even though you got the previous part wrong, you somehow magically managed to get the correct answer here.[[/lang]][[lang code='it']]Anche se hai sbagliato la parte precedente, sei riuscito magicamente a ottenere la risposta corretta qui.[[/lang]]</text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt_detf-2-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prt_ftrans</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text>exp_ftrans: W.ans_btrans;</text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans_ftrans</sans>
+        <tans>ta_ftrans</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt_ftrans-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>1</falsenextnode>
+        <falseanswernote>prt_ftrans-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>1</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans_ftrans</sans>
+        <tans>exp_ftrans</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>+</truescoremode>
+        <truescore>0.5</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt_ftrans-2-T</trueanswernote>
+        <truefeedback format="html">
+          <text>[[lang code='en,other']]You correctly computed \(M_{\mathcal{E}}^{\mathcal{E}}(f) = M_{\mathcal{V}}^{\mathcal{E}}(f) M_{\mathcal{E}}^{\mathcal{V}}(\operatorname{Id})\), using your previous incorrect answer for \(M_{\mathcal{E}}^{\mathcal{V}}(\operatorname{Id})\).[[/lang]][[lang code='it']]Hai correttamente calcolato \(M_{\mathcal{E}}^{\mathcal{E}}(f) = M_{\mathcal{V}}^{\mathcal{E}}(f) M_{\mathcal{E}}^{\mathcal{V}}(\operatorname{Id})\), utilizzando la tua precedente risposta scorretta per \(M_{\mathcal{E}}^{\mathcal{V}}(\operatorname{Id})\).[[/lang]]</text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt_ftrans-2-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prt_mcqunique</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text></text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans_mcqunique</sans>
+        <tans>first(mcq_correct(ta_mcqunique))</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt_mcquniqe-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt_mcquniqe-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prt_mdiag</name>
+      <value>5.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text>ans_lambdas: {ans_mdiag[1,1], ans_mdiag[2,2], ans_mdiag[3,3]};
+exp_lambdas: setify(first(eigenvalues(ans_ftrans)));
+ans_bdiag: cols_to_matrix([ans_b1, ans_b2, ans_b3]);
+is_basis: is(rank(ans_bdiag) = 3);
+is_diagonalization: if is_basis then is(ev(ans_bdiag.ans_mdiag.invert(ans_bdiag), ratsimp, simp) = ans_ftrans) else false;</text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>Is B a basis?</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>is_basis</sans>
+        <tans>true</tans>
+        <testoptions></testoptions>
+        <quiet>1</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>4</truenextnode>
+        <trueanswernote>prt_mdiag-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>4</falsenextnode>
+        <falseanswernote>prt_mdiag-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text>[[lang code='en,other']]The vectors \(\mathcal{B}\) you provided do not form a basis.[[/lang]][[lang code='it']]I vettori \(\mathcal{B}\) che hai fornito non formano una base.[[/lang]]</text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>1</name>
+        <description>Correct eigenvalues based on ta?</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans_lambdas</sans>
+        <tans>ta_lambdas</tans>
+        <testoptions></testoptions>
+        <quiet>1</quiet>
+        <truescoremode>+</truescoremode>
+        <truescore>0.2</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>2</truenextnode>
+        <trueanswernote>prt_mdiag-2-T</trueanswernote>
+        <truefeedback format="html">
+          <text>[[lang code='en,other']]Your matrix \(M^{\mathcal{B}}_{\mathcal{B}}(f)\) contains the correct eigenvalues on its diagonal.[[/lang]][[lang code='it']]La matrice \(M^{\mathcal{B}}_{\mathcal{B}}(f)\) contiene i corretti autovalori sulla sua diagonale.[[/lang]]</text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>3</falsenextnode>
+        <falseanswernote>prt_mdiag-2-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>2</name>
+        <description>Diagonalizes answer from (c)?</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>is_diagonalization</sans>
+        <tans>true</tans>
+        <testoptions></testoptions>
+        <quiet>1</quiet>
+        <truescoremode>+</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt_mdiag-3-T</trueanswernote>
+        <truefeedback format="html">
+          <text>[[lang code='en,other']]Your basis \(\mathcal{B}\) and matrix \(M^{\mathcal{B}}_{\mathcal{B}}(f)\) correctly diagonalize your answer from part (c).[[/lang]][[lang code='it']]La tua base \(\mathcal{B}\) e la matrice \(M^{\mathcal{B}}_{\mathcal{B}}(f)\) diagonalizzano correttamente la tua risposta dalla parte (c).[[/lang]]</text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt_mdiag-3-F</falseanswernote>
+        <falsefeedback format="html">
+          <text>[[lang code='en,other']]Your basis \(\mathcal{B}\) does not correctly diagonalize your answer from part (c) into \(M^{\mathcal{B}}_{\mathcal{B}}(f)\).[[/lang]][[lang code='it']]La tua base \(\mathcal{B}\) non diagonalizza correttamente la tua risposta dalla parte (c) in \(M^{\mathcal{B}}_{\mathcal{B}}(f)\).[[/lang]]</text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>3</name>
+        <description>Correct eigenvalues based on (c)?</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans_lambdas</sans>
+        <tans>exp_lambdas</tans>
+        <testoptions></testoptions>
+        <quiet>1</quiet>
+        <truescoremode>+</truescoremode>
+        <truescore>0.2</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>2</truenextnode>
+        <trueanswernote>prt_mdiag-4-T</trueanswernote>
+        <truefeedback format="html">
+          <text>[[lang code='en,other']]Your matrix \(M^{\mathcal{B}}_{\mathcal{B}}(f)\) contains the correct eigenvalues on its diagonal.[[/lang]][[lang code='it']]La matrice \(M^{\mathcal{B}}_{\mathcal{B}}(f)\) contiene i corretti autovalori sulla sua diagonale.[[/lang]]</text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt_mdiag-4-F</falseanswernote>
+        <falsefeedback format="html">
+          <text>[[lang code='en,other']]Your matrix \(M^{\mathcal{B}}_{\mathcal{B}}(f)\) does not have the correct eigenvalues on its diagonal.[[/lang]][[lang code='it']]La matrice \(M^{\mathcal{B}}_{\mathcal{B}}(f)\) non ha i corretti autovalori sulla sua diagonale.[[/lang]]</text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>4</name>
+        <description>Is matrix diagonal?</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>diagp(ans_mdiag)</sans>
+        <tans>true</tans>
+        <testoptions></testoptions>
+        <quiet>1</quiet>
+        <truescoremode>+</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>1</truenextnode>
+        <trueanswernote>prt_mdiag-5-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt_mdiag-5-F</falseanswernote>
+        <falsefeedback format="html">
+          <text>[[lang code='en,other']]You matrix \(M^{\mathcal{B}}_{\mathcal{B}}(f)\) is not a diagonal matrix![[/lang]][[lang code='it']]La tua matrice \(M^{\mathcal{B}}_{\mathcal{B}}(f)\) non è una matrice diagonale![[/lang]]</text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prt_tfunique</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text></text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans_tfunique</sans>
+        <tans>ta_tfunique</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt_tfuniqe-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt_tfuniqe-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <deployedseed>1988086288</deployedseed>
+    <deployedseed>369155414</deployedseed>
+    <deployedseed>466934474</deployedseed>
+    <deployedseed>2080088348</deployedseed>
+    <deployedseed>1081848734</deployedseed>
+    <deployedseed>1087725392</deployedseed>
+    <deployedseed>1518275658</deployedseed>
+    <deployedseed>12640635</deployedseed>
+    <deployedseed>769108162</deployedseed>
+    <deployedseed>1834172390</deployedseed>
+    <deployedseed>1869641830</deployedseed>
+    <deployedseed>1561966514</deployedseed>
+    <deployedseed>455614922</deployedseed>
+    <deployedseed>289352037</deployedseed>
+    <deployedseed>1096679391</deployedseed>
+    <deployedseed>1884447084</deployedseed>
+    <deployedseed>1969847411</deployedseed>
+    <qtest>
+      <testcase>1</testcase>
+      <description>Test case assuming the teacher's input gets full marks.</description>
+      <testinput>
+        <name>ans_b1</name>
+        <value>ta_b1</value>
+      </testinput>
+      <testinput>
+        <name>ans_b2</name>
+        <value>ta_b2</value>
+      </testinput>
+      <testinput>
+        <name>ans_b3</name>
+        <value>ta_b3</value>
+      </testinput>
+      <testinput>
+        <name>ans_btrans</name>
+        <value>ta_btrans</value>
+      </testinput>
+      <testinput>
+        <name>ans_detf</name>
+        <value>ta_detf</value>
+      </testinput>
+      <testinput>
+        <name>ans_ftrans</name>
+        <value>ta_ftrans</value>
+      </testinput>
+      <testinput>
+        <name>ans_mcqunique</name>
+        <value>first(mcq_correct(ta_mcqunique))</value>
+      </testinput>
+      <testinput>
+        <name>ans_mdiag</name>
+        <value>ta_mdiag</value>
+      </testinput>
+      <testinput>
+        <name>ans_tfunique</name>
+        <value>ta_tfunique</value>
+      </testinput>
+      <expected>
+        <name>prt_btrans</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt_btrans-1-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt_detf</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt_detf-1-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt_ftrans</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt_ftrans-1-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt_mcqunique</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt_mcquniqe-1-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt_mdiag</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt_mdiag-3-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt_tfunique</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt_tfuniqe-1-T</expectedanswernote>
+      </expected>
+    </qtest>
+    <qtest>
+      <testcase>2</testcase>
+      <description>Follow-through marking</description>
+      <testinput>
+        <name>ans_b1</name>
+        <value>matrix([1], [0], [0])</value>
+      </testinput>
+      <testinput>
+        <name>ans_b2</name>
+        <value>matrix([0], [1], [0])</value>
+      </testinput>
+      <testinput>
+        <name>ans_b3</name>
+        <value>matrix([0], [0], [1])</value>
+      </testinput>
+      <testinput>
+        <name>ans_btrans</name>
+        <value>ta_btrans</value>
+      </testinput>
+      <testinput>
+        <name>ans_detf</name>
+        <value>6</value>
+      </testinput>
+      <testinput>
+        <name>ans_ftrans</name>
+        <value>matrix([1,0,0],[0,2,0],[0,0,3])</value>
+      </testinput>
+      <testinput>
+        <name>ans_mcqunique</name>
+        <value>first(mcq_correct(ta_mcqunique))</value>
+      </testinput>
+      <testinput>
+        <name>ans_mdiag</name>
+        <value>matrix([1,0,0],[0,2,0],[0,0,3])</value>
+      </testinput>
+      <testinput>
+        <name>ans_tfunique</name>
+        <value>ta_tfunique</value>
+      </testinput>
+      <expected>
+        <name>prt_btrans</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt_btrans-1-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt_detf</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt_detf-1-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt_ftrans</name>
+        <expectedscore>0.0000000</expectedscore>
+        <expectedpenalty></expectedpenalty>
+        <expectedanswernote>prt_ftrans-2-F</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt_mcqunique</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt_mcquniqe-1-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt_mdiag</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt_mdiag-3-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt_tfunique</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt_tfuniqe-1-T</expectedanswernote>
+      </expected>
+    </qtest>
+    <tags>
+      <tag><text>units</text>
+</tag>
+    </tags>
+  </question>
+</quiz>

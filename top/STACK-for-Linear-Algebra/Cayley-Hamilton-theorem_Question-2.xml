@@ -1,0 +1,282 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<quiz>
+  <question type="stack">
+    <name>
+      <text>Cayley-Hamilton theorem_Question 2</text>
+    </name>
+    <questiontext format="moodle_auto_format">
+      <text><![CDATA[<br>\(\qquad\) Let \(A={@A@}\)
+<br>\(\qquad\) Given that \(\text{det(A)}={@det_A@},\) find the possible values of \(x\).
+<br>\(\qquad\) \(x=\) [[input:ans1]] or  \(x=\) [[input:ans2]]
+<p>\(\qquad\) [[validation:ans1]]  \(\qquad \qquad\) [[validation:ans2]][[feedback:prt1]]</p>]]></text>
+    </questiontext>
+    <generalfeedback format="moodle_auto_format">
+      <text><![CDATA[<p><b>Worked Solution</b></p>
+<p>\(\qquad\) Let \(A={@A@}\)</p>
+<p>\(\qquad\) Given that \(\text{det(A)}={@det_A@},\)</p>
+<p>We solve the determinant of \(A\) and equate it to the \(\text{given determinant of A}\).</p>
+<p>\(\qquad\) \(\left | {@A@}  \right | ={@A[1,1]@} \cdot {@sub_11@}-{@A[1,2]@} \cdot {@sub_12@}+{@A[1,3]@} \cdot {@sub_13@} \)</p>
+<p>\(\qquad\) \({@case_det@}\)</p>
+<p>\(\qquad\) \({@expr1@} \implies {@expr2@}\)</p>
+<p>\(\qquad\) \({@expr2@}\)</p>
+<p>\(\qquad\) \({@expr3@}\)</p>
+<p>\(\qquad\) \(x = {@ta1@}\) or \(x = {@ta2@}\) </p>]]></text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.1000000</penalty>
+    <hidden>0</hidden>
+    <idnumber></idnumber>
+    <stackversion>
+      <text>2022071300</text>
+    </stackversion>
+    <questionvariables>
+      <text>/*Defining question variables*/
+A1: matrix([rand(3)-1,rand(3)-1,rand(5)+1],[rand(3)+1,rand(3)+1,rand(3)+1],[rand(3)-1,rand(3)+1,rand(5)+1]);
+while determinant(A1) = 0 do A1: matrix([rand(3)-1,rand(3)-1,rand(5)+1],[rand(3)+1,rand(3)+1,rand(3)+1],[rand(3)-1,rand(3)+1,rand(5)+1]);
+A1;
+det_A:determinant(A1);
+A: matrix([x,A1[1,2],A1[1,3]],[x+A1[2,1],A1[2,2],A1[2,3]],[A1[3,1],A1[3,2],-x]);/*the question*/
+
+case_det:determinant(A);
+expr:solve(expand(case_det)=det_A);
+x_1:rhs(expr[1]);
+x_2:rhs(expr[2]);
+/*Worked solution*/
+sub_11:submatrix (1, A, 1);
+sub_12:submatrix (1, A, 2);
+sub_13:submatrix (1, A, 3);
+expr1:expand(case_det)=det_A;
+expr2:expand(case_det)-det_A=0;
+expr3:factor(expr2);
+
+/*Model answers*/
+ta1:x_1;
+ta2:x_2;</text>
+    </questionvariables>
+    <specificfeedback format="html">
+      <text></text>
+    </specificfeedback>
+    <questionnote format="moodle_auto_format">
+      <text><![CDATA[<p>Let \(A={@A@}\)</p>
+<p>Given that \(\text{det(A)}={@det_A@},\) find the possible values of \(x\).</p>
+<p>\(x={@ta1@}\) or \(x={@ta2@}\)</p>]]></text>
+    </questionnote>
+    <questiondescription format="moodle_auto_format">
+      <text></text>
+    </questiondescription>
+    <questionsimplify>1</questionsimplify>
+    <assumepositive>0</assumepositive>
+    <assumereal>0</assumereal>
+    <prtcorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:green;"><i class="fa fa-check"></i></span> Correct answer, well done.]]></text>
+    </prtcorrect>
+    <prtpartiallycorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:orange;"><i class="fa fa-adjust"></i></span> Your answer is partially correct.]]></text>
+    </prtpartiallycorrect>
+    <prtincorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:red;"><i class="fa fa-times"></i></span> Incorrect answer.]]></text>
+    </prtincorrect>
+    <decimals>.</decimals>
+    <scientificnotation>*10</scientificnotation>
+    <multiplicationsign>dot</multiplicationsign>
+    <sqrtsign>1</sqrtsign>
+    <complexno>i</complexno>
+    <inversetrig>cos-1</inversetrig>
+    <logicsymbol>lang</logicsymbol>
+    <matrixparens>[</matrixparens>
+    <isbroken>0</isbroken>
+    <variantsselectionseed></variantsselectionseed>
+    <input>
+      <name>ans1</name>
+      <type>algebraic</type>
+      <tans>ta1</tans>
+      <boxsize>8</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>0</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans2</name>
+      <type>algebraic</type>
+      <tans>ta2</tans>
+      <boxsize>8</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>0</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <prt>
+      <name>prt1</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text>student_ans:{ans1,ans2};
+ta:{ta1,ta2};
+
+/*node 2 mistake: forgetting to solve with the determinant of the matrix*/
+case1:expand(case_det);
+case2:expand(case_det)=0;
+final_ans:solve(case2);
+x_1:rhs(final_ans[1]);
+x_2:rhs(final_ans[2]);
+mistake:{x_1,x_2};
+
+/*node 3 mistake: one correct answer, one incorrect*/
+correctList:intersect(student_ans, ta);
+incorrectList:setdifference(student_ans, ta);
+node3_test: if length(correctList)=1 then 1 else 0;</text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>student_ans</sans>
+        <tans>ta</tans>
+        <testoptions></testoptions>
+        <quiet>1</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>1</falsenextnode>
+        <falseanswernote>prt1-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>1</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>student_ans</sans>
+        <tans>mistake</tans>
+        <testoptions></testoptions>
+        <quiet>1</quiet>
+        <truescoremode>+</truescoremode>
+        <truescore>0.25</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-2-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p>You forgot to equate the matrix determinant \({@expr1@}\) to the given determinant \({@det_A@}\).</p>]]></text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>2</falsenextnode>
+        <falseanswernote>prt1-2-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>2</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>node3_test</sans>
+        <tans>1</tans>
+        <testoptions></testoptions>
+        <quiet>1</quiet>
+        <truescoremode>+</truescoremode>
+        <truescore>0.25</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-3-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p>Your answer \(x = {@listify(correctList)[1]@}\) is correct.
+<br>However \(x = {@listify(incorrectList)[1]@}\) is not a correct solution, check your calculations.</p>]]></text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt1-3-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <deployedseed>345529362</deployedseed>
+    <deployedseed>1744520451</deployedseed>
+    <deployedseed>522938272</deployedseed>
+    <deployedseed>1585854448</deployedseed>
+    <deployedseed>494117543</deployedseed>
+    <deployedseed>1228987295</deployedseed>
+    <deployedseed>978119526</deployedseed>
+    <deployedseed>455446891</deployedseed>
+    <deployedseed>1029125921</deployedseed>
+    <deployedseed>814769873</deployedseed>
+    <deployedseed>337998235</deployedseed>
+    <deployedseed>1221601343</deployedseed>
+    <deployedseed>1230165342</deployedseed>
+    <deployedseed>1304944524</deployedseed>
+    <deployedseed>263299990</deployedseed>
+    <deployedseed>807218839</deployedseed>
+    <deployedseed>454293905</deployedseed>
+    <deployedseed>1449943217</deployedseed>
+    <deployedseed>722137564</deployedseed>
+    <deployedseed>459459526</deployedseed>
+    <deployedseed>1139380519</deployedseed>
+    <deployedseed>1433091352</deployedseed>
+    <deployedseed>1684641822</deployedseed>
+    <deployedseed>930079962</deployedseed>
+    <deployedseed>511317798</deployedseed>
+    <deployedseed>648653890</deployedseed>
+    <deployedseed>1839174523</deployedseed>
+    <deployedseed>1999295281</deployedseed>
+    <deployedseed>554242163</deployedseed>
+    <deployedseed>1291638380</deployedseed>
+    <deployedseed>1504547186</deployedseed>
+    <deployedseed>644185984</deployedseed>
+    <deployedseed>721033346</deployedseed>
+    <deployedseed>1007902858</deployedseed>
+    <deployedseed>4950230</deployedseed>
+    <deployedseed>480359072</deployedseed>
+    <deployedseed>1634280511</deployedseed>
+    <deployedseed>1556495535</deployedseed>
+    <deployedseed>1211339365</deployedseed>
+    <qtest>
+      <testcase>1</testcase>
+      <description></description>
+      <testinput>
+        <name>ans1</name>
+        <value>ta1</value>
+      </testinput>
+      <testinput>
+        <name>ans2</name>
+        <value>ta2</value>
+      </testinput>
+      <expected>
+        <name>prt1</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt1-1-T</expectedanswernote>
+      </expected>
+    </qtest>
+  </question>
+</quiz>

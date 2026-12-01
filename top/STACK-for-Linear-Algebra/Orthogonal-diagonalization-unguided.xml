@@ -1,0 +1,554 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<quiz>
+  <question type="stack">
+    <name>
+      <text>Orthogonal diagonalization (unguided)</text>
+    </name>
+    <questiontext format="moodle_auto_format">
+      <text><![CDATA[<p>
+  Let \(f \colon \mathbb{R^3} \to \mathbb{R^3}\) with
+  \[
+  	f({@xvec@}) = {@A.xvec@}.
+  \]
+</p>
+<p>
+(a) Give the matrix \(A = M^{\mathcal{E}}_{\mathcal{E}}(f)\) for \(f\) with respect to the canonical basis \(\mathcal{E}\) of \(\mathbb{R^3}\).<br>
+    <div>\(A = \) [[input:ans_A]]</div> [[validation:ans_A]] [[feedback:prt_A]]
+</p>
+<p>
+(b) True or false: \(f\) is an isomorphism? [[input:ans_tfiso]] [[validation:ans_tfiso]] [[feedback:prt_tfiso]]
+</p>
+<p>
+(c) True or false: \(f\) is self-adjoint? [[input:ans_tfsadj]] [[validation:ans_tfsadj]] [[feedback:prt_tfsadj]]
+</p>
+<p>
+(d) Give an orthonormal basis \(\mathcal{B}\) of \(\mathbb{R}^3\) that diagonalizes \(f\).<br>
+Note: You can type \(\sqrt{x}\) as <code>sqrt(x)</code>
+</p>
+<p>\(\mathcal{B} = \{b_1, b_2, b_3\}\)  with <br>
+<div>\(b_1 =\)&nbsp;[[input:ans_v1]], \(b_2 =\) [[input:ans_v2]], \(b_3 =\) [[input:ans_v3]]</div>
+</p>
+<p>{ [[validation:ans_v1]], [[validation:ans_v2]], [[validation:ans_v3]] }</p>
+[[feedback:prt_basis]]]]></text>
+    </questiontext>
+    <generalfeedback format="moodle_auto_format">
+      <text><![CDATA[<p>
+  Let \(f \colon \mathbb{R}^3 \to \mathbb{R}^3\) with
+  \[
+  	f({@xvec@}) = {@A.xvec@}.
+  \]
+</p>
+<p>
+(a) Give the matrix \(A = M^{\mathcal{E}}_{\mathcal{E}}(f)\) for \(f\) with respect to the canonical basis \(\mathcal{E}\) of \(\mathbb{R}^3\).<br>
+    \(A = {@A@}\)
+</p>
+<p>
+(b) True or false: \(f\) is an isomorphism?<br>
+This is {@ta_tfiso@}, because the determinant of \(A\) is \(det(A) = {@determinant(A)@}\):
+[[ if test='ta_tfiso' ]]
+The determinant is nonzero, hence the map is injective from \(\mathbb{R}^3\) to \(\mathbb{R}^3\), and therefore also surjective by the pigeonhole principle.
+[[ else ]]
+The determinant is zero, and therefore the map cannot be injective.
+[[/ if]]
+</p>
+<p>
+(c) True or false: \(f\) is self-adjoint?<br>
+This is {@ta_tfsadj@}, because the matrix \(A\) is real and symmetric.
+</p>
+<p>
+(d) Give an orthonormal basis \(\mathcal{B}\) of \(\mathbb{R}^3\) that diagonalizes \(f\).
+</p>
+
+<p>We find the characteristic polynomial of \(A\):
+\(det (A-{@cpvar_tex@} I_3 ) = det \left({@A_lambda@}\right) = {@char_poly@}\)</p>
+<p>We solve this to get the eigenvalues \(\{{@lambda_1@}, {@lambda_2@}, {@lambda_3@}\}\).<p>
+<p>For each eigenvalue \(\lambda\), we need to find the null space of \((A-\lambda I_3)\) to get the corresponding eigenvector. The eigenvectors are orthogonal as our matrix is symmetric, thus we only need to make sure they are normalized.</p>
+<p>Overall we get \(\mathcal{B} = \left\{{@ta_v1@}, {@ta_v2@}, {@ta_v3@}\right\}\)</p>]]></text>
+    </generalfeedback>
+    <defaultgrade>8.0000000</defaultgrade>
+    <penalty>0.1000000</penalty>
+    <hidden>0</hidden>
+    <idnumber></idnumber>
+    <stackversion>
+      <text>2023060500</text>
+    </stackversion>
+    <questionvariables>
+      <text><![CDATA[stack_include("https://raw.githubusercontent.com/IDEMSInternational/maximaSTACK/main/units/linearalgebra.mac");
+
+ordergreat(x, y, z);
+xvec: matrix([x], [y], [z]);
+/* Variable to be used in the characteristic polynomial, e.g. x/"x" or lambda/"\\lambda" */
+cpvar: x; /* lambda */
+cpvar_tex: "x"; /* \\lambda" */
+
+lambda_1:rand(3)-4;
+lambda_2:lambda_1+rand(3)+1;
+lambda_3:lambda_2+rand(3)+1;
+lambdas: {lambda_1, lambda_2, lambda_3};
+D:matrix([lambda_1,0,0],[0,lambda_2,0],[0,0,lambda_3]); /*diagonal matrix D that is similar to A*/
+/*Start with a random invertible matrix*/
+C: matrix([1,0,0],[rand([-1,1]), 1, 0], [rand([-1,1]), 0, 1]).matrix([1, rand([-1,1]), rand([-1,1])],[0, 1, 0], [0, 0, 1]);
+C_normalized: normalize(orthogonalize(C));
+A: C_normalized.D.transpose(C_normalized);
+ta_A: A;
+ta_tfiso: not elementp(0, lambdas);
+ta_tfsadj: true;
+ta_v1: col(C_normalized, 1);
+ta_v2: col(C_normalized, 2);
+ta_v3: col(C_normalized, 3);
+/*Worked Solution*/
+A_lambda: genmatrix (lambda ([i, j], A[i,j]-cpvar*ident(3)[i,j]), 3, 3);
+char_poly: expand(determinant(A_lambda));
+]]></text>
+    </questionvariables>
+    <specificfeedback format="html">
+      <text></text>
+    </specificfeedback>
+    <questionnote format="moodle_auto_format">
+      <text><![CDATA[\(A={@A@}\)<br>
+Eigenvalues: \({@lambda_1@}, {@lambda_2@}, {@lambda_3@}\)<br>
+Eigenvectors: \({@u_1@}, {@u_2@}, {@u_3@}\)
+]]></text>
+    </questionnote>
+    <questiondescription format="moodle_auto_format">
+      <text></text>
+    </questiondescription>
+    <questionsimplify>1</questionsimplify>
+    <assumepositive>0</assumepositive>
+    <assumereal>0</assumereal>
+    <prtcorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:green;"><i class="fa fa-check"></i></span> Correct answer, well done.]]></text>
+    </prtcorrect>
+    <prtpartiallycorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:orange;"><i class="fa fa-adjust"></i></span> Your answer is partially correct.]]></text>
+    </prtpartiallycorrect>
+    <prtincorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:red;"><i class="fa fa-times"></i></span> Incorrect answer.]]></text>
+    </prtincorrect>
+    <decimals>.</decimals>
+    <scientificnotation>*10</scientificnotation>
+    <multiplicationsign>dot</multiplicationsign>
+    <sqrtsign>1</sqrtsign>
+    <complexno>i</complexno>
+    <inversetrig>cos-1</inversetrig>
+    <logicsymbol>lang</logicsymbol>
+    <matrixparens>[</matrixparens>
+    <isbroken>0</isbroken>
+    <variantsselectionseed></variantsselectionseed>
+    <input>
+      <name>ans_A</name>
+      <type>matrix</type>
+      <tans>ta_A</tans>
+      <boxsize>5</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>1</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans_tfiso</name>
+      <type>boolean</type>
+      <tans>ta_tfiso</tans>
+      <boxsize>15</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>0</mustverify>
+      <showvalidation>0</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans_tfsadj</name>
+      <type>boolean</type>
+      <tans>ta_tfsadj</tans>
+      <boxsize>15</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>0</mustverify>
+      <showvalidation>0</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans_v1</name>
+      <type>matrix</type>
+      <tans>ta_v1</tans>
+      <boxsize>5</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans_v2</name>
+      <type>matrix</type>
+      <tans>ta_v2</tans>
+      <boxsize>5</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans_v3</name>
+      <type>matrix</type>
+      <tans>ta_v3</tans>
+      <boxsize>5</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <prt>
+      <name>prt_A</name>
+      <value>2.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text></text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans_A</sans>
+        <tans>ta_A</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt_A-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt_A-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prt_basis</name>
+      <value>4.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text>ans_basis: cols_to_matrix([ans_v1, ans_v2, ans_v3]);
+is_lin_indep: lin_indp(ans_basis);
+is_orthogonal: orthogonal_columnsp(ans_basis);
+is_orthonormal: orthonormal_columnsp(ans_basis);
+is_diagonalization: diagp(ev(transpose(ans_basis).A.ans_basis, ratsimp, simp));
+is_diagonalization_wrong: diagp(ev(ans_basis.A.transpose(ans_basis), ratsimp, simp));</text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>is_lin_indep</sans>
+        <tans>true</tans>
+        <testoptions></testoptions>
+        <quiet>1</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>1</truenextnode>
+        <trueanswernote>prt_basis-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt_basis-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text>Your vectors are not linearly independent and thus cannot form a basis.</text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>1</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>is_orthogonal</sans>
+        <tans>true</tans>
+        <testoptions></testoptions>
+        <quiet>1</quiet>
+        <truescoremode>+</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>2</truenextnode>
+        <trueanswernote>prt_basis-2-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt_basis-2-F</falseanswernote>
+        <falsefeedback format="html">
+          <text>Your vectors are not orthogonal.</text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>2</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>is_orthonormal</sans>
+        <tans>true</tans>
+        <testoptions></testoptions>
+        <quiet>1</quiet>
+        <truescoremode>+</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>3</truenextnode>
+        <trueanswernote>prt_basis-3-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt_basis-3-F</falseanswernote>
+        <falsefeedback format="html">
+          <text>Your vectors are not normalized.</text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>3</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>is_diagonalization</sans>
+        <tans>true</tans>
+        <testoptions></testoptions>
+        <quiet>1</quiet>
+        <truescoremode>+</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt_basis-4-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>4</falsenextnode>
+        <falseanswernote>prt_basis-4-F</falseanswernote>
+        <falsefeedback format="html">
+          <text>Your vectors do not diagonalize the matrix.</text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>4</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>is_diagonalization_wrong</sans>
+        <tans>true</tans>
+        <testoptions></testoptions>
+        <quiet>1</quiet>
+        <truescoremode>+</truescoremode>
+        <truescore>0.5</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt_basis-5-T</trueanswernote>
+        <truefeedback format="html">
+          <text>Your vectors are a diagonalizing basis transformation when uses as row vectors in the transformation matrix. The convention is for the vectors to be column vectors.</text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt_basis-5-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prt_tfiso</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text></text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans_tfiso</sans>
+        <tans>ta_tfiso</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt_tfiso-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt_tfiso-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prt_tfsadj</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text></text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans_tfsadj</sans>
+        <tans>ta_tfsadj</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt_tfsadj-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt_tfsadj-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <deployedseed>603663336</deployedseed>
+    <deployedseed>1809817415</deployedseed>
+    <deployedseed>1158204967</deployedseed>
+    <deployedseed>921041413</deployedseed>
+    <deployedseed>1189107622</deployedseed>
+    <deployedseed>434585626</deployedseed>
+    <deployedseed>711528001</deployedseed>
+    <deployedseed>2043791794</deployedseed>
+    <deployedseed>384214209</deployedseed>
+    <deployedseed>624652396</deployedseed>
+    <qtest>
+      <testcase>1</testcase>
+      <description>Test case assuming the teacher's input gets full marks.</description>
+      <testinput>
+        <name>ans_A</name>
+        <value>ta_A</value>
+      </testinput>
+      <testinput>
+        <name>ans_tfiso</name>
+        <value>ta_tfiso</value>
+      </testinput>
+      <testinput>
+        <name>ans_tfsadj</name>
+        <value>ta_tfsadj</value>
+      </testinput>
+      <testinput>
+        <name>ans_v1</name>
+        <value>ta_v1</value>
+      </testinput>
+      <testinput>
+        <name>ans_v2</name>
+        <value>ta_v2</value>
+      </testinput>
+      <testinput>
+        <name>ans_v3</name>
+        <value>ta_v3</value>
+      </testinput>
+      <expected>
+        <name>prt_A</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt_A-1-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt_basis</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt_basis-4-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt_tfiso</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt_tfiso-1-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt_tfsadj</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt_tfsadj-1-T</expectedanswernote>
+      </expected>
+    </qtest>
+    <tags>
+      <tag><text>units</text>
+</tag>
+    </tags>
+  </question>
+</quiz>

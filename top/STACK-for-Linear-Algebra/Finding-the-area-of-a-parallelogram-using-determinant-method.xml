@@ -1,0 +1,549 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<quiz>
+  <question type="stack">
+    <name>
+      <text>Finding the area of a parallelogram using determinant method</text>
+    </name>
+    <questiontext format="moodle_auto_format">
+      <text><![CDATA[<p>Using determinant, find the area of a parallelogram \(ABCD\) given that \(A({@i1@},{@j1@}), \, B({@i2@},{@j2@})\) and \(C({@i3@},{@j3@})\).</p>
+<p>Let \(Q\) be the matrix formed by \(\vec{BA}\) and \(\vec{BC}\) as columns. </p>
+<br>\( \quad \quad \vec{BA} =\vec{OA}-\vec{OB} = \) [[input:ans1]] [[validation:ans1]] [[feedback:prt1]]
+<br>\( \quad \quad \vec{BC} =\vec{OC}-\vec{OB} = \) [[input:ans2]] [[validation:ans2]] [[feedback:prt2]]
+<br>\( \quad \quad \) Therefore  \(Q =\) [[input:ans3]] [[validation:ans3]] [[feedback:prt3]]
+<p>Thus \(\text{Area(ABCD)} = |det(Q)| = \) [[input:ans4]] square units. [[validation:ans4]] [[feedback:prt4]]</p>]]></text>
+    </questiontext>
+    <generalfeedback format="moodle_auto_format">
+      <text><![CDATA[<p><h3>Worked Solution</h3></p>
+
+<p>Let \(Q\) be the matrix formed by \(\vec{BA}\) and \(\vec{BC}\) as columns. </p>
+<br>\( \quad \quad \vec{BA} =\vec{OA}-\vec{OB} ={@point_A@} -{@point_B@} = {@aa@}\)
+<br>\( \quad \quad \vec{BC} =\vec{OC}-\vec{OB} = {@point_C@} -{@point_B@} =  {@bb@}\)
+<br>\( \quad \quad \) Therefore  \(Q = {@M@}\)
+<br>\(|det(Q)| = |({@M[1,1]@} \times {@M[2,2]@}) - ({@M[1,2]@} \times {@M[2,1]@}) | = {@ta4@}\)
+<p>Thus \(\text{Area(ABCD)} =  {@ta4@} \, \text{square units}\)</p>]]></text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.1000000</penalty>
+    <hidden>0</hidden>
+    <idnumber></idnumber>
+    <stackversion>
+      <text>2023060500</text>
+    </stackversion>
+    <questionvariables>
+      <text>/*Question variables*/
+
+M: rand(matrix([3,2],[3,4]));
+while determinant(M) = 0 do M: rand(matrix([3,2],[3,4]));
+aa:col(M,1);
+bb:col(M,2);
+point_B:rand(matrix([2],[3]));
+point_A:aa+point_B;
+point_C:bb+point_B;
+i1:point_A[1,1];j1:point_A[2,1];i2:point_B[1,1];j2:point_B[2,1];i3:point_C[1,1];j3:point_C[2,1];
+
+
+det_M:determinant(M);
+
+/*Model answers*/
+ta1:aa;
+ta2:bb;
+ta3:M;
+ta4:abs(det_M);
+</text>
+    </questionvariables>
+    <specificfeedback format="html">
+      <text></text>
+    </specificfeedback>
+    <questionnote format="moodle_auto_format">
+      <text><![CDATA[<p>Using determinant, find the area of a parallelogram \(ABCD\) given that \(A({@i1@},{@j1@}), \, B({@i2@},{@j2@})\) and \(C({@i3@},{@j3@})\).</p>
+<p>\({@ta1@}, {@ta2@}, {@ta3@}, {@ta4@}\)</p>]]></text>
+    </questionnote>
+    <questiondescription format="moodle_auto_format">
+      <text><![CDATA[<p id="author">Emmaculate Odhiambo</p>
+<p id="concept">NA</p>
+<p id="reviewer"></p>
+<p id="reviewer">Georg Osang</p>
+<p id="description">This question involves finding the area of a parallelogram, ABCD, using determinants. Given the coordinates of points A, B, and C, we construct a matrix Q using the vectors BA and BC as its columns. By calculating the determinant of Q, we can determine the area of the parallelogram. The task requires filling in the missing entries in the matrix Q and evaluating the determinant to obtain the final result.</p>]]></text>
+    </questiondescription>
+    <questionsimplify>1</questionsimplify>
+    <assumepositive>0</assumepositive>
+    <assumereal>0</assumereal>
+    <prtcorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:green;"><i class="fa fa-check"></i></span> Correct answer, well done.]]></text>
+    </prtcorrect>
+    <prtpartiallycorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:orange;"><i class="fa fa-adjust"></i></span> Your answer is partially correct.]]></text>
+    </prtpartiallycorrect>
+    <prtincorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:red;"><i class="fa fa-times"></i></span> Incorrect answer.]]></text>
+    </prtincorrect>
+    <decimals>.</decimals>
+    <scientificnotation>*10</scientificnotation>
+    <multiplicationsign>dot</multiplicationsign>
+    <sqrtsign>1</sqrtsign>
+    <complexno>i</complexno>
+    <inversetrig>cos-1</inversetrig>
+    <logicsymbol>lang</logicsymbol>
+    <matrixparens>[</matrixparens>
+    <isbroken>0</isbroken>
+    <variantsselectionseed></variantsselectionseed>
+    <input>
+      <name>ans1</name>
+      <type>matrix</type>
+      <tans>ta1</tans>
+      <boxsize>5</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans2</name>
+      <type>matrix</type>
+      <tans>ta2</tans>
+      <boxsize>5</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans3</name>
+      <type>matrix</type>
+      <tans>ta3</tans>
+      <boxsize>5</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans4</name>
+      <type>algebraic</type>
+      <tans>ta4</tans>
+      <boxsize>8</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <prt>
+      <name>prt1</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text>/*node 1 checks for correct answer*/
+/*node 2 mistake: computing AB*/
+mistake_2:OB-OA;</text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans1</sans>
+        <tans>ta1</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>1</falsenextnode>
+        <falseanswernote>prt1-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>1</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans1</sans>
+        <tans>mistake_2</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>+</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-2-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p>You computed the column vector \(AB\) instead you need to compute \( \vec{BA} =\vec{OA}-\vec{OB} \) </p>]]></text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt1-2-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prt2</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text>/*node 1 checks for correct answer*/
+/*node 2 mistake: computing AB*/
+mistake_2:OB-OC;</text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans2</sans>
+        <tans>ta2</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt2-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>1</falsenextnode>
+        <falseanswernote>prt2-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>1</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans2</sans>
+        <tans>mistake_2</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>+</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt2-2-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p>You computed the column vector \(AB\) instead you need to compute \( \vec{BC} =\vec{OC}-\vec{OB} \) </p>]]></text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt2-2-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prt3</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text>alternative_ans:addcol(BC,BA);</text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans3</sans>
+        <tans>ta3</tans>
+        <testoptions></testoptions>
+        <quiet>1</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt3-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>1</falsenextnode>
+        <falseanswernote>prt3-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>1</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans3</sans>
+        <tans>alternative_ans</tans>
+        <testoptions></testoptions>
+        <quiet>1</quiet>
+        <truescoremode>+</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt3-2-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt3-2-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prt4</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text>/*node 1 checks for correct answer*/
+/*mistake: giving the area as a negative*/
+mistake_2:det_Q;</text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans4</sans>
+        <tans>ta4</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt4-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>1</falsenextnode>
+        <falseanswernote>prt4-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>1</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans4</sans>
+        <tans>mistake_2</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>+</truescoremode>
+        <truescore>0.5</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt4-2-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p>Your area is negative. Note that the area of any surface, does not depend on direction hence you should take its absolute value.</p>]]></text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt4-2-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <deployedseed>1826786940</deployedseed>
+    <deployedseed>2104454297</deployedseed>
+    <deployedseed>1589925376</deployedseed>
+    <deployedseed>687009196</deployedseed>
+    <deployedseed>573171563</deployedseed>
+    <deployedseed>1244535205</deployedseed>
+    <deployedseed>2065473841</deployedseed>
+    <deployedseed>647607099</deployedseed>
+    <deployedseed>345245031</deployedseed>
+    <deployedseed>420384966</deployedseed>
+    <deployedseed>727169408</deployedseed>
+    <deployedseed>1196979437</deployedseed>
+    <deployedseed>990692097</deployedseed>
+    <deployedseed>343382829</deployedseed>
+    <deployedseed>1076598364</deployedseed>
+    <deployedseed>1703328775</deployedseed>
+    <deployedseed>50773431</deployedseed>
+    <deployedseed>1509882085</deployedseed>
+    <deployedseed>664047180</deployedseed>
+    <deployedseed>745084720</deployedseed>
+    <deployedseed>1709633850</deployedseed>
+    <deployedseed>1025332319</deployedseed>
+    <deployedseed>62406601</deployedseed>
+    <deployedseed>126363593</deployedseed>
+    <deployedseed>1853400706</deployedseed>
+    <deployedseed>910635730</deployedseed>
+    <deployedseed>1150799095</deployedseed>
+    <deployedseed>1300565574</deployedseed>
+    <deployedseed>1130509808</deployedseed>
+    <deployedseed>225246132</deployedseed>
+    <deployedseed>1817102502</deployedseed>
+    <deployedseed>455214361</deployedseed>
+    <deployedseed>655156877</deployedseed>
+    <deployedseed>1914957663</deployedseed>
+    <deployedseed>868608631</deployedseed>
+    <deployedseed>880931129</deployedseed>
+    <deployedseed>1209031034</deployedseed>
+    <deployedseed>1146535137</deployedseed>
+    <deployedseed>348293712</deployedseed>
+    <deployedseed>1384490431</deployedseed>
+    <deployedseed>2027821053</deployedseed>
+    <deployedseed>1292347971</deployedseed>
+    <deployedseed>1178845280</deployedseed>
+    <deployedseed>1796379392</deployedseed>
+    <deployedseed>2020386456</deployedseed>
+    <deployedseed>929746480</deployedseed>
+    <deployedseed>148016833</deployedseed>
+    <deployedseed>540578817</deployedseed>
+    <deployedseed>2040973321</deployedseed>
+    <deployedseed>358587527</deployedseed>
+    <deployedseed>292709327</deployedseed>
+    <deployedseed>364728329</deployedseed>
+    <deployedseed>1553825589</deployedseed>
+    <deployedseed>618292387</deployedseed>
+    <deployedseed>1410848525</deployedseed>
+    <deployedseed>697560128</deployedseed>
+    <deployedseed>185033925</deployedseed>
+    <deployedseed>636339728</deployedseed>
+    <deployedseed>843171085</deployedseed>
+    <deployedseed>1199247892</deployedseed>
+    <deployedseed>1501298484</deployedseed>
+    <deployedseed>910330122</deployedseed>
+    <deployedseed>1898590805</deployedseed>
+    <deployedseed>180914606</deployedseed>
+    <deployedseed>667346598</deployedseed>
+    <deployedseed>773583109</deployedseed>
+    <deployedseed>1518595715</deployedseed>
+    <deployedseed>1913029776</deployedseed>
+    <deployedseed>1008087168</deployedseed>
+    <deployedseed>1444926828</deployedseed>
+    <deployedseed>1318035007</deployedseed>
+    <deployedseed>163446401</deployedseed>
+    <deployedseed>610827803</deployedseed>
+    <deployedseed>1181742518</deployedseed>
+    <deployedseed>205753337</deployedseed>
+    <deployedseed>1557730888</deployedseed>
+    <deployedseed>1967545345</deployedseed>
+    <deployedseed>1058897774</deployedseed>
+    <deployedseed>814794026</deployedseed>
+    <deployedseed>1742995502</deployedseed>
+    <deployedseed>1696832892</deployedseed>
+    <deployedseed>754993234</deployedseed>
+    <deployedseed>1008037991</deployedseed>
+    <deployedseed>559628711</deployedseed>
+    <deployedseed>338110985</deployedseed>
+    <deployedseed>451879715</deployedseed>
+    <deployedseed>716095384</deployedseed>
+    <deployedseed>1651950986</deployedseed>
+    <deployedseed>895092630</deployedseed>
+    <deployedseed>602187633</deployedseed>
+    <deployedseed>448421226</deployedseed>
+    <deployedseed>35759055</deployedseed>
+    <deployedseed>1213880365</deployedseed>
+    <deployedseed>444663325</deployedseed>
+    <deployedseed>8458460</deployedseed>
+    <deployedseed>1811295953</deployedseed>
+    <deployedseed>490000177</deployedseed>
+    <deployedseed>469627815</deployedseed>
+    <deployedseed>1145775355</deployedseed>
+    <deployedseed>16371730</deployedseed>
+    <qtest>
+      <testcase>1</testcase>
+      <description></description>
+      <testinput>
+        <name>ans1</name>
+        <value>ta1</value>
+      </testinput>
+      <testinput>
+        <name>ans2</name>
+        <value>ta2</value>
+      </testinput>
+      <testinput>
+        <name>ans3</name>
+        <value>ta3</value>
+      </testinput>
+      <testinput>
+        <name>ans4</name>
+        <value>ta4</value>
+      </testinput>
+      <expected>
+        <name>prt1</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt1-1-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt2</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt2-1-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt3</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt3-1-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt4</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt4-1-T</expectedanswernote>
+      </expected>
+    </qtest>
+  </question>
+</quiz>

@@ -1,0 +1,196 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<quiz>
+  <question type="stack">
+    <name>
+      <text>1</text>
+    </name>
+    <questiontext format="moodle_auto_format">
+      <text><![CDATA[<p></p><p>[[input:ans1]] [[validation:ans1]]</p>]]></text>
+    </questiontext>
+    <generalfeedback format="moodle_auto_format">
+      <text><![CDATA[<p>Worked solution</p>
+
+
+
+We are given the vector field:
+\[
+\mathbf{A} = \hat{y}(x^2 + y^2 + z^2) - \hat{z}(x^2 + y^2)
+\]
+
+\section*{Step 1: Express in spherical coordinates}
+
+Recall the transformation from rectangular to spherical coordinates:
+
+\begin{align*}
+x &= \rho \sin\phi \cos\theta, \\
+y &= \rho \sin\phi \sin\theta, \\
+z &= \rho \cos\phi, \\
+x^2 + y^2 + z^2 &= \rho^2, \\
+x^2 + y^2 &= \rho^2 \sin^2\phi.
+\end{align*}
+
+Substitute into $\mathbf{A}$:
+\[
+\mathbf{A} = \hat{y} \cdot \rho^2 - \hat{z} \cdot \rho^2 \sin^2\phi
+\]
+
+Now express $\hat{y}$ and $\hat{z}$ in terms of spherical unit vectors:
+
+\begin{align*}
+\hat{y} &= \sin\theta \sin\phi \, \hat{\rho} + \cos\theta \, \hat{\theta} + \sin\theta \cos\phi \, \hat{\phi} \\
+\hat{z} &= \cos\phi \, \hat{\rho} - \sin\phi \, \hat{\phi}
+\end{align*}
+
+Now expand:
+\[
+\mathbf{A} = \rho^2 \left( \sin\theta \sin\phi \, \hat{\rho} + \cos\theta \, \hat{\theta} + \sin\theta \cos\phi \, \hat{\phi} \right)
+- \rho^2 \sin^2\phi \left( \cos\phi \, \hat{\rho} - \sin\phi \, \hat{\phi} \right)
+\]
+
+Distribute terms:
+\begin{align*}
+\mathbf{A} &= \rho^2 \left[ \left( \sin\theta \sin\phi - \sin^2\phi \cos\phi \right) \hat{\rho}
++ \cos\theta \, \hat{\theta}
++ \left( \sin\theta \cos\phi + \sin^3\phi \right) \hat{\phi} \right]
+\end{align*}
+
+\section*{Step 2: Evaluate at the point \( P = (-1, 0, 2) \)}
+
+Compute spherical coordinates:
+\begin{align*}
+\rho &= \sqrt{(-1)^2 + 0^2 + 2^2} = \sqrt{1 + 0 + 4} = \sqrt{5}, \\
+\theta &= \tan^{-1} \left( \frac{y}{x} \right) = \tan^{-1} \left( \frac{0}{-1} \right) = \pi, \\
+\phi &= \cos^{-1} \left( \frac{z}{\rho} \right) = \cos^{-1} \left( \frac{2}{\sqrt{5}} \right)
+\approx 26.6^\circ.
+\end{align*}
+
+Now compute trigonometric values:
+\begin{align*}
+\rho^2 &= 5, \\
+\sin\theta &= \sin(\pi) = 0, \quad \cos\theta = \cos(\pi) = -1, \\
+\sin\phi &\approx \sin(26.6^\circ) \approx 0.449, \quad \cos\phi \approx \cos(26.6^\circ) \approx 0.894
+\end{align*}
+
+Now plug into the expression:
+
+\begin{itemize}
+    \item \( \hat{\rho} \) component:
+    \[
+    5 \left( \sin\theta \sin\phi - \sin^2\phi \cos\phi \right)
+    = 5 \left( 0 - (0.449)^2 \cdot 0.894 \right)
+    = 5 \cdot (-0.1792) \approx -0.896
+    \]
+
+    \item \( \hat{\theta} \) component:
+    \[
+    5 \cdot \cos\theta = 5 \cdot (-1) = -5
+    \]
+
+    \item \( \hat{\phi} \) component:
+    \[
+    5 \left( \sin\theta \cos\phi + \sin^3\phi \right)
+    = 5 \left( 0 + (0.449)^3 \right)
+    = 5 \cdot 0.091 \approx 0.455
+    \]
+\end{itemize}
+
+\section*{Final Answer:}
+\[
+\mathbf{A}(P) \approx -0.896\,\hat{\rho} - 5\,\hat{\theta} + 0.455\,\hat{\phi}
+\]]]></text>
+    </generalfeedback>
+    <defaultgrade>5.0000000</defaultgrade>
+    <penalty>0.1000000</penalty>
+    <hidden>0</hidden>
+    <idnumber></idnumber>
+    <stackversion>
+      <text>2025012100</text>
+    </stackversion>
+    <questionvariables>
+      <text>1</text>
+    </questionvariables>
+    <specificfeedback format="html">
+      <text>[[feedback:prt1]]</text>
+    </specificfeedback>
+    <questionnote format="html">
+      <text>1</text>
+    </questionnote>
+    <questiondescription format="html">
+      <text></text>
+    </questiondescription>
+    <questionsimplify>1</questionsimplify>
+    <assumepositive>0</assumepositive>
+    <assumereal>0</assumereal>
+    <prtcorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:green;"><i class="fa fa-check"></i></span> Correct answer, well done.]]></text>
+    </prtcorrect>
+    <prtpartiallycorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:orange;"><i class="fa fa-adjust"></i></span> Your answer is partially correct.]]></text>
+    </prtpartiallycorrect>
+    <prtincorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:red;"><i class="fa fa-times"></i></span> Incorrect answer.]]></text>
+    </prtincorrect>
+    <decimals>.</decimals>
+    <scientificnotation>*10</scientificnotation>
+    <multiplicationsign>none</multiplicationsign>
+    <sqrtsign>1</sqrtsign>
+    <complexno>i</complexno>
+    <inversetrig>cos-1</inversetrig>
+    <logicsymbol>lang</logicsymbol>
+    <matrixparens>[</matrixparens>
+    <isbroken>0</isbroken>
+    <variantsselectionseed></variantsselectionseed>
+    <input>
+      <name>ans1</name>
+      <type>algebraic</type>
+      <tans>1</tans>
+      <boxsize>15</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>1</showvalidation>
+      <options></options>
+    </input>
+    <prt>
+      <name>prt1</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text></text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>1</sans>
+        <tans>1</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt1-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+  </question>
+</quiz>

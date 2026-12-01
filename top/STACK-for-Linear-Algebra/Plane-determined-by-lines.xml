@@ -1,0 +1,529 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<quiz>
+  <question type="stack">
+    <name>
+      <text>Plane determined by lines</text>
+    </name>
+    <questiontext format="plain_text">
+      <text><![CDATA[Consider the two lines \(r\) and \(s\) in 3-dimensional affine space defined by the following parametric equations:
+
+\[
+r: 
+\begin{cases}
+x & = {@line_r[1,1]@} \\
+y & = {@line_r[2,1]@} \\
+z & = {@line_r[3,1]@}
+\end{cases}
+\]
+
+\[
+s: 
+\begin{cases}
+x & = {@line_s[1,1]@} \\
+y & = {@line_s[2,1]@} \\
+z & = {@line_s[3,1]@}
+\end{cases}
+\]
+
+<p>(a) Determine the relationship between the lines \(r\) and \(s\).</p>
+<p>[[input:ans_final]] [[validation:ans_final]] [[feedback:prt1]]</p>
+
+<p>(b) Does there exist a plane \(K\) containing \(r\) and \(s\) and if so, is it unique?</p>
+<p>[[input:ans_mcqK]] [[validation:ans_mcqK]] [[feedback:prt_mcqK]]</p>
+
+<p>(c) In case there exists a <b>unique</b> plane \(K\) containing \(r\) and \(s\), find two linearly independent vectors \(w_1\) and \(w_2\) spanning the plane \(K\), as well as a base point \(P\), such that \(K = \{P + p\cdot w_1 + q\cdot w_2 \colon p \in  \mathbb{R}, q \in  \mathbb{R}\}\):</p>
+
+<div>\(w_1=\) [[input:ans_w1]]</div>[[validation:ans_w1]]
+<div>\(w_2=\) [[input:ans_w2]]</div>[[validation:ans_w2]]
+<div>\(P=\) [[input:ans_P]]</div>[[validation:ans_P]]
+[[feedback:prt_giacitura]]]]></text>
+    </questiontext>
+    <generalfeedback format="moodle_auto_format">
+      <text><![CDATA[Consider the two lines \(r\) and \(s\) in 3-dimensional affine space defined by the following parametric equations:
+
+\[
+r: 
+\begin{cases}
+x & = {@line_r[1,1]@} \\
+y & = {@line_r[2,1]@} \\
+z & = {@line_r[3,1]@}
+\end{cases}
+\]
+
+\[
+s: 
+\begin{cases}
+x & = {@line_s[1,1]@} \\
+y & = {@line_s[2,1]@} \\
+z & = {@line_s[3,1]@}
+\end{cases}
+\]
+
+<p>(a) Determine the relationship between the lines \(r\) and \(s\).</p>
+[[ if test='is(case_n=2)' ]]
+The direction vectors of the lines are {@rv@} and {@sv@}, which are linearly dependent, i.e. point in the same direction, thus the lines are parallel. However, the base points are {@rP@} and {@sP@} whose difference is {@sP-rP@}, which points in a different direction. Thus the lines are not identical.
+[[ elif test='is(case_n=3)' ]]
+The direction vectors of the lines are {@rv@} and {@sv@}, which are linearly independent, i.e. point in different directions. Thus the lines either intersect or are skew. However, the base points are {@rP@} and {@sP@} whose difference is {@sP-rP@}, which is a linear combination of {@rv@} and {@sv@}, so they do have a common intersection.
+[[/ if]]
+
+<p>(b) Does there exist a plane \(K\) containing \(r\) and \(s\) and if so, is it unique?</p>
+<p>Yes, because the lines are {@case@}.</p>
+
+<p>(c) In case there exists a <b>unique</b> plane \(K\) containing \(r\) and \(s\), find two linearly independent vectors \(w_1\) and \(w_2\) spanning the plane \(K\), as well as a base point \(P\), such that \(K = \{P + p\cdot w_1 + q\cdot w_2 \colon p \in  \mathbb{R}, q \in  \mathbb{R}\}\):</p>
+[[ if test='is(case_n=2)' ]]
+As the lines are parallel, they point in the same direction, so they only give us one spanning vector {@ta_w1@}. To find another spanning vector, we can use the vector between their base points {@rP@} and {@sP@}, by computing the difference between these two points: {@ta_w2@}. 
+[[ elif test='is(case_n=3)' ]]
+As the lines point in different directions, we can simply use their direction vectors {@ta_w1@} and {@ta_w2@} as spanning vectors for \(K\).
+[[/ if]]
+The lines' base points both lie within \(K\), so we can choose either of them as the base point for \(K\).
+
+Thus:
+<p>\(w_1= {@ta_w1@}\)</p>
+<p>\(w_2= {@ta_w2@}\)</p>
+<p>\(P= {@ta_P@}\)</p>
+
+<p>\(K = \{{@ta_P@} + p\cdot {@ta_w1@} + q\cdot {@ta_w2@} \colon p \in  \mathbb{R}, q \in  \mathbb{R}\}\)</p>
+
+Cartesian equation:
+\[
+{@plane_eqn@}
+\]]]></text>
+    </generalfeedback>
+    <defaultgrade>6.0000000</defaultgrade>
+    <penalty>0.0000000</penalty>
+    <hidden>0</hidden>
+    <idnumber></idnumber>
+    <stackversion>
+      <text>2023060500</text>
+    </stackversion>
+    <questionvariables>
+      <text><![CDATA[stack_include("https://raw.githubusercontent.com/IDEMSInternational/maximaSTACK/main/units/geometry3d.mac");
+
+ordergreat(x,y,z);
+varvec: matrix([x],[y],[z]);
+/* Get linearly independent vectors k1, k2, k3 and scaling parameters */
+M: matrix([1, 0, 0],[rand(7)-3, 1, 0],[rand(7)-3,rand([-1,1]), 1]).matrix([1, rand(7)-3, rand([-1,1])],[0, 1, rand([-1,1])],[0, 0, 1]);
+k1: col(M, 1);
+k2: col(M, 2);
+k3: col(M, 3);
+t1: rand_with_prohib(-2, 2, [0, 1]);
+t2: rand_with_prohib(-2, 2, [0]);
+P: rand(matrix([4],[4],[4])) - matrix([1],[1],[1]);
+/* For each kind of relationship, make a pair of lines */
+lines_collection: [
+  [[k1, P], [t1*k1, P+t2*k1]], /* identical */
+  [[k1, P], [t1*k1, P+   k2]], /* parallel */
+  [[k1, P], [   k2, P+t2*k2]], /* intersecting */
+  [[k1, P], [   k2, P+   k3]]  /* skew */
+];
+cases: ["identical", "parallel", "intersecting", "skew"];
+/* Pick a relationship and a corresponding pair of lines */
+case_n: rand([2,3]);
+case: cases[case_n];
+lines: lines_collection[case_n];
+[rv, rP]: lines[1];
+[sv, sP]: lines[2];
+line_r: t*rv+rP;
+line_s: tau*sv+sP;
+/* Make the plane containing the lines */
+KP: rP;
+Kv1: rv;
+Kv2: if case_n=3 then sv else rP-sP;
+plane_eqn: plane_vec_to_cartesian(P, Kv1, Kv2, varvec);
+
+ta_mcqrelation: [
+  [1, is(case_n=1), "\\(r\\) and \\(s\\) are identical"],
+  [2, is(case_n=2), "\\(r\\) and \\(s\\) are parallel but not identical"],
+  [3, is(case_n=3), "\\(r\\) and \\(s\\) are intersecting in a unique point"],
+  [4, is(case_n=4), "\\(r\\) and \\(s\\) are skew"]
+];
+ta_mcqK: [
+  [1, is(case_n=4), "\\(K\\) does not exist"],
+  [2, is(case_n=2 or case_n=3), "\\(K\\) exists and is unique"],
+  [3, is(case_n=1), "\\(K\\) exists, but is not unique"]
+];
+ta_w1: Kv1;
+ta_w2: Kv2;
+ta_P: KP;
+ta_giacitura: [ta_w1, ta_w2];
+
+/* Functions to help with PRT*/
+lin_indp(L):=block(
+    mat: apply(addcol, L),
+    is(rank(mat)=length(L))
+);
+subspace_equivp(L1,L2):=block(
+    rank1: rank(apply(addcol, L1)),
+    rank2: rank(apply(addcol, L2)),
+    rank_total: rank(apply(addcol, append(L1,L2))),
+    is(rank1=rank2 and rank2=rank_total)
+);]]></text>
+    </questionvariables>
+    <specificfeedback format="html">
+      <text></text>
+    </specificfeedback>
+    <questionnote format="moodle_auto_format">
+      <text><![CDATA[\(r: 
+\begin{cases}
+x & = {@line_r[1,1]@} \\
+y & = {@line_r[2,1]@} \\
+z & = {@line_r[3,1]@}
+\end{cases}
+\)
+\(s: 
+\begin{cases}
+x & = {@line_s[1,1]@} \\
+y & = {@line_s[2,1]@} \\
+z & = {@line_s[3,1]@}
+\end{cases}
+\)<br>
+{@ta_mcqrelation[first(mcq_correct(ta_mcqrelation))][3]@}<br>
+{@ta_mcqK[first(mcq_correct(ta_mcqK))][3]@}<br>
+Plane: \({@KP@} + p {@Kv1@} + q {@Kv2@}\)<br>
+{@plane_eqn@}
+
+]]></text>
+    </questionnote>
+    <questiondescription format="html">
+      <text></text>
+    </questiondescription>
+    <questionsimplify>1</questionsimplify>
+    <assumepositive>0</assumepositive>
+    <assumereal>0</assumereal>
+    <prtcorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:green;"><i class="fa fa-check"></i></span> Risposta esatta, bene.]]></text>
+    </prtcorrect>
+    <prtpartiallycorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:orange;"><i class="fa fa-adjust"></i></span> Risposta parzialmente corretta.]]></text>
+    </prtpartiallycorrect>
+    <prtincorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:red;"><i class="fa fa-times"></i></span>
+Risposta errata.]]></text>
+    </prtincorrect>
+    <decimals>.</decimals>
+    <scientificnotation>*10</scientificnotation>
+    <multiplicationsign>dot</multiplicationsign>
+    <sqrtsign>1</sqrtsign>
+    <complexno>i</complexno>
+    <inversetrig>cos-1</inversetrig>
+    <logicsymbol>lang</logicsymbol>
+    <matrixparens>[</matrixparens>
+    <isbroken>0</isbroken>
+    <variantsselectionseed></variantsselectionseed>
+    <input>
+      <name>ans_final</name>
+      <type>radio</type>
+      <tans>ta_mcqrelation</tans>
+      <boxsize>15</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>0</mustverify>
+      <showvalidation>0</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans_mcqK</name>
+      <type>radio</type>
+      <tans>ta_mcqK</tans>
+      <boxsize>15</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>0</mustverify>
+      <showvalidation>0</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans_P</name>
+      <type>matrix</type>
+      <tans>ta_P</tans>
+      <boxsize>5</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>1</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans_w1</name>
+      <type>matrix</type>
+      <tans>ta_w1</tans>
+      <boxsize>5</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>1</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans_w2</name>
+      <type>matrix</type>
+      <tans>ta_w2</tans>
+      <boxsize>5</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>1</showvalidation>
+      <options></options>
+    </input>
+    <prt>
+      <name>prt_giacitura</name>
+      <value>3.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text>ans_giacitura: [ans_w1, ans_w2];
+is_independent: lin_indp(ans_giacitura);
+is_same_subspace: subspace_equivp(ta_giacitura, ans_giacitura);
+is_P_in_plane: satisfies_equation(plane_eqn, ans_P);</text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>is_independent</sans>
+        <tans>true</tans>
+        <testoptions></testoptions>
+        <quiet>1</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>1</truenextnode>
+        <trueanswernote>prt_giacitura-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>2</falsenextnode>
+        <falseanswernote>prt_giacitura-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text>Your spanning vectors are not linearly independent!</text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>1</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>is_same_subspace</sans>
+        <tans>true</tans>
+        <testoptions></testoptions>
+        <quiet>1</quiet>
+        <truescoremode>+</truescoremode>
+        <truescore>0.7</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>2</truenextnode>
+        <trueanswernote>prt_giacitura-2-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>2</falsenextnode>
+        <falseanswernote>prt_giacitura-2-F</falseanswernote>
+        <falsefeedback format="html">
+          <text>Your spanning vectors do not span the plane \(K\).</text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>2</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>is_P_in_plane</sans>
+        <tans>true</tans>
+        <testoptions></testoptions>
+        <quiet>1</quiet>
+        <truescoremode>+</truescoremode>
+        <truescore>0.3</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt_giacitura-3-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt_giacitura-3-F</falseanswernote>
+        <falsefeedback format="html">
+          <text>Your point \(P\) is not in the plane \(K\)!</text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prt_mcqK</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text></text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans_mcqK</sans>
+        <tans>first(mcq_correct(ta_mcqK))</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt_mcqK-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt_mcqK-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prt1</name>
+      <value>2.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text></text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans_final</sans>
+        <tans>first(mcq_correct(ta_mcqrelation))</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt1-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <deployedseed>425877302</deployedseed>
+    <deployedseed>1974313107</deployedseed>
+    <deployedseed>580876396</deployedseed>
+    <deployedseed>1563249245</deployedseed>
+    <deployedseed>1775434416</deployedseed>
+    <deployedseed>603574378</deployedseed>
+    <deployedseed>581773524</deployedseed>
+    <deployedseed>514823405</deployedseed>
+    <deployedseed>106360969</deployedseed>
+    <deployedseed>1204571665</deployedseed>
+    <deployedseed>232391916</deployedseed>
+    <deployedseed>1328376417</deployedseed>
+    <deployedseed>511350804</deployedseed>
+    <deployedseed>65376738</deployedseed>
+    <deployedseed>370203064</deployedseed>
+    <deployedseed>646160109</deployedseed>
+    <deployedseed>1408996936</deployedseed>
+    <deployedseed>606928952</deployedseed>
+    <deployedseed>655533037</deployedseed>
+    <deployedseed>1881834499</deployedseed>
+    <deployedseed>1522668627</deployedseed>
+    <deployedseed>2054982083</deployedseed>
+    <deployedseed>976815128</deployedseed>
+    <deployedseed>1621847931</deployedseed>
+    <qtest>
+      <testcase>1</testcase>
+      <description>Test case assuming the teacher's input gets full marks.</description>
+      <testinput>
+        <name>ans_final</name>
+        <value>first(mcq_correct(ta_mcqrelation))</value>
+      </testinput>
+      <testinput>
+        <name>ans_mcqK</name>
+        <value>first(mcq_correct(ta_mcqK))</value>
+      </testinput>
+      <testinput>
+        <name>ans_P</name>
+        <value>ta_P</value>
+      </testinput>
+      <testinput>
+        <name>ans_w1</name>
+        <value>ta_w1</value>
+      </testinput>
+      <testinput>
+        <name>ans_w2</name>
+        <value>ta_w2</value>
+      </testinput>
+      <expected>
+        <name>prt_giacitura</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt_giacitura-3-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt_mcqK</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt_mcqK-1-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt1</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt1-1-T</expectedanswernote>
+      </expected>
+    </qtest>
+    <tags>
+      <tag><text>units</text>
+</tag>
+    </tags>
+  </question>
+</quiz>

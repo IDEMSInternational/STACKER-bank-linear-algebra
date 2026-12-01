@@ -1,0 +1,208 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<quiz>
+  <question type="stack">
+    <name>
+      <text>Vector length</text>
+    </name>
+    <questiontext format="html">
+      <text><![CDATA[<p>Calculate the length of the vector {@v@}.&nbsp;</p><p>Give your answer in exact form.</p><p>Hint: The square root of a number \(x\) can be typed as: \(sqrt(x)\)</p>
+<p>[[input:ans1]][[validation:ans1]][[feedback:ans1]]</p>]]></text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text><![CDATA[<h3>Worked Solution</h3>
+<p>To calculate the length of a vector we square the components and take the square root of their sum.</p><p>Here the length will be: \(\sqrt(({@a@})^2 + ({@b@})^2 + ({@c@})^2) = {@ta@} \).</p>]]></text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.5000000</penalty>
+    <hidden>0</hidden>
+    <idnumber></idnumber>
+    <stackversion>
+      <text>2023060500</text>
+    </stackversion>
+    <questionvariables>
+      <text>a: rand_with_step(-10, 10, 1); 
+b: rand_with_step(-10, 10, 1); 
+c: rand_with_step(-10, 10, 1);  
+v: [a, b, c];
+ta: ev(sqrt(v . v),simp); </text>
+    </questionvariables>
+    <specificfeedback format="html">
+      <text></text>
+    </specificfeedback>
+    <questionnote format="moodle_auto_format">
+      <text><![CDATA[<p>The length of the vector \({@v@}= {@ta@}\)</p>]]></text>
+    </questionnote>
+    <questiondescription format="moodle_auto_format">
+      <text><![CDATA[<p id="author">Nixson Kiplagat</p>
+<p id="concept">N/A</p>
+<p id="reviewer">[Reviewer 1 Name]</p>
+<p id="reviewer">[Reviewer 2 Name]</p>
+<p id="description">This question requires the student to calculate the exact length of the vector \( \mathbf{v} \) using mathematical operations, emphasizing the use of the square root function. The answer should be provided in precise mathematical form.</p>]]></text>
+    </questiondescription>
+    <questionsimplify>0</questionsimplify>
+    <assumepositive>0</assumepositive>
+    <assumereal>0</assumereal>
+    <prtcorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:green;"><i class="fa fa-check"></i></span> Correct answer, well done.]]></text>
+    </prtcorrect>
+    <prtpartiallycorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:orange;"><i class="fa fa-adjust"></i></span> Your answer is partially correct.]]></text>
+    </prtpartiallycorrect>
+    <prtincorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:red;"><i class="fa fa-times"></i></span> Incorrect answer.]]></text>
+    </prtincorrect>
+    <decimals>.</decimals>
+    <scientificnotation>*10</scientificnotation>
+    <multiplicationsign>cross</multiplicationsign>
+    <sqrtsign>1</sqrtsign>
+    <complexno>i</complexno>
+    <inversetrig>cos-1</inversetrig>
+    <logicsymbol>lang</logicsymbol>
+    <matrixparens>[</matrixparens>
+    <isbroken>0</isbroken>
+    <variantsselectionseed></variantsselectionseed>
+    <input>
+      <name>ans1</name>
+      <type>algebraic</type>
+      <tans>ta</tans>
+      <boxsize>15</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>1</requirelowestterms>
+      <checkanswertype>1</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <prt>
+      <name>ans1</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text></text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>Checks for the correct answer</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans1</sans>
+        <tans>ta</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>ans1-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>ans1-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>Result</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text>/*Node 1: Checks for the correct answer*/</text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>Checks for the correct answer</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans1</sans>
+        <tans>ta</tans>
+        <testoptions></testoptions>
+        <quiet>1</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>Result-0-T </trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>Result-0-F </falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <deployedseed>912859380</deployedseed>
+    <deployedseed>440265184</deployedseed>
+    <deployedseed>484461444</deployedseed>
+    <deployedseed>2051200131</deployedseed>
+    <deployedseed>316940228</deployedseed>
+    <deployedseed>1115504254</deployedseed>
+    <deployedseed>934112862</deployedseed>
+    <deployedseed>1497634568</deployedseed>
+    <deployedseed>794839278</deployedseed>
+    <deployedseed>1733429701</deployedseed>
+    <deployedseed>403912020</deployedseed>
+    <deployedseed>747353173</deployedseed>
+    <deployedseed>1002960349</deployedseed>
+    <deployedseed>272747876</deployedseed>
+    <deployedseed>795728302</deployedseed>
+    <deployedseed>18627361</deployedseed>
+    <deployedseed>1078597684</deployedseed>
+    <deployedseed>1628021138</deployedseed>
+    <deployedseed>626064121</deployedseed>
+    <deployedseed>1686790259</deployedseed>
+    <deployedseed>467674340</deployedseed>
+    <deployedseed>1890130592</deployedseed>
+    <deployedseed>233335087</deployedseed>
+    <deployedseed>1340207812</deployedseed>
+    <deployedseed>1152232406</deployedseed>
+    <deployedseed>1644094264</deployedseed>
+    <deployedseed>1945105613</deployedseed>
+    <deployedseed>1876864159</deployedseed>
+    <deployedseed>248501300</deployedseed>
+    <deployedseed>948791445</deployedseed>
+    <deployedseed>738219839</deployedseed>
+    <deployedseed>1860449853</deployedseed>
+    <deployedseed>1042966151</deployedseed>
+    <deployedseed>1972411241</deployedseed>
+    <deployedseed>1887017295</deployedseed>
+    <deployedseed>899716762</deployedseed>
+    <deployedseed>1711599382</deployedseed>
+    <deployedseed>1557118976</deployedseed>
+    <deployedseed>1652982958</deployedseed>
+    <deployedseed>1347279571</deployedseed>
+    <deployedseed>265512948</deployedseed>
+    <deployedseed>731328448</deployedseed>
+    <deployedseed>1405703323</deployedseed>
+    <qtest>
+      <testcase>1</testcase>
+      <description></description>
+      <testinput>
+        <name>ans1</name>
+        <value>ta</value>
+      </testinput>
+      <expected>
+        <name>ans1</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>ans1-1-T</expectedanswernote>
+      </expected>
+    </qtest>
+  </question>
+</quiz>

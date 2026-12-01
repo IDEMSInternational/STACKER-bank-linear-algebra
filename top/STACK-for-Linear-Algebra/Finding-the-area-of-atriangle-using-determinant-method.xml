@@ -1,0 +1,386 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<quiz>
+  <question type="stack">
+    <name>
+      <text>Finding the area of atriangle using determinant method</text>
+    </name>
+    <questiontext format="moodle_auto_format">
+      <text><![CDATA[<p>Find  the area of the triangle whose vertices are given by \(A({@aa@},{@bb@}),B({@cc@},{@dd@})\) and \(C({@ee@},{@ff@})\) using determinant method following the computational steps below:</p>
+<p><b>Step 1: </b>Suppose we are given three points in the Cartesian plane as \(A(x_{1},y_{1}), B(x_{2},y_{2})\)  and \(C(x_{3},y_{3}).\)</p>
+<p>The formula for finding the  Area of a Triangle given three points could be represented in the form of determinants as given below. </p>
+<p>\(\alpha=\frac{1}{2}\begin{vmatrix}
+x_{1} & y_{1} & 1\\ 
+ x_{2}&y_{2}  &1 \\ 
+x_{3} &y_{3}  & 1
+\end{vmatrix}\)</p>
+<p><b>Step 2:</b> Substituting for \(x_{1},y_{1},x_{2},y_{2},x_{3} \) and \(y_{3}\) using the coordinates of \(A, B\) and \(C\) given above we get:</p>
+<br>\(Q=\) [[input:ans1]] [[validation:ans1]][[feedback:prt1]]
+<p><b>Step 3:</b> Applying the formula in <b>step 1</b> we get;</p>
+<p>Area of the triangle\(=\) [[input:ans2]] square units. [[validation:ans2]][[feedback:prt2]]</p>]]></text>
+    </questiontext>
+    <generalfeedback format="moodle_auto_format">
+      <text><![CDATA[<p><h3>Worked solution</h3></p>
+<p>The area of the triangle whose vertices are given by \(A({@aa@},{@bb@}),B({@cc@},{@dd@})\) and \(C({@ee@},{@ff@})\) can be found using the determinant method as per the computational steps below:</p>
+<p><b>Step 1: </b>Suppose we are given three points in the Cartesian plane as \(A(x_{1},y_{1}), B(x_{2},y_{2})\)  and \(C(x_{3},y_{3}).\)</p>
+<p>The formula for finding the  Area of a Triangle given three points could be represented in the form of determinants as given below. </p>
+<p>\(\alpha=\frac{1}{2}\begin{vmatrix}
+x_{1} & y_{1} & 1\\ 
+ x_{2}&y_{2}  &1 \\ 
+x_{3} &y_{3}  & 1
+\end{vmatrix}\)</p>
+<p><b>Step 2:</b> Substituting for \(x_{1},y_{1},x_{2},y_{2},x_{3} \) and \(y_{3}\) using the coordinates of \(A, B\) and \(C\) given above we get;</p>
+<p>\(Q=\begin{vmatrix}
+{@aa@} & {@bb@}& 1\\ 
+{@cc@} & {@dd@} &1 \\ 
+{@ee@}& {@ff@}& 1
+\end{vmatrix}.\)</p>
+<p>Then area \((ABC)=\alpha =\frac{1}{2}\text{det}(Q)\)</p>
+<p>\(\begin{vmatrix}
+{@aa@} & {@bb@}& 1\\ 
+{@cc@} & {@dd@} &1 \\ 
+{@ee@}& {@ff@}& 1
+\end{vmatrix}.={@aa@}\begin{vmatrix}
+{@dd@}&1 \\ 
+ {@ff@}& 1
+\end{vmatrix}-{@bb@}\begin{vmatrix}
+{@cc@} &1 \\ 
+{@ee@}& 1
+\end{vmatrix}+1\begin{vmatrix}
+{@cc@} &{@dd@} \\ 
+ {@ee@}&{@ff@}
+\end{vmatrix}={@det_Q@}\\
+\text{Area(ABC)}=\frac{1}{2}|\text{det}(Q)|=\frac{1}{2} \cdot ({@det_Q@})={@ta_2@}\text{ square units}\)</p>]]></text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.1000000</penalty>
+    <hidden>0</hidden>
+    <idnumber></idnumber>
+    <stackversion>
+      <text>2023060500</text>
+    </stackversion>
+    <questionvariables>
+      <text><![CDATA[aa:-1*rand(5)+6;bb:-1*rand(3)+6;
+cc:-1*rand(6)+1;dd:rand(5)+1;
+ee:rand(5)+1;ff:rand(3);
+Q:matrix([aa,bb,1],[cc,dd,1],[ee,ff,1]);
+det_Q:determinant(Q);
+Area:abs(1/2*det_Q);
+
+/*model answers*/
+ta_1:Q;
+ta_2:Area;
+
+/*possible mistakes*/
+mistake_1:det_Q;
+mistake_2: if det_Q<0 then 1/2*det_Q;]]></text>
+    </questionvariables>
+    <specificfeedback format="html">
+      <text></text>
+    </specificfeedback>
+    <questionnote format="moodle_auto_format">
+      <text><![CDATA[<p> Find the area of the triangle whose vertices are given by \(A({@aa@},{@bb@}),B({@cc@},{@dd@})\) and \(C({@ee@},{@ff@})\) </p>
+
+<p>\(Q=\begin{vmatrix}
+{@aa@} & {@bb@}& 1\\ 
+{@cc@} & {@dd@} &1 \\ 
+{@ee@}& {@ff@}& 1
+\end{vmatrix}.\)</p>
+
+<p>\(\text{Area(ABC)}=\frac{1}{2}|\text{det}(Q)|=\frac{1}{2} \cdot ({@det_Q@})={@ta_2@}\text{ square units}\)</p>]]></text>
+    </questionnote>
+    <questiondescription format="moodle_auto_format">
+      <text><![CDATA[<p id="author">Emmaculate Odhiambo</p>
+<p id="concept">NA</p>
+<p id="reviewer"></p>
+<p id="reviewer"></p>
+<p id="description">To find the area of a triangle, this question introduces the determinant method using Cartesian coordinates. Given three vertices of the triangle, the task involves following a series of computational steps. The formula for the triangle's area is expressed using determinants, and by substituting the given coordinates into the formula, we can calculate the area of the triangle. The question guides the individual through the steps to obtain the final result.</p>]]></text>
+    </questiondescription>
+    <questionsimplify>1</questionsimplify>
+    <assumepositive>0</assumepositive>
+    <assumereal>0</assumereal>
+    <prtcorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:green;"><i class="fa fa-check"></i></span> Correct answer, well done.]]></text>
+    </prtcorrect>
+    <prtpartiallycorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:orange;"><i class="fa fa-adjust"></i></span> Your answer is partially correct.]]></text>
+    </prtpartiallycorrect>
+    <prtincorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:red;"><i class="fa fa-times"></i></span> Incorrect answer.]]></text>
+    </prtincorrect>
+    <decimals>.</decimals>
+    <scientificnotation>*10</scientificnotation>
+    <multiplicationsign>dot</multiplicationsign>
+    <sqrtsign>1</sqrtsign>
+    <complexno>i</complexno>
+    <inversetrig>cos-1</inversetrig>
+    <logicsymbol>lang</logicsymbol>
+    <matrixparens>[</matrixparens>
+    <isbroken>0</isbroken>
+    <variantsselectionseed></variantsselectionseed>
+    <input>
+      <name>ans1</name>
+      <type>matrix</type>
+      <tans>ta_1</tans>
+      <boxsize>5</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans2</name>
+      <type>algebraic</type>
+      <tans>ta_2</tans>
+      <boxsize>15</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>0</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <prt>
+      <name>prt1</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text></text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans1</sans>
+        <tans>ta_1</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt1-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prt2</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text>/*Possible mistakes prt 1*/
+/*node 1:checks for the correct answer*/
+/*node 2:Failing to multiply the determinant of ½. */
+mistake2:mistake_1;
+/*node 2:Forgetting to take the absolute value of the determinant when calculating the area. */
+mistake3:mistake_2;</text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans2</sans>
+        <tans>ta_2</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt2-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>1</falsenextnode>
+        <falseanswernote>prt2-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>1</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans2</sans>
+        <tans>mistake2</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>+</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt2-2-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p>You seem to have forgotten to multiply the determinant by \(\frac{1}{2}\) which should be the case.</p>
+<p> Recall from the formula: Area\(=\frac{1}{2}\) (determinant(Q)).
+</p>]]></text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>2</falsenextnode>
+        <falseanswernote>prt2-2-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>2</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans2</sans>
+        <tans>mistake3</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>+</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt2-3-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p>You seem to have forgotten to calculate the area using the absolute value of the determinant which should not be the case. Recall the area should not be negative. 
+</p>]]></text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt2-3-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <deployedseed>1817072705</deployedseed>
+    <deployedseed>496245516</deployedseed>
+    <deployedseed>486725017</deployedseed>
+    <deployedseed>2072393277</deployedseed>
+    <deployedseed>402419542</deployedseed>
+    <deployedseed>797958312</deployedseed>
+    <deployedseed>340831288</deployedseed>
+    <deployedseed>1994364715</deployedseed>
+    <deployedseed>1998429127</deployedseed>
+    <deployedseed>75651416</deployedseed>
+    <deployedseed>326272818</deployedseed>
+    <deployedseed>808219685</deployedseed>
+    <deployedseed>2145547367</deployedseed>
+    <deployedseed>665892114</deployedseed>
+    <deployedseed>1472827318</deployedseed>
+    <deployedseed>742444880</deployedseed>
+    <deployedseed>1647742218</deployedseed>
+    <deployedseed>15766883</deployedseed>
+    <deployedseed>533810078</deployedseed>
+    <deployedseed>1669630537</deployedseed>
+    <deployedseed>816344396</deployedseed>
+    <deployedseed>981300065</deployedseed>
+    <deployedseed>2097400759</deployedseed>
+    <deployedseed>922791505</deployedseed>
+    <deployedseed>178898604</deployedseed>
+    <deployedseed>958052881</deployedseed>
+    <deployedseed>1111437297</deployedseed>
+    <deployedseed>1370116443</deployedseed>
+    <deployedseed>561490740</deployedseed>
+    <deployedseed>545655846</deployedseed>
+    <deployedseed>1190775946</deployedseed>
+    <deployedseed>18527048</deployedseed>
+    <deployedseed>1894621650</deployedseed>
+    <deployedseed>1974426250</deployedseed>
+    <deployedseed>1563986877</deployedseed>
+    <deployedseed>1639250634</deployedseed>
+    <deployedseed>296720290</deployedseed>
+    <deployedseed>193378339</deployedseed>
+    <deployedseed>232357641</deployedseed>
+    <deployedseed>178024309</deployedseed>
+    <deployedseed>1147386867</deployedseed>
+    <deployedseed>484843179</deployedseed>
+    <deployedseed>1226128818</deployedseed>
+    <deployedseed>1757342120</deployedseed>
+    <deployedseed>152846221</deployedseed>
+    <deployedseed>350674191</deployedseed>
+    <deployedseed>49213245</deployedseed>
+    <deployedseed>37799701</deployedseed>
+    <deployedseed>1462741758</deployedseed>
+    <deployedseed>1959291768</deployedseed>
+    <deployedseed>79161630</deployedseed>
+    <deployedseed>228078373</deployedseed>
+    <deployedseed>1630532993</deployedseed>
+    <deployedseed>1663927444</deployedseed>
+    <deployedseed>1167939409</deployedseed>
+    <deployedseed>903265595</deployedseed>
+    <deployedseed>339139299</deployedseed>
+    <deployedseed>1612144866</deployedseed>
+    <deployedseed>1312505218</deployedseed>
+    <deployedseed>303475800</deployedseed>
+    <deployedseed>609933583</deployedseed>
+    <deployedseed>872496876</deployedseed>
+    <deployedseed>500226649</deployedseed>
+    <deployedseed>637983248</deployedseed>
+    <deployedseed>237506694</deployedseed>
+    <deployedseed>1774015769</deployedseed>
+    <deployedseed>1324193120</deployedseed>
+    <deployedseed>887972235</deployedseed>
+    <deployedseed>1415567984</deployedseed>
+    <deployedseed>735796232</deployedseed>
+    <deployedseed>1180893301</deployedseed>
+    <deployedseed>1905875369</deployedseed>
+    <deployedseed>602882157</deployedseed>
+    <deployedseed>1266629418</deployedseed>
+    <deployedseed>271025874</deployedseed>
+    <deployedseed>174027080</deployedseed>
+    <deployedseed>1382333279</deployedseed>
+    <deployedseed>864483175</deployedseed>
+    <deployedseed>1188488664</deployedseed>
+    <qtest>
+      <testcase>1</testcase>
+      <description></description>
+      <testinput>
+        <name>ans1</name>
+        <value>ta_1</value>
+      </testinput>
+      <testinput>
+        <name>ans2</name>
+        <value>ta_2</value>
+      </testinput>
+      <expected>
+        <name>prt1</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt1-1-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt2</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt2-1-T</expectedanswernote>
+      </expected>
+    </qtest>
+  </question>
+</quiz>

@@ -1,0 +1,1014 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<quiz>
+  <question type="stack">
+    <name>
+      <text>Example 1-inner product</text>
+    </name>
+    <questiontext format="moodle_auto_format">
+      <text><![CDATA[<p> Consider the following prerequisite and fill in the blanks. Then answer the questions below</p>
+<p><b>Prerequisite: </b> An inner product on a real vector space \(V\) is a function that associates a number, denoted\(=\left \langle u,v \right \rangle\) , </p>
+<p>with each pair of vectors \(u\) and \(v\) of \(V\). This function satisfies the following conditions for vectors \(u\), \(v\), and \(w\), and scalar \(c\).</p>
+<br>1. [[input:ans1s]]\(:\) \( \left \langle  u, v \right \rangle\)\(=\) [[input:ans1]]  [[validation:ans1]]  [[validation:ans1s]]  [[feedback:prt1]] 
+<br>2.  [[input:ans2s]]\(:\) \(\left \langle u + v, w\right \rangle\)\(=\)  [[input:ans2]] [[validation:ans2]]  [[validation:ans2s]] [[feedback:prt2]] </p>
+<br>3.  [[input:ans3s]]\(:\) \( \left \langle c u, v \right \rangle \)\(=\) [[input:ans3]] [[validation:ans3]]  [[validation:ans3s]] [[feedback:prt3]]
+<br>4.   [[input:ans4s]]\(:\)\(\left \langle u, u\right \rangle\)\( \geq 0\), and 
+ \( \left \langle u, u\right \rangle \) \(=0\) if and only if [[input:ans4]] [[validation:ans4]] [[validation:ans4s]] [[feedback:prt4]] 
+<p></p>
+<p><b>Question</b></p>
+<p>Let \(u = (x_{1}, x_{2}), v = (y_{1}, y_{2})\), and \(w = (z_{1}, z_{2})\) be arbitrary vectors in \(\mathbb{R}^{2}\). </p>
+<p>a. Prove whether or not that \( \left \langle u, v \right \rangle\)  defined as follows is an inner product on \(\mathbb{R}^{2}\).</p>
+<p>\( \left \langle u, v \right \rangle= {@expr@}\)</p>
+<p>We proceed in 4 steps:</p>
+
+<p> <b>Axiom 1</b> </p>
+<p>\(\left \langle u,v \right \rangle ={@expr@}\)</p> 
+<p>\(=\)[[input:ans5]] +[[input:ans5s]] (by commutativity of multiplication in \(R\))  [[validation:ans5]]+[[validation:ans5s]] [[feedback:prt5]]</p>
+<p>\(=\left \langle v,u \right \rangle\) 
+</p>
+
+<p> <b>Axiom 2</b> </p>
+<p>\(=\left \langle u +v , w \right \rangle=\left \langle (x_1,x_2)+(y_1,y_2),(z_1,z_2)\right \rangle\) </p> 
+<p>  \(=\left \langle(x_1+y_1,x_2+y_2),(z_1,z_2)\right \rangle\)</p> 
+ <p>\(= (x_1+y_1)z_1+{@bb@}(x_2+y_2)z_2 \)  by [[input:ans6]][[validation:ans6]][[feedback:prt6]] </p>                            
+  <p>\(= x_1z_1+{@bb@}x_2z_2+y_1z_1+{@bb@}y_2z_2\)</p>                              
+   <p> \(=\left \langle (x_1,x_2),(z_1,z_2) \right \rangle+ \left \langle(y_1,y_2)(z_1,z_2)\right \rangle\)</p>                         
+  <p>\(=\left \langle u,w \right \rangle + \left \langle v,w \right \rangle\)</p>                             
+
+<p> <b>Axiom 3</b> </p>
+<p>\(\left \langle cu, v\right \rangle= \left \langle c(x_1,x_2),(y_1,y_2) \right \rangle\)</p> 
+<p>\(=\) ⟨[[input:ans7]]⟩  [[validation:ans7]][[feedback:prt7]]</p>
+<p>\(=cx_1y_1+{@bb@}cx_2y_2\)</p>
+<p>\(=c(x_1y_1+{@bb@}x_2y_2)\)</p>
+<p>\(=c\left \langle u,v \right \rangle\)</p>
+
+<p> <b>Axiom 4</b> 
+<p>\(\left \langle u,u\right \rangle = \left \langle (x_1,x_2),(x_1,x_2) \right \rangle\)</p>
+<p> \(=\)\(x_1^2+{@bb@}x_2^2\geq 0\)</p>
+<p>What does axiom 4 test for? [[input:ans8]] [[validation:ans8]]  [[feedback:prt8]]</p>
+<p>Further, \(x_1^2+{@bb@}x_2^2=0\) if and only if \(x_1=0\) and \(x_2=0\), that is, \(u=0\). </p>
+<p> Thus \(\left \langle u,u \right \rangle=0\) if and only if \(u=0\)</p>]]></text>
+    </questiontext>
+    <generalfeedback format="moodle_auto_format">
+      <text><![CDATA[<h3><b>Worked solution</b></h3>
+<p>We check each of the four inner product axioms using the algebraic properties of real numbers and vectors.</p>
+<p>Axiom 1 (symmetry):\(\left \langle u,v \right \rangle=\left \langle v,u \right \rangle\) </p>
+<p>Axiom 2 (additivity):\(\left \langle u+v,w \right \rangle=\left \langle u,w \right \rangle + \left \langle v,w \right \rangle\) </p>
+<p>Axiom 3 (linearity): \(\left \langle cu,v \right \rangle=c\left \langle u,v \right \rangle\)</p>
+<p>Axiom 4 (positivity):\( \langle u,u \rangle \geq 0 \), and \( \left \langle u, u\right \rangle =0\) if and only if \(u=0\)</p>
+
+<p><b>Axiom 1:  </b></p>
+<p>\(\left \langle u,v \right \rangle=x_1y_1+{@bb@}x_2y_2\)  (by definition of the inner product)</p>
+<p>\(=y_1x_1+{@bb@}y_2x_2\)</p>
+<p>\(=\left \langle v,u \right \rangle\)</p>
+
+<p> <b>Axiom 2</b> </p>
+<p>\(=\left \langle  u +v , w \right \rangle=\left \langle  (x_1,x_2)+(y_1,y_2),(z_1,z_2)\right \rangle \) </p> 
+<p>  \(=\left \langle(x_1+y_1,x_2+y_2),(z_1,z_2)\right \rangle\)</p> 
+ <p>\(=(x_1+y_1)z_1+{@bb@}(x_2+y_2)z_2\)</p>  
+  <p>\(=x_1z_1+y_1z_1+{@bb@}x_2z_2+{@bb@}y_2z_2\)</p>                              
+  <p>\(=x_1z_1+{@bb@}x_2z_2+y_1z_1+{@bb@}y_2z_2\) </p>                              
+   <p> \(=\left \langle (x_1,x_2),(z_1,z_2) \right \rangle + \left \langle (y_1,y_2)(z_1,z_2)\right \rangle\)</p>                         
+  <p>\( =\left \langle u,w \right \rangle + \left \langle v,w \right \rangle\)</p>                             
+
+<p> <b>Axiom 3</b> </p>
+<p>\(\left \langle cu, v\right \rangle= \left \langle c(x_1,x_2),(y_1,y_2) \right \rangle\)</p>  
+<p>\(={@mcq_correct(ta3)[1]@}\) (linearity)</p>
+<p>\(=cx_1y_1+{@bb@}cx_2y_2\)</p>
+<p>\(=c(x_1y_1+{@bb@}x_2y_2)\)</p>
+<p>\(=c\left \langle u,v \right \rangle\)</p>
+
+<p> <b>Axiom 4</b> 
+<p>\(\left \langle u,u\right \rangle = \left \langle (x_1,x_2),(x_1,x_2) \right \rangle\)</p>
+<p> \(=\)\(x_1^2+{@bb@}x_2^2\geq 0\)</p>
+<p>Further, \(x_1^2+{@bb@}x_2^2=0\) if and only if \(x_1=0\) or \(x_2=0\)</p>
+<p>That is \(u=0\), thus \(x_1^2+{@bb@}x_2^2\geq 0\) and \(\left \langle u,u \right \rangle=0\) if and only if \(u=0\)</p>]]></text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.1000000</penalty>
+    <hidden>0</hidden>
+    <idnumber></idnumber>
+    <stackversion>
+      <text>2023060500</text>
+    </stackversion>
+    <questionvariables>
+      <text><![CDATA[ta_1: random_permutation([["＜v, u＞", true],["＜- v, u＞", false], ["＜- u, v＞", false]]);
+ta_2: random_permutation([["＜w, u ＞ + ＜w, v＞", false],["＜u, w＞ + ＜w, v＞", false],["＜u, w＞ + ＜v, w＞", true],["＜w, u＞ + ＜v, w＞", false],["＜u, v＞ + ＜u, w＞", false]]);
+ta_3: random_permutation([["＜cu, u ＞+ ＜cv, v ＞ ", false],["c＜u, v ＞", true],["＜u, c v ＞", false],["＜cu, cv ＞",false]]);
+ta_4: u=0;
+
+ta_1s: random_permutation([["Symmetry axiom", true],["Additive axiom", false],["Homogeneity axiom", false],["Positive axiom", false]]);
+ta_2s: random_permutation([["Symmetry axiom", false],["Additive axiom", true],["Homogeneity axiom", false],["Positive axiom", false]]);
+ta_3s: random_permutation([["Symmetry axiom", false],["Additive axiom", false],["Homogeneity axiom", true],["Positive axiom", false]]);
+ta_4s: random_permutation([["Symmetry axiom", false],["Additive axiom", false],["Homogeneity axiom", false],["Positive axiom", true]]);
+aa:1;
+bb:rand(5)+2;
+simp:false;
+expr: aa*x1*y1+bb*x2*y2; /*expression corresponding to <\(u, v\)>*/
+
+/*Axiom 1: Symmetry axiom*/
+ta1:y_1*x_1;
+ta1s:(bb*y_2*x_2);
+/*Axiom 2: Homogeneity axiom */
+ta2:random_permutation([["Symmetry axiom", false],["Distributivity in R^2", false],["Homogeneity axiom", false],["Positive axiom", false], ["definition of the inner product", true]]);
+
+/*Axiom 3: linearity axiom*/
+ta3:random_permutation([["(cx_1,cx_2),(y_1,y_2)",true],["(c+x_1,c+x_2),(y_1+y_2)",false],["(c-x_1,c-x_2),(y_1-y_2)",false],["(cx_1,c-x_2),(y_1/y_2)",false]]);
+
+/*Axiom 4: Positive axiom*/
+ta4: random_permutation([["Symmetry axiom", false],["Additive axiom", false],["Homogeneity axiom", false],["Positivity", true]]);
+
+/*Worked solution*/
+vector_u:[x_,x_2];
+vector_v:[y_1,y_2];
+vector_w:[z_1,z_2];]]></text>
+    </questionvariables>
+    <specificfeedback format="html">
+      <text></text>
+    </specificfeedback>
+    <questionnote format="moodle_auto_format">
+      <text><![CDATA[<p>\(\langle u, v \rangle = {@expr@}\)</p>]]></text>
+    </questionnote>
+    <questiondescription format="moodle_auto_format">
+      <text><![CDATA[<p id="author">Godfrey Wabwire</p>
+<p id="concept">N/Ap>
+<p id="reviewer">Emmaculate odhiambo</p>
+<p id="reviewer">Salvatore Mercuri</p>
+<p id="description">This question asks students to prove the inner product \(\frac{\partial p}{\partial y_{3}}\)  and Prove whether or not that \( \left \langle u, v \right \rangle\)  defined as follows is an inner product on \(\mathbb{R}^{2}\). \( \left \langle u, v \right \rangle= {@expr@}\).</p>]]></text>
+    </questiondescription>
+    <questionsimplify>1</questionsimplify>
+    <assumepositive>0</assumepositive>
+    <assumereal>0</assumereal>
+    <prtcorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:green;"><i class="fa fa-check"></i></span> Correct answer, well done.]]></text>
+    </prtcorrect>
+    <prtpartiallycorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:orange;"><i class="fa fa-adjust"></i></span> Your answer is partially correct.]]></text>
+    </prtpartiallycorrect>
+    <prtincorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:red;"><i class="fa fa-times"></i></span> Incorrect answer.]]></text>
+    </prtincorrect>
+    <decimals>.</decimals>
+    <scientificnotation>*10</scientificnotation>
+    <multiplicationsign>dot</multiplicationsign>
+    <sqrtsign>1</sqrtsign>
+    <complexno>i</complexno>
+    <inversetrig>cos-1</inversetrig>
+    <logicsymbol>lang</logicsymbol>
+    <matrixparens>[</matrixparens>
+    <isbroken>0</isbroken>
+    <variantsselectionseed></variantsselectionseed>
+    <input>
+      <name>ans1</name>
+      <type>dropdown</type>
+      <tans>ta_1</tans>
+      <boxsize>5</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>0</mustverify>
+      <showvalidation>0</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans1s</name>
+      <type>dropdown</type>
+      <tans>ta_1s</tans>
+      <boxsize>15</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>0</mustverify>
+      <showvalidation>0</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans2</name>
+      <type>dropdown</type>
+      <tans>ta_2</tans>
+      <boxsize>15</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>0</mustverify>
+      <showvalidation>0</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans2s</name>
+      <type>dropdown</type>
+      <tans>ta_2s</tans>
+      <boxsize>15</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>0</mustverify>
+      <showvalidation>0</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans3</name>
+      <type>dropdown</type>
+      <tans>ta_3</tans>
+      <boxsize>15</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>0</mustverify>
+      <showvalidation>0</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans3s</name>
+      <type>dropdown</type>
+      <tans>ta_3s</tans>
+      <boxsize>15</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>0</mustverify>
+      <showvalidation>0</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans4</name>
+      <type>algebraic</type>
+      <tans>ta_4</tans>
+      <boxsize>4</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint>?=?</syntaxhint>
+      <syntaxattribute>1</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans4s</name>
+      <type>dropdown</type>
+      <tans>ta_4s</tans>
+      <boxsize>15</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>0</mustverify>
+      <showvalidation>0</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans5</name>
+      <type>algebraic</type>
+      <tans>ta1</tans>
+      <boxsize>10</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans5s</name>
+      <type>algebraic</type>
+      <tans>ta1s</tans>
+      <boxsize>15</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans6</name>
+      <type>dropdown</type>
+      <tans>ta2</tans>
+      <boxsize>7</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint>[=?,=?,=?]</syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>0</mustverify>
+      <showvalidation>0</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans7</name>
+      <type>dropdown</type>
+      <tans>ta3</tans>
+      <boxsize>10</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>0</mustverify>
+      <showvalidation>0</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans8</name>
+      <type>dropdown</type>
+      <tans>ta4</tans>
+      <boxsize>7</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>0</mustverify>
+      <showvalidation>0</showvalidation>
+      <options></options>
+    </input>
+    <prt>
+      <name>prt1</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text></text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>checks for correct answer</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans1</sans>
+        <tans>mcq_correct(ta_1)[1]</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>1</truenextnode>
+        <trueanswernote>prt1-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt1-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>1</name>
+        <description>checks for correct answer</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans1s</sans>
+        <tans>mcq_correct(ta_1s)[1]</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-2-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt1-2-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prt2</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text></text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>checks for correct answer</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans2</sans>
+        <tans>mcq_correct(ta_2)[1]</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>1</truenextnode>
+        <trueanswernote>prt2-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt2-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>1</name>
+        <description>checks for correct answer</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans2s</sans>
+        <tans>mcq_correct(ta_2s)[1]</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt2-2-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt2-2-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prt3</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text></text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>checks for correct answer</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans3</sans>
+        <tans>mcq_correct(ta_3)[1]</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>1</truenextnode>
+        <trueanswernote>prt3-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt3-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>1</name>
+        <description>checks for correct answer</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans3s</sans>
+        <tans>mcq_correct(ta_3s)[1]</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt3-2-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt3-2-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prt4</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text></text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>checks for correct answer</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans4</sans>
+        <tans>ta_4</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>1</truenextnode>
+        <trueanswernote>prt4-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt4-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>1</name>
+        <description>checks for correct answer</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans4s</sans>
+        <tans>mcq_correct(ta_4s)[1]</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt4-2-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt4-2-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prt5</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text>/*node 1:checks for correct answers*/
+/*node 2:Using a wrong operation sign,subtraction instead of addition*/
+mistake_1:[y_1,x_1+(bb*y_2*y_2)];</text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>checks for correct answer</description>
+        <answertest>CasEqual</answertest>
+        <sans>ans5</sans>
+        <tans>ta1</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>+</truescoremode>
+        <truescore>0.5</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>1</truenextnode>
+        <trueanswernote>prt5-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>1</falsenextnode>
+        <falseanswernote>prt5-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>1</name>
+        <description>checks for incorrect answer</description>
+        <answertest>CasEqual</answertest>
+        <sans>ans5s</sans>
+        <tans>ta1s</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>+</truescoremode>
+        <truescore>0.5</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt5-2-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>2</falsenextnode>
+        <falseanswernote>prt5-2-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>2</name>
+        <description>checks for incorrect answer</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans5</sans>
+        <tans>mistake_1</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>+</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt5-3-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p>You have calculated symmetry of multiplication in R but used a subtraction 
+hint:hint:
+\(y_1x_1+{@bb@}y_2x_2\)
+</p>]]></text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt5-3-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prt6</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text><![CDATA[/*node 1:checks for correct answers*/
+/*node 2:Selecting the wrong property*/
+mistake_2:random_permutation([["Symmetry axiom", false],["Distributivity in R^2", false],["Homogeneity axiom", false],["Positive axiom", false]]);]]></text>
+      </feedbackvariables>
+      <node>
+        <name>4</name>
+        <description>checks for correct answer</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans6</sans>
+        <tans>mcq_correct(ta2)[1]</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt6-5-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>5</falsenextnode>
+        <falseanswernote>prt6-5-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>5</name>
+        <description>checks for incorrect answer</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans6</sans>
+        <tans>mistake_2</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>+</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt6-6-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p>You have selected the wrong the wrong property
+hint:\({@ta2@}\)</p>]]></text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt6-6-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prt7</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text><![CDATA[/*node 1:checks for correct answers*/
+/*node 2:Interchanging the vectors*/
+mistake_3:random_permutation([["(cy_1,cx_2),(y_1,y_2)",true],["(c+x_1,c+x_2),(y_1+y_2)",false],["(c-x_1,c-x_2),(y_1-y_2)",false],["(cx_1,c-x_2),(y_1/y_2)",false]]);]]></text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>checks for correct answer</description>
+        <answertest>CasEqual</answertest>
+        <sans>ans7</sans>
+        <tans>mcq_correct(ta3)[1]</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt7-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>1</falsenextnode>
+        <falseanswernote>prt7-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>1</name>
+        <description>checks for incorrect answer</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans7</sans>
+        <tans>mistake_3</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>+</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt7-2-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p>You have interchanged the vectors
+hint:\({@ta3@}\)
+</p>]]></text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt7-2-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prt8</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text><![CDATA[/*node 1:checks for correct answers*/
+/*node 2:Choosing an incorrect property*/
+mistake_4: random_permutation([["Symmetry axiom", false],["Additive axiom", false],["Homogeneity axiom", true],["Positivity", false]]);]]></text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>checks for correct answer</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans8</sans>
+        <tans>mcq_correct(ta4)[1]</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt8-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>1</falsenextnode>
+        <falseanswernote>prt8-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>1</name>
+        <description>checks for incorrect answer</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans8</sans>
+        <tans>mistake_4</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>+</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt8-2-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p>hint:\({@ta4@}\)</p>]]></text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt8-2-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <deployedseed>1763940949</deployedseed>
+    <deployedseed>641327402</deployedseed>
+    <deployedseed>1851735884</deployedseed>
+    <deployedseed>1929400375</deployedseed>
+    <qtest>
+      <testcase>1</testcase>
+      <description></description>
+      <testinput>
+        <name>ans1</name>
+        <value>first(mcq_correct(ta_1))</value>
+      </testinput>
+      <testinput>
+        <name>ans1s</name>
+        <value>first(mcq_correct(ta_1s))</value>
+      </testinput>
+      <testinput>
+        <name>ans2</name>
+        <value>first(mcq_correct(ta_2))</value>
+      </testinput>
+      <testinput>
+        <name>ans2s</name>
+        <value>first(mcq_correct(ta_2s))</value>
+      </testinput>
+      <testinput>
+        <name>ans3</name>
+        <value>first(mcq_correct(ta_3))</value>
+      </testinput>
+      <testinput>
+        <name>ans3s</name>
+        <value>first(mcq_correct(ta_3s))</value>
+      </testinput>
+      <testinput>
+        <name>ans4</name>
+        <value>ta_4</value>
+      </testinput>
+      <testinput>
+        <name>ans4s</name>
+        <value>first(mcq_correct(ta_4s))</value>
+      </testinput>
+      <testinput>
+        <name>ans5</name>
+        <value>ta1</value>
+      </testinput>
+      <testinput>
+        <name>ans5s</name>
+        <value>ta1s</value>
+      </testinput>
+      <testinput>
+        <name>ans6</name>
+        <value>first(mcq_correct(ta2))</value>
+      </testinput>
+      <testinput>
+        <name>ans7</name>
+        <value>first(mcq_correct(ta3))</value>
+      </testinput>
+      <testinput>
+        <name>ans8</name>
+        <value>first(mcq_correct(ta4))</value>
+      </testinput>
+      <expected>
+        <name>prt1</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt1-2-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt2</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt2-2-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt3</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt3-2-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt4</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt4-2-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt5</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt5-2-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt6</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt6-5-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt7</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt7-1-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt8</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt8-1-T</expectedanswernote>
+      </expected>
+    </qtest>
+  </question>
+</quiz>

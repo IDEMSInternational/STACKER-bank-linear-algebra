@@ -1,0 +1,681 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<quiz>
+  <question type="stack">
+    <name>
+      <text>Showing if a vector is in the span of a set</text>
+    </name>
+    <questiontext format="moodle_auto_format">
+      <text><![CDATA[<p>Let \(S=\begin{Bmatrix}{@A1@},{@A2@},{@A3@}\end{Bmatrix}\)</p>
+<p>Determine whether \(v={@M1@}\)is in <b>span(\(S\))</b></p>
+<p><b>Proof</b></p>
+<p>We solve</p>
+<br>\(a{@A1@}+b{@A2@}+c{@A3@}={@M1@}\)
+<br>\(a=\) [[input:ans1]] [[validation:ans1]][[feedback:prt1]]
+<br>\(b=\) [[input:ans2]] [[validation:ans2]][[feedback:prt2]]
+<br>\(c=\) [[input:ans3]] [[validation:ans3]][[feedback:prt3]]
+<br>\(V\) is [[input:ans4]] <b>span(\(S\))</b> [[validation:ans4]] [[feedback:prt4]]]]></text>
+    </questiontext>
+    <generalfeedback format="moodle_auto_format">
+      <text><![CDATA[<p><h3>Worked Solution</h3></p>
+<p>We solve</p>
+<p>\(a{@A1@}+b{@A2@}+c{@A3@}={@M1@}\)</p>
+<p> \( \left\{ \begin{array} {clr}
+a{@a1@}+b{@b1@}+c{@c1@}={@m1@} \cdots (i)\\
+a{@a2@}+b{@b2@}+c{@c2@}={@m2@} \cdots (ii) \\
+(a{@a3@}+b{@b3@}+c{@c3@}={@m3@} \cdots (iii)
+\end{array} \right.
+\)
+</p>
+<p>Eliminate \(a\) in \((i)\) and \((ii)\)</p>
+<p> \( \left\{ \begin{array} {clr}
+b{@a2*b1-a1*b2@}+c{@a2*c1-a1*c2@} &= &{@m1*a2-m2*a1@} \cdots (iv) \\
+b{@b3@}+c{@c3@} &= & {@m3@} \cdots (v)\\
+\end{array} \right.
+\)
+</p>
+<p>Eliminating \(c\) in \((iv)\) and \((v)\) </p>
+<p>\(\implies b{@(a2*b1-a1*b2)*c3@}+c{@(a2*c1-a1*c2)*c3@}={@(m1*a2-m2*a1)*c3@}\)</p>
+<p>\(b{@b3*(a2*c1-a1*c2)@}+c{@c3*(a2*c1-a1*c2)@}={@m3*(a2*c1-a1*c2)@}\)</p>
+<p>\(b {@(a2*b1-a1*b2)*c3-b3*(a2*c1-a1*c2)@}={@(m1*a2-m2*a1)*c3-m3*(a2*c1-a1*c2)@}\implies b={@ta2@}\)</p>
+<p>From \((iii)\,{@ta2*b3@}+c{@c3@}={@m3@}\,\implies c{@c3@}={@m3-ta2*b3@}\,\implies c={@ta3@}\)</p>
+<p>by \((i)\, a{@a1@}+{@ta2*b1@}+{@c1*ta3@}={@m1@}\, \implies a{@a1@}={@m1-ta2*b1-c1*ta3@}\,\implies a={@ta1@}\) </p>
+<p>\(\implies {@M1@}={@ta1@} {@A1@}+{@ta2@}{@A2@}+{@ta3@}{@A3@}\)</p>
+<p>\(v \in\) <b>span \(S.\)</b></p>]]></text>
+    </generalfeedback>
+    <defaultgrade>2.0000000</defaultgrade>
+    <penalty>0.1000000</penalty>
+    <hidden>0</hidden>
+    <idnumber></idnumber>
+    <stackversion>
+      <text>2023060500</text>
+    </stackversion>
+    <questionvariables>
+      <text><![CDATA[/*Determining question variables*/
+A:matrix([rand(4)+1,rand(4)+1,rand(4)+1],[rand(4)+1,rand(4)+1,rand(4)+1],[0,rand(4)+1,rand(4)+1]);
+while (determinant(A) = 0) do (A:matrix([rand(4)+1,rand(4)+1,rand(4)+1],[rand(4)+1,rand(4)+1,rand(4)+1],[0,rand(4)+1,rand(4)+1]));
+A1:col(A,1);
+A2:col(A,2);
+A3:col(A,3);
+a:rand(10)-5;
+b:rand_with_prohib(-5, 5, [0]);
+c:rand(9)+1;
+M1:A1*a+A2*b+A3*c;
+a1:row(A1,1);
+a2:row(A1,2);
+a3:row(A1,3);
+b1:row(A2,1);
+b2:row(A2,2);
+b3:row(A2,3);
+c1:row(A3,1);
+c2:row(A3,2);
+c3:row(A3,3);
+m1:row(M1,1);
+m2:row(M1,2);
+m3:row(M1,3);
+/*Model Answers*/
+ta1:a;
+ta2:b;
+ta3:c;
+ta4:random_permutation([[" in", true],["not in", false]]);]]></text>
+    </questionvariables>
+    <specificfeedback format="html">
+      <text></text>
+    </specificfeedback>
+    <questionnote format="moodle_auto_format">
+      <text><![CDATA[<p>Let \(S=\begin{Bmatrix}{@A1@},{@A2@},{@A3@}\end{Bmatrix}\), and  \(v={@M1@}\)is in <b>span(\(S\))</p><p>\(a={@ta1@}\),  \(b={@ta2@}\) and \(c={@ta3@}\). So \(V\) is {@mcq_correct(ta4)[1]@} span(\(S\))</p>]]></text>
+    </questionnote>
+    <questiondescription format="moodle_auto_format">
+      <text><![CDATA[<p id="author">Emmaculate Odhiambo</p>
+<p id="concept">NA</p>
+<p id="reviewer">Godfrey Wabwire</p>
+<p id="reviewer">Wastalas Motognon</p>
+<p id="description">Given a set of vectors and a specific vector, we need to determine if the given vector can be expressed as a combination of the vectors in the set. This involves finding coefficients that satisfy the equation. The goal is to establish whether the given vector lies within the span of the given set.</p>]]></text>
+    </questiondescription>
+    <questionsimplify>1</questionsimplify>
+    <assumepositive>0</assumepositive>
+    <assumereal>0</assumereal>
+    <prtcorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:green;"><i class="fa fa-check"></i></span> Correct answer, well done.]]></text>
+    </prtcorrect>
+    <prtpartiallycorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:orange;"><i class="fa fa-adjust"></i></span> Your answer is partially correct.]]></text>
+    </prtpartiallycorrect>
+    <prtincorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:red;"><i class="fa fa-times"></i></span> Incorrect answer.]]></text>
+    </prtincorrect>
+    <decimals>.</decimals>
+    <scientificnotation>*10</scientificnotation>
+    <multiplicationsign>dot</multiplicationsign>
+    <sqrtsign>1</sqrtsign>
+    <complexno>i</complexno>
+    <inversetrig>cos-1</inversetrig>
+    <logicsymbol>lang</logicsymbol>
+    <matrixparens>[</matrixparens>
+    <isbroken>0</isbroken>
+    <variantsselectionseed></variantsselectionseed>
+    <input>
+      <name>ans1</name>
+      <type>algebraic</type>
+      <tans>ta1</tans>
+      <boxsize>8</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans2</name>
+      <type>algebraic</type>
+      <tans>ta2</tans>
+      <boxsize>8</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans3</name>
+      <type>algebraic</type>
+      <tans>ta3</tans>
+      <boxsize>8</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans4</name>
+      <type>dropdown</type>
+      <tans>ta4</tans>
+      <boxsize>15</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>0</mustverify>
+      <showvalidation>0</showvalidation>
+      <options></options>
+    </input>
+    <prt>
+      <name>prt1</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text>/*Possible mistakes prt1*/
+/*node1:checks for correct answer*/
+/*node2:Inputting the values of b as the correct answer for a.*/
+mistake2:ta2;
+/*node3:Inputting the values of c as the correct answer for a*/
+mistake3:ta3;</text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>checks for correct answer</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans1</sans>
+        <tans>ta1</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>1</falsenextnode>
+        <falseanswernote>prt1-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>1</name>
+        <description>Inputting the values of b as the correct answer for a</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans2</sans>
+        <tans>mistake2</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>+</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-2-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p>You seem to have inputted the values of \(b\) as the correct answer for \(a\).
+Check out the worked solution below
+</p>]]></text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>2</falsenextnode>
+        <falseanswernote>prt1-2-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>2</name>
+        <description>Inputting the values of c as the correct answer for a</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans1</sans>
+        <tans>mistake3</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>+</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-3-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p>You seem to have inputted the values of \(c\) as the correct answer for \(a\)
+Check out the worked solution below
+</p>]]></text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt1-3-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prt2</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text>/*Possible mistakes prt2*/
+/*node1:checks for correct answer*/
+/*node2:Inputting the values of a as the correct answer for b.*/
+mistake2:ta1;
+/*node3:Inputting the values of c as the correct answer for b*/
+mistake3:ta3;</text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>checks for correct answer</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans2</sans>
+        <tans>ta2</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt2-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>1</falsenextnode>
+        <falseanswernote>prt2-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>1</name>
+        <description>Inputting the values of a as the correct answer for b</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans2</sans>
+        <tans>mistake2</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>+</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt2-2-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p>You seem to have inputted the values of \(a\) as the correct answer for \(b\)
+Check out the worked solution below
+</p>]]></text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>2</falsenextnode>
+        <falseanswernote>prt2-2-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>2</name>
+        <description>Inputting the values of c as the correct answer for b</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans2</sans>
+        <tans>mistake3</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>+</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt2-3-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p>You seem to have inputted the values of \(c\) as the correct answer for \(b\)
+Check out the worked solution below
+</p>]]></text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt2-3-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prt3</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text>/*Possible mistakes prt3*/
+/*node1:checks for correct answer*/
+/*node2:Inputting the values of a as the correct answer for c.*/
+mistake2:ta1;
+/*node3:Inputting the values of b as the correct answer for c*/
+mistake3:ta2;</text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>checks for correct answer</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans3</sans>
+        <tans>ta3</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt3-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>1</falsenextnode>
+        <falseanswernote>prt3-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>1</name>
+        <description>Inputting the values of a as the correct answer for c</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans3</sans>
+        <tans>mistake2</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>+</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt3-2-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p>You seem to have inputted the values of \(a\) as the correct answer for \(c\)
+Check out the worked solution below
+</p>]]></text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>2</falsenextnode>
+        <falseanswernote>prt3-2-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>2</name>
+        <description>Inputting the values of b as the correct answer for c</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans3</sans>
+        <tans>mistake3</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>+</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt3-3-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p>You seem to have inputted the values of \(b\) as the correct answer for \(c\)
+Check out the worked solution below
+</p>]]></text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt3-3-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prt4</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text></text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>Checks for correct answer</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans4</sans>
+        <tans>mcq_correct(ta4)[1]</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt4-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt4-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <deployedseed>1709290833</deployedseed>
+    <deployedseed>1825421574</deployedseed>
+    <deployedseed>490774854</deployedseed>
+    <deployedseed>290482</deployedseed>
+    <deployedseed>669270154</deployedseed>
+    <deployedseed>275278130</deployedseed>
+    <deployedseed>1555494143</deployedseed>
+    <deployedseed>135990630</deployedseed>
+    <deployedseed>142934915</deployedseed>
+    <deployedseed>2063608679</deployedseed>
+    <deployedseed>221059316</deployedseed>
+    <deployedseed>1408996547</deployedseed>
+    <deployedseed>1531342997</deployedseed>
+    <deployedseed>902157047</deployedseed>
+    <deployedseed>1193566791</deployedseed>
+    <deployedseed>305846760</deployedseed>
+    <deployedseed>1358255485</deployedseed>
+    <deployedseed>1338407928</deployedseed>
+    <deployedseed>413654667</deployedseed>
+    <deployedseed>1135445292</deployedseed>
+    <deployedseed>502946856</deployedseed>
+    <deployedseed>182181256</deployedseed>
+    <deployedseed>714836853</deployedseed>
+    <deployedseed>806986456</deployedseed>
+    <deployedseed>1047350908</deployedseed>
+    <deployedseed>1863488866</deployedseed>
+    <deployedseed>1304311817</deployedseed>
+    <deployedseed>1069237197</deployedseed>
+    <deployedseed>1596304794</deployedseed>
+    <deployedseed>1027963298</deployedseed>
+    <deployedseed>206055391</deployedseed>
+    <deployedseed>462408362</deployedseed>
+    <deployedseed>1198656376</deployedseed>
+    <deployedseed>617188339</deployedseed>
+    <deployedseed>923684215</deployedseed>
+    <deployedseed>1703707264</deployedseed>
+    <deployedseed>823698826</deployedseed>
+    <deployedseed>335356370</deployedseed>
+    <deployedseed>62851969</deployedseed>
+    <deployedseed>659658046</deployedseed>
+    <deployedseed>944160275</deployedseed>
+    <deployedseed>2070974841</deployedseed>
+    <deployedseed>147949608</deployedseed>
+    <deployedseed>2119790368</deployedseed>
+    <deployedseed>131087313</deployedseed>
+    <deployedseed>64028091</deployedseed>
+    <deployedseed>2037312086</deployedseed>
+    <deployedseed>633483991</deployedseed>
+    <deployedseed>1988935122</deployedseed>
+    <deployedseed>2050452702</deployedseed>
+    <deployedseed>1723168220</deployedseed>
+    <deployedseed>373254224</deployedseed>
+    <deployedseed>1125303673</deployedseed>
+    <deployedseed>991238475</deployedseed>
+    <deployedseed>358592365</deployedseed>
+    <deployedseed>506529172</deployedseed>
+    <deployedseed>955764549</deployedseed>
+    <deployedseed>1061937301</deployedseed>
+    <deployedseed>33990451</deployedseed>
+    <deployedseed>281136060</deployedseed>
+    <deployedseed>1602706517</deployedseed>
+    <deployedseed>1517049511</deployedseed>
+    <deployedseed>392401541</deployedseed>
+    <deployedseed>535919270</deployedseed>
+    <deployedseed>279785310</deployedseed>
+    <deployedseed>422642903</deployedseed>
+    <deployedseed>366577998</deployedseed>
+    <deployedseed>1063373201</deployedseed>
+    <deployedseed>1203799513</deployedseed>
+    <deployedseed>594496512</deployedseed>
+    <deployedseed>1103461208</deployedseed>
+    <deployedseed>1586463274</deployedseed>
+    <deployedseed>593915512</deployedseed>
+    <deployedseed>332766688</deployedseed>
+    <deployedseed>144748669</deployedseed>
+    <deployedseed>215866721</deployedseed>
+    <deployedseed>668795495</deployedseed>
+    <deployedseed>374852324</deployedseed>
+    <deployedseed>1788321711</deployedseed>
+    <deployedseed>1159140085</deployedseed>
+    <deployedseed>2047059235</deployedseed>
+    <deployedseed>32388319</deployedseed>
+    <deployedseed>1394308125</deployedseed>
+    <deployedseed>1957352090</deployedseed>
+    <deployedseed>1790003414</deployedseed>
+    <deployedseed>1972664314</deployedseed>
+    <deployedseed>839600109</deployedseed>
+    <deployedseed>898782227</deployedseed>
+    <deployedseed>1502827560</deployedseed>
+    <deployedseed>1208980723</deployedseed>
+    <deployedseed>1044485845</deployedseed>
+    <deployedseed>1850415537</deployedseed>
+    <deployedseed>1418774195</deployedseed>
+    <deployedseed>225512084</deployedseed>
+    <deployedseed>249062406</deployedseed>
+    <deployedseed>82804773</deployedseed>
+    <deployedseed>640271780</deployedseed>
+    <deployedseed>1961169355</deployedseed>
+    <deployedseed>829913624</deployedseed>
+    <deployedseed>2109989627</deployedseed>
+    <deployedseed>843584609</deployedseed>
+    <deployedseed>2015491496</deployedseed>
+    <deployedseed>1689017656</deployedseed>
+    <deployedseed>1991376316</deployedseed>
+    <deployedseed>1912131813</deployedseed>
+    <deployedseed>1849400928</deployedseed>
+    <deployedseed>18549970</deployedseed>
+    <deployedseed>899381313</deployedseed>
+    <deployedseed>2116753285</deployedseed>
+    <deployedseed>509035807</deployedseed>
+    <deployedseed>1250425658</deployedseed>
+    <deployedseed>1284406173</deployedseed>
+    <deployedseed>1397419011</deployedseed>
+    <deployedseed>1539485733</deployedseed>
+    <deployedseed>355010526</deployedseed>
+    <deployedseed>1964976115</deployedseed>
+    <deployedseed>1733866090</deployedseed>
+    <deployedseed>1418200942</deployedseed>
+    <deployedseed>59624802</deployedseed>
+    <deployedseed>1321166771</deployedseed>
+    <deployedseed>1707783618</deployedseed>
+    <deployedseed>1734623603</deployedseed>
+    <deployedseed>808002010</deployedseed>
+    <deployedseed>830459043</deployedseed>
+    <deployedseed>1829289481</deployedseed>
+    <deployedseed>217135835</deployedseed>
+    <deployedseed>1225895346</deployedseed>
+    <deployedseed>1064267417</deployedseed>
+    <deployedseed>1772934812</deployedseed>
+    <deployedseed>2135369588</deployedseed>
+    <deployedseed>606204192</deployedseed>
+    <deployedseed>1249732459</deployedseed>
+    <deployedseed>983991427</deployedseed>
+    <deployedseed>603079786</deployedseed>
+    <deployedseed>331879937</deployedseed>
+    <qtest>
+      <testcase>1</testcase>
+      <description>Test case assuming the teacher's input gets full marks.</description>
+      <testinput>
+        <name>ans1</name>
+        <value>ta1</value>
+      </testinput>
+      <testinput>
+        <name>ans2</name>
+        <value>ta2</value>
+      </testinput>
+      <testinput>
+        <name>ans3</name>
+        <value>ta3</value>
+      </testinput>
+      <testinput>
+        <name>ans4</name>
+        <value>first(mcq_correct(ta4))</value>
+      </testinput>
+      <expected>
+        <name>prt1</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt1-1-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt2</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt2-1-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt3</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt3-1-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt4</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt4-1-T</expectedanswernote>
+      </expected>
+    </qtest>
+  </question>
+</quiz>

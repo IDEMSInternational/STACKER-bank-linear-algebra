@@ -1,0 +1,361 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<quiz>
+  <question type="stack">
+    <name>
+      <text>Showing if a set is linearly dependent, independent or both</text>
+    </name>
+    <questiontext format="moodle_auto_format">
+      <text><![CDATA[<p>Use determinant to determine whether or not the set \(S =\begin{Bmatrix} {@vector_1@},{@vector_2@}, {@vector_3@}\end{Bmatrix}\) if linearly independent.</p>
+<br>a)  Write the vectors in matrix form \(A=\) [[input:ans1]] [[validation:ans1]][[feedback:prt1]]</p>
+<p>b) Find the determinant of \(A=\) [[input:ans2]] [[validation:ans2]][[feedback:prt2]]</p>
+<p>c)  Are the vectors linearly dependent or linearly independent? [[input:ans3]] [[validation:ans3]][[feedback:prt3]]</p>]]></text>
+    </questiontext>
+    <generalfeedback format="moodle_auto_format">
+      <text><![CDATA[<p>Worked solution</p>
+<p>a) Writing the vectors in matrix we have \(A={@M2@}\)</p>
+<p>To find the determinant of a \(3 \times 3\)</p>
+<p>Let our matrix be \(\begin{bmatrix}
+a & b & c\\ 
+ d& e &f \\ 
+g & h & i
+\end{bmatrix}\) assuming  the entries \(a\) to \(i\) are the entries in our matrix</p>
+<p>\(S={@ta1@}\)</p>
+<p>\(\left | A \right |=a \cdot (b \cdot e-c  \cdot d)-b \cdot (a \cdot e-c \cdot c)+c \cdot (a \cdot d-b \cdot c);\)</p>
+<p>\(a={@aa@}, b={@bb@}, c={@cc@},d={@aa@}, e={@bb@}, f={@cc@}, g={@cc@},h={@dd@}, i={@ee@}\)</p>
+<p>\(\begin{align}
+\left | A \right |&={@aa@} \cdot  (({@bb@})({@ee@})+({@cc@})({@dd@})-{@bb@} \cdot (({@aa@}) ({@ee@})+({@cc@}) ({@cc@}))+{@cc@}\cdot (({@aa@}) ({@dd@})+({@bb@}) ({@cc@}))\\
+&={@ta2@}\\
+\end{align}\)</p>
+<p>c) Hence \(S\) is \(\text{{@mcq_correct(ta3b)[1]@}}\) since the determinant is \({@ta2@}\).</p>]]></text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.1000000</penalty>
+    <hidden>0</hidden>
+    <idnumber></idnumber>
+    <stackversion>
+      <text>2023060500</text>
+    </stackversion>
+    <questionvariables>
+      <text><![CDATA[/*defining question variables*/
+aa:rand(2)+2;/*2*/
+bb:rand(3)+1;/*3*/
+cc:rand(5)+2;/*5*/
+dd:rand(10)+2;/*12*/
+ee:rand(3)-5;/*-1*/
+vector_1:transpose([aa,aa,cc]);
+vector_2:transpose([bb,bb,dd]);
+vector_3:transpose([cc,cc,ee]);
+M2:matrix([aa,bb,cc],[aa,bb,cc],[cc,dd,ee]);/*question*/
+det_M2:determinant(M2);
+/*Model answer*/
+sol1:aa*(bb*ee-cc*dd)-bb*(aa*ee-cc*cc)+cc*(aa*dd-bb*cc);
+ta1:matrix([aa,bb,cc],[aa,bb,cc],[cc,dd,ee]);
+ta2:det_M2;
+ta3:if det_M2 = 0 then "linearly dependent" else  "linearly independent";
+ta3a:if ta_3="linearly dependent" then "linearly dependent" else "linearly independent";
+ta3b:random_permutation([[ta3, true],[ta3a, false],["both linearly independent and depended", false]]);]]></text>
+    </questionvariables>
+    <specificfeedback format="html">
+      <text></text>
+    </specificfeedback>
+    <questionnote format="moodle_auto_format">
+      <text><![CDATA[<p>\(  S =\begin{Bmatrix} {@vector_1@},{@vector_2@}, {@vector_3@}\end{Bmatrix}\) </p>
+<p>a) Writing the vectors in matrix we have \(A={@M2@}\)</p>
+<p>b) We find the determinant of \(A= {@ta2@}\) </p>
+<p>c) Hence \(S\) is \(\text{{@mcq_correct(ta3b)[1]@}}\) since the determinant is \({@ta2@}\).</p>]]></text>
+    </questionnote>
+    <questiondescription format="moodle_auto_format">
+      <text><![CDATA[<p id="author">Mary Sayuni</p>
+<p id="concept">N/A</p>
+<p id="reviewer">Godfrey Wabwire</p>
+<p id="reviewer">Wastalas Motognon</p>
+<p id="description">This question focuses on determining the linear independence of a given set of vectors using the determinant. The task involves writing the vectors in matrix form, computing the determinant of the resulting matrix, and determining whether the vectors are linearly dependent or linearly independent based on the determinant's value. By completing the missing entries and performing the necessary calculations, we can assess the linear independence of the given vector set.</p>]]></text>
+    </questiondescription>
+    <questionsimplify>1</questionsimplify>
+    <assumepositive>0</assumepositive>
+    <assumereal>0</assumereal>
+    <prtcorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:green;"><i class="fa fa-check"></i></span> Correct answer, well done.]]></text>
+    </prtcorrect>
+    <prtpartiallycorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:orange;"><i class="fa fa-adjust"></i></span> Your answer is partially correct.]]></text>
+    </prtpartiallycorrect>
+    <prtincorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:red;"><i class="fa fa-times"></i></span> Incorrect answer.]]></text>
+    </prtincorrect>
+    <decimals>.</decimals>
+    <scientificnotation>*10</scientificnotation>
+    <multiplicationsign>dot</multiplicationsign>
+    <sqrtsign>1</sqrtsign>
+    <complexno>i</complexno>
+    <inversetrig>cos-1</inversetrig>
+    <logicsymbol>lang</logicsymbol>
+    <matrixparens>[</matrixparens>
+    <isbroken>0</isbroken>
+    <variantsselectionseed></variantsselectionseed>
+    <input>
+      <name>ans1</name>
+      <type>matrix</type>
+      <tans>ta1</tans>
+      <boxsize>4</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans2</name>
+      <type>algebraic</type>
+      <tans>ta2</tans>
+      <boxsize>5</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans3</name>
+      <type>dropdown</type>
+      <tans>ta3b</tans>
+      <boxsize>15</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint>Give your answer as a string </syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>0</mustverify>
+      <showvalidation>0</showvalidation>
+      <options></options>
+    </input>
+    <prt>
+      <name>prt1</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text>/*node 1:checks for correct answers*/
+/*node 2:Interchanging the rows and columns*/
+mistake_1:matrix([aa,bb,cc],[cc,dd,ee],[aa,bb,cc]);</text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>checks for correct answer</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans1</sans>
+        <tans>ta1</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>1</falsenextnode>
+        <falseanswernote>prt1-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>1</name>
+        <description>checks for the first mistake</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans1</sans>
+        <tans>mistake_1</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>+</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-2-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p>hint:\({@M2@}\)</p>]]></text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt1-2-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prt2</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text></text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>checks for correct answer</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans2</sans>
+        <tans>ta2</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt2-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt2-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prt3</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text><![CDATA[/*node 1:checks for correct answers*/
+/*node 2:Choosing the incorrect input*/
+mistake_3:if pivot=0 then "linearly independent" else "linearly dependent";]]></text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>checks for the correct answer</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans3</sans>
+        <tans>mcq_correct(ta3b)[1]</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt3-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>1</falsenextnode>
+        <falseanswernote>prt3-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>1</name>
+        <description>checks for the third mistake</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans3</sans>
+        <tans>mcmistake_3</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>+</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt3-2-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p>Since the third column has no pivot,it follows that vectors  is linearly dependent</p>]]></text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt3-2-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <deployedseed>53723281</deployedseed>
+    <deployedseed>729828297</deployedseed>
+    <deployedseed>2122862303</deployedseed>
+    <deployedseed>519904757</deployedseed>
+    <deployedseed>1525037527</deployedseed>
+    <deployedseed>1115856992</deployedseed>
+    <deployedseed>1116172119</deployedseed>
+    <deployedseed>327161573</deployedseed>
+    <deployedseed>29662220</deployedseed>
+    <deployedseed>1087688190</deployedseed>
+    <deployedseed>638594279</deployedseed>
+    <deployedseed>1648893848</deployedseed>
+    <deployedseed>503879848</deployedseed>
+    <deployedseed>596427398</deployedseed>
+    <deployedseed>1591485311</deployedseed>
+    <deployedseed>804575903</deployedseed>
+    <deployedseed>999168845</deployedseed>
+    <deployedseed>1198895658</deployedseed>
+    <deployedseed>98799466</deployedseed>
+    <deployedseed>1423648512</deployedseed>
+    <qtest>
+      <testcase>1</testcase>
+      <description></description>
+      <testinput>
+        <name>ans1</name>
+        <value>ta1</value>
+      </testinput>
+      <testinput>
+        <name>ans2</name>
+        <value>ta2</value>
+      </testinput>
+      <testinput>
+        <name>ans3</name>
+        <value>first(mcq_correct(ta3b))</value>
+      </testinput>
+      <expected>
+        <name>prt1</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt1-1-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt2</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt2-1-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt3</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt3-1-T</expectedanswernote>
+      </expected>
+    </qtest>
+  </question>
+</quiz>
